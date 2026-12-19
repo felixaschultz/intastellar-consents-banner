@@ -146,3 +146,54 @@ describe('intaApplyGeoRegionalDefaults — regression (LGPD, POPIA)', () => {
         expect(ctx.INTA.settings.popia).toBe(true);
     });
 });
+
+// ---------------------------------------------------------------------------
+// GPC — applied now, and enforced through hasConsent()
+// ---------------------------------------------------------------------------
+describe('GPC — sale/sharing opt-out enforcement', () => {
+    let calls;
+    beforeEach(() => {
+        calls = [];
+        ctx.gtag = (...a) => calls.push(['gtag', ...a]);
+        ctx.fbq = (...a) => calls.push(['fbq', ...a]);
+        ctx.intaCookieConsents = { advertisementCookies: 'checked', staticsticCookies: 'checked' };
+    });
+
+    test('GPC + US geo tells loaded ad tags right away (Google denied, Meta revoked)', () => {
+        ctx.navigator.globalPrivacyControl = true;
+        ctx.intaApplyGeoRegionalDefaults({ country: 'US', region_code: 'TX' });
+        expect(calls).toContainEqual(['fbq', 'consent', 'revoke']);
+        const update = calls.find(c => c[0] === 'gtag' && c[2] === 'update');
+        expect(update[3]).toMatchObject({ ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    });
+
+    test('GPC is recorded when the region comes from server-injected settings (no geo lookup)', () => {
+        ctx.navigator.globalPrivacyControl = true;
+        ctx.INTA.settings.ccpa = { inUsCalifornia: true };
+        ctx.intaRecordGpcOptOut();
+        expect(ctx.localStorage.getItem('ccpa_opt_out')).toBe('true');
+    });
+
+    test('US visitor with GPC: marketing is not granted even after Accept all', () => {
+        ctx.navigator.globalPrivacyControl = true;
+        ctx._intaGeo = { country: 'US', region_code: 'CA' };
+        expect(ctx.hasConsent('marketing')).toBe(false);
+        expect(ctx.hasConsent('statistics')).toBe(true);
+    });
+
+    test('EU visitor with GPC: an explicit Accept all still grants marketing', () => {
+        ctx.navigator.globalPrivacyControl = true;
+        ctx._intaGeo = { country: 'DE', region_code: 'BE' };
+        expect(ctx.hasConsent('marketing')).toBe(true);
+    });
+
+    test('a stored "Do not sell" opt-out blocks marketing without GPC', () => {
+        ctx.localStorage.setItem('ccpa_opt_out', 'true');
+        expect(ctx.hasConsent('advertisement')).toBe(false);
+    });
+
+    test('no GPC, no opt-out: Accept all grants marketing', () => {
+        ctx._intaGeo = { country: 'US', region_code: 'CA' };
+        expect(ctx.hasConsent('marketing')).toBe(true);
+    });
+});

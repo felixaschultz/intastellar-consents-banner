@@ -17,6 +17,13 @@ const FN_NAMES = [
     'intaSyncSalesOfDataAllowedOnConsents',
     'intaApplyGeoRegionalDefaults',
     'intaGeoAlreadyConfigured',
+    'intaGpcOn',
+    'intaUsSaleOptOutStored',
+    'intaVisitorInUs',
+    'intaUsSaleOptedOut',
+    'intaApplyUsSaleOptOutSignals',
+    'intaRecordGpcOptOut',
+    'hasConsent',
 ];
 
 const EXTRACTED_SRC = FN_NAMES.map(name => {

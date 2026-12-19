@@ -872,12 +872,9 @@ function intaApplyGeoRegionalDefaults(data) {
         window.INTA.settings.usPrivacy.on = false;
     }
 
-    // GPC: Global Privacy Control — legally required in CO + CT, honored for all US opt-out states
-    try {
-        if (navigator.globalPrivacyControl === true && data.country === "US") {
-            localStorage.setItem("ccpa_opt_out", "true");
-        }
-    } catch (e) { /* ignore */ }
+    // GPC: Global Privacy Control — legally required in CA, CO, CT and most newer state laws;
+    // honored for every US visitor. Applied now, not on the next page load.
+    intaRecordGpcOptOut();
 
     if (data.country === "BR") {
         window.INTA = window.INTA || {};
@@ -961,6 +958,8 @@ function intaFetchGeoForRegionalDefaults() {
 
 (function intaScheduleGeoLookup() {
     if (intaGeoAlreadyConfigured()) {
+        // Region came from the site's config, so intaApplyGeoRegionalDefaults never runs.
+        intaRecordGpcOptOut();
         return;
     }
     if (typeof requestIdleCallback === "function") {
@@ -977,6 +976,50 @@ if (window._intaConsentInitialized) {
 window._intaConsentInitialized = true;
 
 // Non-blocking vendor integrations run from intaRunUcCoreIntegrations (uc-core / monolithic tail).
+
+/**
+ * Tell already-loaded ad tags that the visitor opted out of sale/sharing. hasConsent() keeps
+ * marketing scripts blocked from here on; this covers tags that loaded before the opt-out was
+ * known (e.g. Accept all clicked before the geo lookup returned).
+ */
+function intaApplyUsSaleOptOutSignals() {
+    try {
+        gtag('consent', 'update', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+    } catch (e) { /* ignore */ }
+    try {
+        if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
+    } catch (e) { /* ignore */ }
+    try {
+        if (typeof window.pintrk === 'function') window.pintrk('setconsent', false);
+    } catch (e) { /* ignore */ }
+    try {
+        if (window.uetq && typeof window.uetq.push === 'function') {
+            window.uetq.push('consent', 'update', { 'ad_storage': 'denied' });
+        }
+    } catch (e) { /* ignore */ }
+    try {
+        if (typeof window.oaiq === 'function') window.oaiq('consent', false);
+    } catch (e) { /* ignore */ }
+}
+
+/** GPC from a US visitor: store the opt-out like the "Do not sell" link does, and apply it now. */
+function intaRecordGpcOptOut() {
+    if (!intaGpcOn() || intaVisitorInUs() !== "yes") return;
+    var firstTime = !intaUsSaleOptOutStored();
+    try {
+        localStorage.setItem("ccpa_opt_out", "true");
+    } catch (e) { /* ignore */ }
+    intaApplyUsSaleOptOutSignals();
+    if (firstTime) {
+        try {
+            intaShopifySetTrackingConsentSafe({ sale_of_data: false }, function () { });
+        } catch (e) { /* ignore */ }
+    }
+}
 
 function optOutCCPA() {
     // Google Tag Manager / gtag
@@ -1012,6 +1055,11 @@ function optOutCCPA() {
             pintrk('setconsent', false);
         } catch (e) { /* ignore */ }
     }
+
+    // Meta Pixel
+    try {
+        if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
+    } catch (e) { /* ignore */ }
 
     // Microsoft UET
     if (window.uetq) {
@@ -1416,19 +1464,8 @@ window.addEventListener("DOMContentLoaded", (event) => {
         analytics_Storage: "denied"
     });
 
-    let optedOut = localStorage.getItem('ccpa_opt_out');
-    if (optedOut === 'true') {
-        gtag('consent', 'update', {
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied'
-        });
-        // Pintrk
-        if (typeof pintrk === 'function') {
-            try {
-                pintrk('setconsent', false);
-            } catch (e) { /* ignore */ }
-        }
+    if (intaUsSaleOptedOut()) {
+        intaApplyUsSaleOptOutSignals();
     }
 
     if (document.getElementById("intastellar-gdpr-settings-js-after") !== null) {
@@ -3903,9 +3940,10 @@ function intaRunUcCoreIntegrations() {
         intaSetGtagConsentDefaults();
     }
 
-    if (typeof fbq === "undefined" || typeof fbq === "null") {
-        function fbq() { }
-    }
+    // Meta Pixel. Must read window.fbq: a `function fbq(){}` declared in a block here (the old
+    // stub) is hoisted to this whole function in sloppy mode and hid the real pixel, so neither
+    // revoke nor grant below ever reached Meta.
+    var fbq = typeof window.fbq === "function" ? window.fbq : function () { };
 
     if (!hasConsent("advertisement")) {
         fbq('consent', 'revoke');

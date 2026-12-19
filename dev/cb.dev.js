@@ -6502,15 +6502,18 @@ function updateConsents(consent, type = null) {
         })
     }
 
-    if (intaCookieConsents?.advertisementCookies === "checked") {
+    // A US sale/sharing opt-out (GPC or "Do not sell", see intaUsSaleOptedOut in uc.js) keeps
+    // marketing blocked even after Accept all.
+    const intaSaleOptedOut = typeof intaUsSaleOptedOut === "function" && intaUsSaleOptedOut();
+    if (intaCookieConsents?.advertisementCookies === "checked" && !intaSaleOptedOut) {
         const intaBlockItemsContainer = document.querySelectorAll("inta-consents-iframe[data-src]");
         const marketingScriptTags = document.querySelectorAll("script[data-marketing]");
         let newArray = [...inta_marketingCookieList.map((cookie) => cookie.cookies.map((c) => (c.cookie != undefined) ? c.cookie : ""))].flat(1)
         int__cookiesToKeep.push.apply(int__cookiesToKeep, newArray);
         deleteAllCookies();
-       if( typeof fbq !== "undefined" || typeof fbq !== "null"){
-           fbq('consent', 'grant');
-       }
+        if (typeof window.fbq === "function") {
+            window.fbq('consent', 'grant');
+        }
 
         window.allScripts.map((script) => {
             if (script.type == "marketing") {

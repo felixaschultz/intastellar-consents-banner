@@ -839,6 +839,46 @@ function findScriptParameter(value) {
 
 let isGtmMode = findScriptParameter("ref") === "gtm";
 
+/** Global Privacy Control (navigator.globalPrivacyControl). Synchronous, so it can shape the
+ *  Consent Mode defaults below before any tag loads. */
+function intaGpcOn() {
+    try {
+        return navigator.globalPrivacyControl === true;
+    } catch (e) {
+        return false;
+    }
+}
+
+/** US "Do not sell or share" opt-out already stored on this device (manual link or GPC). */
+function intaUsSaleOptOutStored() {
+    try {
+        return localStorage.getItem("ccpa_opt_out") === "true";
+    } catch (e) {
+        return false;
+    }
+}
+
+/** "yes" / "no" / "unknown": is the visitor in the US? From the ipapi lookup (window._intaGeo)
+ *  or server-injected INTA.settings.ccpa / usPrivacy. */
+function intaVisitorInUs() {
+    try {
+        var g = window._intaGeo;
+        if (g && g.country) return g.country === "US" ? "yes" : "no";
+        var s = (window.INTA && window.INTA.settings) || {};
+        if (s.ccpa && s.ccpa.inUsCalifornia === true) return "yes";
+        if (s.ccpa && s.ccpa.country) return s.ccpa.country === "US" ? "yes" : "no";
+        if (s.usPrivacy && s.usPrivacy.state) return "yes";
+    } catch (e) { /* ignore */ }
+    return "unknown";
+}
+
+/** The visitor opted out of sale/sharing: a stored "Do not sell" choice, or GPC from a US visitor.
+ *  Overrides marketing consent in hasConsent(): under CCPA/CPRA and the state laws an opt-out
+ *  preference signal wins over an earlier or broader "Accept all". */
+function intaUsSaleOptedOut() {
+    return intaUsSaleOptOutStored() || (intaGpcOn() && intaVisitorInUs() === "yes");
+}
+
 /** Google Consent Mode default — must fire before GTM/gtag.js can load and fire any tag,
  *  so this runs synchronously here rather than waiting for uc-core. */
 window.dataLayer = window.dataLayer || [];
@@ -865,14 +905,18 @@ function intaSetGtagConsentDefaults() {
         "wait_for_update": 500,
         "region": ['EU', 'UK', 'CH', 'NO', 'IS', 'LI', 'CA', 'BR', 'ZA', 'TR', 'AR', 'IL', 'TH', 'AU', 'SA']
     });
+    // US opt-out states default to granted, except when the visitor opted out of sale/sharing:
+    // a GPC signal or an earlier "Do not sell" choice denies the ad signals from the first tag on.
+    // Google applies this block only to visitors it locates in these regions, so no geo lookup is needed.
+    var usAdDefault = (intaGpcOn() || intaUsSaleOptOutStored()) ? 'denied' : 'granted';
     gtag('consent', 'default', {
-        "ad_storage": 'granted',
+        "ad_storage": usAdDefault,
         "personalization_storage": 'granted',
         "analytics_storage": 'granted',
         "functionality_storage": 'granted',
-        "ads_data_redaction": 'denied',
-        "ad_user_data": 'granted',
-        "ad_personalization": 'granted',
+        "ads_data_redaction": usAdDefault === 'denied' ? 'granted' : 'denied',
+        "ad_user_data": usAdDefault,
+        "ad_personalization": usAdDefault,
         "security_storage": 'granted',
         "url_passthrough": true,
         "wait_for_update": 500,
@@ -996,7 +1040,9 @@ function hasConsent(type) {
     if (!window.intaCookieConsents) return false;
     if (type === 'functional') return window.intaCookieConsents.functionalCookies === 'checked';
     if (type === 'statistics' || type === 'analytics') return window.intaCookieConsents.staticsticCookies === 'checked';
-    if (type === 'advertisement' || type === 'marketing') return window.intaCookieConsents.advertisementCookies === 'checked';
+    if (type === 'advertisement' || type === 'marketing') {
+        return window.intaCookieConsents.advertisementCookies === 'checked' && !intaUsSaleOptedOut();
+    }
     return false;
 }
 
