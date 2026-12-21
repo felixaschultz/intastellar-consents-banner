@@ -1669,7 +1669,7 @@ function intaUsSaleOptOutStored() {
     }
 }
 
-/** "yes" / "no" / "unknown": is the visitor in the US? From the ipapi lookup (window._intaGeo)
+/** "yes" / "no" / "unknown": is the visitor in the US? From the geo lookup (window._intaGeo)
  *  or server-injected INTA.settings.ccpa / usPrivacy. */
 function intaVisitorInUs() {
     try {
@@ -1934,7 +1934,9 @@ function intaFetchGeoForRegionalDefaults() {
     if (intaGeoAlreadyConfigured()) {
         return;
     }
-    fetch('https://ipapi.co/json/')
+    // Our own endpoint (country and region from the request, nothing stored).
+    // ipapi.co sent every visitor's IP to a US third party before consent.
+    fetch('https://www.intastellarconsents.com/api/banner-geo', { credentials: 'omit' })
         .then(function (response) { return response.json(); })
         .then(intaApplyGeoRegionalDefaults)
         .catch(function () {
@@ -2708,7 +2710,7 @@ function randomIntFromInterval(min, max) { // min and max included
 
 /**
  * CCPA / CPRA: persist `salesOfDataAllowed` only for visitors in California (no extra banner checkbox).
- * Region: `window._intaGeo` from ipapi (see fetch above), or override `INTA.settings.ccpa.inUsCalifornia` (boolean),
+ * Region: `window._intaGeo` from /api/banner-geo (see fetch above), or override `INTA.settings.ccpa.inUsCalifornia` (boolean),
  * or both `INTA.settings.ccpa.country === "US"` and `INTA.settings.ccpa.regionCode === "CA"` (e.g. server-injected).
  * Value: false if `localStorage.ccpa_opt_out` ("Do not sell" flow); else mirrors marketing consent (`advertisementCookies === "checked"`).
  * When region is still unknown, the field is left unchanged (not added, not removed) until geo or override is available.
