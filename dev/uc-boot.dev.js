@@ -858,7 +858,7 @@ function intaUsSaleOptOutStored() {
     }
 }
 
-/** "yes" / "no" / "unknown": is the visitor in the US? From the ipapi lookup (window._intaGeo)
+/** "yes" / "no" / "unknown": is the visitor in the US? From the geo lookup (window._intaGeo)
  *  or server-injected INTA.settings.ccpa / usPrivacy. */
 function intaVisitorInUs() {
     try {
