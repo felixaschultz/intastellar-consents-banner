@@ -83,3 +83,108 @@ describe('legal basis services', () => {
         expect(Object.prototype.hasOwnProperty.call(ctx.notRequired, 'test')).toBe(false);
     });
 });
+
+/** A context with the fetch-and-release code, a fake fetch and a record of releases. */
+function createFetchContext(configServices, answer) {
+    const ctx = {
+        INTA: { settings: { rootDomain: 'www.asasoftware.aero', legalBasis: configServices ? { services: configServices } : undefined } },
+        document: { cookie: '' },
+        location: { protocol: 'https:', hostname: 'www.asasoftware.aero' },
+        RegExp, JSON, Array, String, encodeURIComponent,
+        requests: [],
+        releases: 0,
+    };
+    ctx.window = ctx;
+    ctx.fetch = (url, options) => {
+        ctx.requests.push({ url, options });
+        return answer instanceof Error ? Promise.reject(answer)
+            : Promise.resolve({ ok: answer !== null, json: () => Promise.resolve(answer) });
+    };
+    vm.createContext(ctx);
+    vm.runInContext(
+        'var INTA_LEGAL_BASIS_OBJECTIONS_COOKIE = "inta_li_objections"; var intaLegalBasisAllowed;\n'
+        + 'var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=";\n'
+        + [...FN_NAMES, 'intaApplyFetchedLegalBasis', 'intaFetchLegalBasis'].map((name) => extractFunction(SRC, name)).join('\n\n')
+        + '\nfunction intaBuildNotRequiredRegexp() { window.notRequired = intaExemptLegalBasisServices(/hubspot|hsforms|hs-scripts|usemessages/i); }'
+        + '\nintaBuildNotRequiredRegexp();',
+        ctx
+    );
+    return ctx;
+}
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+const chat = { id: 'hubspot-chat', name: 'HubSpot Chat', purpose: 'functional', basis: 'legitimate_interest', match: ['usemessages\\.com'] };
+
+describe('legal basis services fetched on page load', () => {
+    test('asks for the site root domain, without cookies', () => {
+        const ctx = createFetchContext(undefined, { legalBasis: { services: [] } });
+        ctx.intaFetchLegalBasis();
+        expect(ctx.requests).toHaveLength(1);
+        expect(ctx.requests[0].url).toBe('https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=asasoftware.aero');
+        expect(ctx.requests[0].options.credentials).toBe('omit');
+    });
+
+    test('held until the answer arrives, then released by uc-core.js', async () => {
+        const ctx = createFetchContext(undefined, { legalBasis: { services: [forms, chat] } });
+        // Before the answer: blocked as config.js says (it has no list)
+        expect(ctx.notRequired.test('https://js-eu1.usemessages.com/x.js')).toBe(true);
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.notRequired.test('https://js-eu1.usemessages.com/x.js')).toBe(false);
+        expect(ctx.intaLegalBasisAllows('https://js.hsforms.net/forms/v2.js')).toBe(true);
+        // Ads and tracking stay blocked
+        expect(ctx.notRequired.test('https://js.hs-scripts.com/123.js')).toBe(true);
+        // uc-core.js isn't there yet, so it releases the held scripts when it arrives
+        expect(ctx.__intaLegalBasisReleasePending).toBe(true);
+    });
+
+    test('releases held scripts straight away once uc-core.js is loaded', async () => {
+        const ctx = createFetchContext(undefined, { legalBasis: { services: [chat] } });
+        vm.runInContext('function processExistingScripts() { window.releases++; }', ctx);
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.releases).toBe(1);
+        expect(ctx.__intaLegalBasisReleasePending).toBeUndefined();
+    });
+
+    test('the same list as config.js changes nothing and releases nothing', async () => {
+        const ctx = createFetchContext([forms], { legalBasis: { services: [forms] } });
+        vm.runInContext('function processExistingScripts() { window.releases++; }', ctx);
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.releases).toBe(0);
+    });
+
+    test('a service removed since config.js was written is blocked from then on', async () => {
+        const ctx = createFetchContext([forms], { legalBasis: { services: [] } });
+        expect(ctx.notRequired.test('https://js.hsforms.net/forms/v2.js')).toBe(false);
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.notRequired.test('https://js.hsforms.net/forms/v2.js')).toBe(true);
+    });
+
+    test('the platform rules still apply: device access and objections', async () => {
+        const ctx = createFetchContext(undefined, { legalBasis: { services: [{ ...chat, deviceAccess: true }, forms] } });
+        ctx.document.cookie = 'inta_li_objections=hubspot-forms';
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.notRequired.test('https://js-eu1.usemessages.com/x.js')).toBe(true);
+        expect(ctx.notRequired.test('https://js.hsforms.net/forms/v2.js')).toBe(true);
+    });
+
+    test('a failed request or an error answer keeps config.js\'s list', async () => {
+        for (const answer of [new Error('offline'), null, { error: 'x' }]) {
+            const ctx = createFetchContext([forms], answer);
+            ctx.intaFetchLegalBasis();
+            await flush();
+            expect(ctx.notRequired.test('https://js.hsforms.net/forms/v2.js')).toBe(false);
+            expect(ctx.INTA.settings.legalBasis.services).toEqual([forms]);
+        }
+    });
+
+    test('settings.legalBasisFetch = false turns it off', () => {
+        const ctx = createFetchContext(undefined, { legalBasis: { services: [chat] } });
+        ctx.INTA.settings.legalBasisFetch = false;
+        ctx.intaFetchLegalBasis();
+        expect(ctx.requests).toHaveLength(0);
+    });
+});

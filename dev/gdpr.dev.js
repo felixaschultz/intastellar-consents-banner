@@ -470,6 +470,50 @@ window.intaSetLegalBasisObjection = intaSetLegalBasisObjection;
 window.intaLegalBasisServices = intaLegalBasisServices;
 window.intaLegalBasisObjections = intaLegalBasisObjections;
 
+/*
+ * The current list from Legal Basis Tracking, fetched on every page load. config.js's
+ * copy works from the first line; the fetch brings changes made since config.js was
+ * written (or a list config.js never got). Until it answers, everything is blocked as
+ * config.js says: a service is briefly held, never briefly let through. When the answer
+ * differs, the blocking rules are rebuilt and held scripts are released, the same way a
+ * consent change does it; the observer and the script guard keep running throughout.
+ * The browser and the server cache the answer for 5 minutes, so it is one quick request
+ * per visitor. Turn it off with settings.legalBasisFetch = false in config.js.
+ */
+var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=";
+
+/** Puts a fetched list in place of config.js's and releases what it now allows. True when anything changed. */
+function intaApplyFetchedLegalBasis(legalBasis) {
+    if (!legalBasis || !Array.isArray(legalBasis.services)) return false;
+    window.INTA = window.INTA || {};
+    window.INTA.settings = window.INTA.settings || {};
+    var current = window.INTA.settings.legalBasis;
+    if (JSON.stringify((current && current.services) || []) === JSON.stringify(legalBasis.services)) return false;
+    window.INTA.settings.legalBasis = { services: legalBasis.services };
+    // The script guard works the allowed list out again on its next check...
+    intaLegalBasisAllowed = undefined;
+    // ...and the observer's pattern, once it exists, is rebuilt around it
+    if (window.notRequired) intaBuildNotRequiredRegexp();
+    // Scripts held so far: released here, or by uc-core.js when it arrives
+    if (typeof processExistingScripts === "function") processExistingScripts();
+    else window.__intaLegalBasisReleasePending = true;
+    return true;
+}
+
+function intaFetchLegalBasis() {
+    var settings = (window.INTA && window.INTA.settings) || {};
+    if (settings.legalBasisFetch === false || typeof fetch !== "function") return;
+    var domain = String(settings.rootDomain || location.hostname || "").toLowerCase().replace(/^www\./, "");
+    if (!domain) return;
+    fetch(INTA_LEGAL_BASIS_URL + encodeURIComponent(domain), { credentials: "omit" })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) { if (data) intaApplyFetchedLegalBasis(data.legalBasis); })
+        .catch(function () { /* config.js's list stays in force */ });
+}
+
+window.intaApplyFetchedLegalBasis = intaApplyFetchedLegalBasis;
+intaFetchLegalBasis();
+
 /* @uc-boot:end */
 /* ── Cookie detail list (dynamic, from API) ───────────────────────────── */
 let intaFoundCookieList;
@@ -5430,6 +5474,12 @@ function processExistingScripts() {
             blocked.parentElement?.replaceChild(iframe, blocked);
         }
     });
+}
+
+// A legal basis list that arrived before uc-core.js did (see intaApplyFetchedLegalBasis)
+if (window.__intaLegalBasisReleasePending) {
+    window.__intaLegalBasisReleasePending = false;
+    processExistingScripts();
 }
 
 
