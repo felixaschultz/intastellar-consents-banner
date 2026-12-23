@@ -249,12 +249,16 @@ function intaLegalBasisObjectable(service) {
     return service.basis === "legitimate_interest";
 }
 
-/** One RegExp for the services that may run on this visit, or null when there are none. */
-function intaLegalBasisAllowedRegexp() {
+/**
+ * One RegExp for the services that may run on this visit (objected: false), or for those the
+ * visitor objected to (objected: true); null when there are none.
+ */
+function intaLegalBasisAllowedRegexp(objected) {
     var objections = intaLegalBasisObjections();
     var patterns = [];
     intaLegalBasisServices().forEach(function (s) {
-        if (intaLegalBasisObjectable(s) && objections.indexOf(String(s.id)) !== -1) return;
+        var isObjected = intaLegalBasisObjectable(s) && objections.indexOf(String(s.id)) !== -1;
+        if (isObjected !== Boolean(objected)) return;
         s.match.forEach(function (p) {
             try {
                 new RegExp(p);
@@ -267,6 +271,17 @@ function intaLegalBasisAllowedRegexp() {
 
 /* undefined until first needed: the script guard and request interceptors can run before notRequired is built. */
 var intaLegalBasisAllowed;
+var intaLegalBasisObjected;
+
+/**
+ * True when a script src, inline body or request URL belongs to a service the visitor objected to.
+ * Those are blocked by their own hosts, whatever the consent categories say: a legitimate interest
+ * service needs no consent, so the category lists often don't cover it (HubSpot Forms, js.hsforms.net).
+ */
+function intaLegalBasisObjects(value) {
+    if (intaLegalBasisObjected === undefined) intaLegalBasisObjected = intaLegalBasisAllowedRegexp(true);
+    return Boolean(intaLegalBasisObjected && value && intaLegalBasisObjected.test(value));
+}
 
 /** True when a script src, inline body or request URL belongs to a service allowed on this visit. */
 function intaLegalBasisAllows(value) {
@@ -274,11 +289,16 @@ function intaLegalBasisAllows(value) {
     return Boolean(intaLegalBasisAllowed && value && intaLegalBasisAllowed.test(value));
 }
 
-/** Wraps the blocking RegExp so every existing notRequired.test() call lets legal basis services through. */
+/**
+ * Wraps the blocking RegExp so every existing notRequired.test() call lets legal basis services
+ * through, and blocks those the visitor objected to.
+ */
 function intaExemptLegalBasisServices(blockRegexp) {
-    intaLegalBasisAllowed = intaLegalBasisAllowedRegexp();
-    if (!intaLegalBasisAllowed) return blockRegexp;
+    intaLegalBasisAllowed = intaLegalBasisAllowedRegexp(false);
+    intaLegalBasisObjected = intaLegalBasisAllowedRegexp(true);
+    if (!intaLegalBasisAllowed && !intaLegalBasisObjected) return blockRegexp;
     blockRegexp.test = function (value) {
+        if (intaLegalBasisObjects(value)) return true;
         return RegExp.prototype.test.call(blockRegexp, value) && !intaLegalBasisAllows(value);
     };
     return blockRegexp;
@@ -312,16 +332,22 @@ window.intaLegalBasisObjections = intaLegalBasisObjections;
  */
 var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?v=1&domain=";
 
-/** Puts a fetched list in place of config.js's and releases what it now allows. True when anything changed. */
+/** Puts a fetched list in place of config.js's and releases what it now allows. True when the services changed. */
 function intaApplyFetchedLegalBasis(legalBasis) {
     if (!legalBasis || !Array.isArray(legalBasis.services)) return false;
     window.INTA = window.INTA || {};
     window.INTA.settings = window.INTA.settings || {};
     var current = window.INTA.settings.legalBasis;
-    if (JSON.stringify((current && current.services) || []) === JSON.stringify(legalBasis.services)) return false;
-    window.INTA.settings.legalBasis = { services: legalBasis.services };
+    // The table from the Legal Basis page (regulation → purpose → legal basis). For showing and
+    // recording which basis applies; it changes no blocking, since the categories set cookies.
+    var purposes = legalBasis.purposes && typeof legalBasis.purposes === "object" ? legalBasis.purposes : undefined;
+    var servicesSame = JSON.stringify((current && current.services) || []) === JSON.stringify(legalBasis.services);
+    window.INTA.settings.legalBasis = purposes ? { services: legalBasis.services, purposes: purposes } : { services: legalBasis.services };
+    if (typeof window.intaRenderLegalBasisLines === "function") window.intaRenderLegalBasisLines();
+    if (servicesSame) return false;
     // The script guard works the allowed list out again on its next check...
     intaLegalBasisAllowed = undefined;
+    intaLegalBasisObjected = undefined;
     // ...and the observer's pattern, once it exists, is rebuilt around it
     if (window.notRequired) intaBuildNotRequiredRegexp();
     // Scripts held so far: released here, or by uc-core.js when it arrives
@@ -342,6 +368,41 @@ function intaFetchLegalBasis() {
 }
 
 window.intaApplyFetchedLegalBasis = intaApplyFetchedLegalBasis;
+
+/** The legal basis of a purpose under a regulation from the Legal Basis page ("analytics", "GDPR"), or null. */
+function intaPurposeLegalBasis(purpose, framework) {
+    var purposes = window.INTA && window.INTA.settings && window.INTA.settings.legalBasis && window.INTA.settings.legalBasis.purposes;
+    var row = purposes && framework ? purposes[String(framework).toUpperCase()] : null;
+    var basis = row && row[purpose];
+    return typeof basis === "string" ? basis : null;
+}
+window.intaPurposeLegalBasis = intaPurposeLegalBasis;
+
+var INTA_EEA = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO"];
+
+/**
+ * The Legal Basis page's regulation (framework) for this visitor, from the geo lookup: the same
+ * mapping as getRegulationApplied() and legalBasisFramework() in collect.php, so the banner
+ * shows the row the consent is recorded with. UK and Switzerland use GDPR. Null when unknown.
+ */
+function intaVisitorLegalFramework() {
+    var s = window.INTA && window.INTA.settings;
+    if (s && typeof s.legalBasisFramework === "string" && s.legalBasisFramework) return s.legalBasisFramework.toUpperCase();
+    var g = window._intaGeo;
+    var c = g && g.country ? String(g.country).toUpperCase() : "";
+    var r = g && g.region_code ? String(g.region_code).toUpperCase() : "";
+    if (!c) return null;
+    if (c === "BR") return "LGPD";
+    if (c === "US") return { CA: "CCPA", VA: "CDPA", CO: "CPA", UT: "UCPA", CT: "CTDPA" }[r] || null;
+    if (c === "ZA") return "POPIA";
+    if (c === "TH" || c === "SG") return "PDPA";
+    if (c === "AU") return "APA";
+    if (c === "SA") return "PDPL";
+    if (c === "CA") return r === "QC" ? "LAW25" : "PIPEDA";
+    if (INTA_EEA.indexOf(c) !== -1 || c === "GB" || c === "CH") return "GDPR";
+    return null;
+}
+window.intaVisitorLegalFramework = intaVisitorLegalFramework;
 intaFetchLegalBasis();
 
 
@@ -414,7 +475,9 @@ function intaIsOwnScriptUrl(url) {
 
 /** Classify a script src/inline body against the existing per-category patterns. */
 function intaClassifyScriptContent(text) {
-    if (!text || intaLegalBasisAllows(text)) return null;
+    if (!text) return null;
+    if (intaLegalBasisObjects(text)) return "legal_basis_objected";
+    if (intaLegalBasisAllows(text)) return null;
     let compiled = intaGetCompiledScriptPatterns();
     for (let i = 0; i < compiled.length; i++) {
         let regexes = compiled[i].regexes;
@@ -426,6 +489,8 @@ function intaClassifyScriptContent(text) {
 }
 
 function intaScriptCategoryConsented(type) {
+    // A service the visitor objected to (Legal Basis Tracking) stays off whatever they consented to
+    if (type === "legal_basis_objected") return false;
     let c = window.intaCookieConsents;
     if (type === "statics") return c?.staticsticCookies === "checked";
     if (type === "marketing") return c?.advertisementCookies === "checked";
@@ -1025,6 +1090,7 @@ if (intaCookieConsents?.advertisementCookies === "checked") {
 }
 function getConsentTypeForUrl(url) {
     if (!url) return 'marketing';
+    if (intaLegalBasisObjects(url)) return 'legal_basis_objected';
     if (intaLegalBasisAllows(url)) return 'legal_basis';
     for (let i = 0; i < window.allScripts.length; i++) {
         let scriptType = window.allScripts[i].type;
@@ -1079,7 +1145,9 @@ function intaIsGvlPassThroughRequest(url) {
     return false;
 }
 function hasConsent(type) {
-    // type: 'functional', 'statistics', 'marketing', or 'legal_basis' for a service run without consent
+    // type: 'functional', 'statistics', 'marketing', 'legal_basis' for a service run without consent,
+    // or 'legal_basis_objected' for one the visitor objected to (never allowed)
+    if (type === 'legal_basis_objected') return false;
     if (type === 'legal_basis') return true;
     if (!window.intaCookieConsents) return false;
     if (type === 'functional') return window.intaCookieConsents.functionalCookies === 'checked';
@@ -1104,15 +1172,6 @@ let ALLOWLIST = [
     "https://analytics.consentsmanagement.com",
     "https://vendor-list.consensu.org",
     "/dev/gvl-local.json",
-    /* "https://forms.hsforms.com",
-    "https://js.hs-scripts.com",
-    "https://js.hsforms.net",
-    "https://api.hsforms.com",
-    "https://forms.hubspot.com",
-    "https://track.hubspot.com",
-    "https://js.usemessages.com",
-    "https://cdn2.hubspot.net",
-    "https://cdn.hsforms.net", */
     "https://cdn.weglot.com",
     "https://dev.visualwebsiteoptimizer.com",
     "https://www.google-analytics.com",
@@ -1192,6 +1251,8 @@ function intaIsSameSiteHost(targetHostname, pageHostname) {
 
 function isAllowed(url) {
     try {
+        // A service the visitor objected to goes on to the consent check, which blocks it
+        if (intaLegalBasisObjects(String(url))) return false;
         let parsedUrl = new URL(url, window.location.origin);
         // Allow all requests to the same origin
         if (parsedUrl.origin === window.location.origin) return true;

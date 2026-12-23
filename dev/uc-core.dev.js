@@ -850,6 +850,8 @@ function intaApplyGeoRegionalDefaults(data) {
             country: data && data.country,
             region_code: data && data.region_code,
         };
+        // The legal basis shown per category depends on the visitor's regulation
+        if (typeof window.intaRenderLegalBasisLines === "function") window.intaRenderLegalBasisLines();
     } catch (e) { /* ignore */ }
 
     if (data.country === "US" && data.region_code === "CA") {
