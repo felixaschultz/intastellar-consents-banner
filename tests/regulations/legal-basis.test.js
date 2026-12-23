@@ -103,7 +103,7 @@ function createFetchContext(configServices, answer) {
     vm.createContext(ctx);
     vm.runInContext(
         'var INTA_LEGAL_BASIS_OBJECTIONS_COOKIE = "inta_li_objections"; var intaLegalBasisAllowed;\n'
-        + 'var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=";\n'
+        + 'var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?v=1&domain=";\n'
         + [...FN_NAMES, 'intaApplyFetchedLegalBasis', 'intaFetchLegalBasis'].map((name) => extractFunction(SRC, name)).join('\n\n')
         + '\nfunction intaBuildNotRequiredRegexp() { window.notRequired = intaExemptLegalBasisServices(/hubspot|hsforms|hs-scripts|usemessages/i); }'
         + '\nintaBuildNotRequiredRegexp();',
@@ -119,7 +119,7 @@ describe('legal basis services fetched on page load', () => {
         const ctx = createFetchContext(undefined, { legalBasis: { services: [] } });
         ctx.intaFetchLegalBasis();
         expect(ctx.requests).toHaveLength(1);
-        expect(ctx.requests[0].url).toBe('https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=asasoftware.aero');
+        expect(ctx.requests[0].url).toBe('https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?v=1&domain=asasoftware.aero');
         expect(ctx.requests[0].options.credentials).toBe('omit');
     });
 

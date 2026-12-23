@@ -480,7 +480,7 @@ window.intaLegalBasisObjections = intaLegalBasisObjections;
  * The browser and the server cache the answer for 5 minutes, so it is one quick request
  * per visitor. Turn it off with settings.legalBasisFetch = false in config.js.
  */
-var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?domain=";
+var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?v=1&domain=";
 
 /** Puts a fetched list in place of config.js's and releases what it now allows. True when anything changed. */
 function intaApplyFetchedLegalBasis(legalBasis) {
