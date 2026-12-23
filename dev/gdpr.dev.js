@@ -216,6 +216,7 @@ let allScripts = window.allScripts = [
             "([\-\.]clearbitjs+)",
             "([\-\.]clearbitscripts+)",
             "([\-\.]optimizely+)",
+            
             "(?:cdn\\.segment|api\\.segment|[\\-\\.]segment\\.(?:com|io))",
             "([\-\.]quantserve+)[a-z]{2,5}(:[0-9]{1,5})?(\\\\.*)"
         ]
@@ -290,7 +291,7 @@ let allScripts = window.allScripts = [
             "([\-\.]taboola+)",
             "([\-\.]hubspot+)",
             "([\-\.]openai+)",
-            /* "([\-\.]hs-sites+)", */
+            "([\-\.]hs-sites+)",
             "([a-z]+){2,5}(:[0-9]{1,5})?(\\\\.*)"
         ]
     },
@@ -306,6 +307,9 @@ let allScripts = window.allScripts = [
             "([\-\.]qbrick+)",
             "([\-\.]klarna+)",
             "([\-\.]paypal+)",
+            "([\-\.]usersnap+)",
+            "([\-\.]hubspotforms+)",
+            "([\-\.]hsforms+)",
             "([\-\.]usersnap+)",
             "([\-\.]zoom+)",
             "([\-\.]cdnjs+)",

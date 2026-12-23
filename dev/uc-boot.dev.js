@@ -137,6 +137,8 @@ let allScripts = window.allScripts = [
             "([\-\.]klarna+)",
             "([\-\.]paypal+)",
             "([\-\.]usersnap+)",
+            "([\-\.]hubspotforms+)",
+            "([\-\.]hsforms+)",
             "([\-\.]zoom+)",
             "([\-\.]cdnjs+)",
             "([\-\.]jsdelivr+)",

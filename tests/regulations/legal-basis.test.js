@@ -4,6 +4,9 @@ const { extractFunction } = require('./helpers/extract-fn');
 const { SRC } = require('./helpers/gdpr-context');
 
 const FN_NAMES = [
+    'intaLegalBasisObjects',
+    'intaClassifyScriptContent',
+    'intaScriptCategoryConsented',
     'intaLegalBasisObjections',
     'intaLegalBasisServices',
     'intaLegalBasisObjectable',
@@ -24,7 +27,8 @@ function createContext(services, cookie = '') {
     ctx.window = ctx;
     vm.createContext(ctx);
     vm.runInContext(
-        'var INTA_LEGAL_BASIS_OBJECTIONS_COOKIE = "inta_li_objections"; var intaLegalBasisAllowed;\n'
+        'var INTA_LEGAL_BASIS_OBJECTIONS_COOKIE = "inta_li_objections"; var intaLegalBasisAllowed; var intaLegalBasisObjected;\n'
+        + 'function intaGetCompiledScriptPatterns() { return [{ type: "marketing", regexes: [/hubspot|hsforms|hs-scripts/i] }]; }\n'
         + FN_NAMES.map((name) => extractFunction(SRC, name)).join('\n\n')
         + '\nfunction intaBuildNotRequiredRegexp() { window.notRequired = intaExemptLegalBasisServices(/hubspot|hsforms|hs-scripts/i); }'
         + '\nintaBuildNotRequiredRegexp();',
@@ -104,7 +108,7 @@ function createFetchContext(configServices, answer) {
     vm.runInContext(
         'var INTA_LEGAL_BASIS_OBJECTIONS_COOKIE = "inta_li_objections"; var intaLegalBasisAllowed;\n'
         + 'var INTA_LEGAL_BASIS_URL = "https://apis.intastellarsolutions.com/analytics/settings/banner-legal-basis?v=1&domain=";\n'
-        + [...FN_NAMES, 'intaApplyFetchedLegalBasis', 'intaFetchLegalBasis'].map((name) => extractFunction(SRC, name)).join('\n\n')
+        + [...FN_NAMES, 'intaApplyFetchedLegalBasis', 'intaFetchLegalBasis', 'intaPurposeLegalBasis'].map((name) => extractFunction(SRC, name)).join('\n\n')
         + '\nfunction intaBuildNotRequiredRegexp() { window.notRequired = intaExemptLegalBasisServices(/hubspot|hsforms|hs-scripts|usemessages/i); }'
         + '\nintaBuildNotRequiredRegexp();',
         ctx
@@ -186,5 +190,37 @@ describe('legal basis services fetched on page load', () => {
         ctx.INTA.settings.legalBasisFetch = false;
         ctx.intaFetchLegalBasis();
         expect(ctx.requests).toHaveLength(0);
+    });
+
+    test('the purpose table is kept and readable, and changes no blocking', async () => {
+        const purposes = { GDPR: { analytics: 'legitimate_interest', marketing: 'consent' } };
+        const ctx = createFetchContext([forms], { legalBasis: { services: [forms], purposes } });
+        vm.runInContext('function processExistingScripts() { window.releases++; }', ctx);
+        ctx.intaFetchLegalBasis();
+        await flush();
+        expect(ctx.releases).toBe(0);
+        expect(ctx.intaPurposeLegalBasis('analytics', 'gdpr')).toBe('legitimate_interest');
+        expect(ctx.intaPurposeLegalBasis('analytics', 'CCPA')).toBeNull();
+        // Analytics scripts stay blocked until consent whatever the table says
+        expect(ctx.notRequired.test('https://js.hs-scripts.com/123.js')).toBe(true);
+    });
+
+    test('an objected service is blocked by its own hosts, even when no category lists it', () => {
+        const chat = { id: 'chat', name: 'Chat', purpose: 'functional', basis: 'legitimate_interest', match: ['usemessages\\.com'] };
+        const allowed = createContext([chat]);
+        expect(allowed.notRequired.test('https://js.usemessages.com/embed.js')).toBe(false);
+        const objected = createContext([chat], 'inta_li_objections=chat');
+        expect(objected.notRequired.test('https://js.usemessages.com/embed.js')).toBe(true);
+        expect(objected.intaClassifyScriptContent('https://js.usemessages.com/embed.js')).toBe('legal_basis_objected');
+        objected.intaCookieConsents = { functionalCookies: 'checked', staticsticCookies: 'checked', advertisementCookies: 'checked' };
+        expect(objected.intaScriptCategoryConsented('legal_basis_objected')).toBe(false);
+        expect(objected.intaLegalBasisObjects('https://example.com/app.js')).toBe(false);
+    });
+
+    test('withdrawing an objection lets the service run again', () => {
+        const chat = { id: 'chat', name: 'Chat', purpose: 'functional', basis: 'legitimate_interest', match: ['usemessages\\.com'] };
+        const ctx = createContext([chat], 'inta_li_objections=chat');
+        ctx.intaSetLegalBasisObjection('chat', false);
+        expect(ctx.notRequired.test('https://js.usemessages.com/embed.js')).toBe(false);
     });
 });
