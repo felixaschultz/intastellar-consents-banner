@@ -3809,6 +3809,12 @@ function processExistingScripts() {
     });
 }
 
+// A legal basis list that arrived before uc-core.js did (see intaApplyFetchedLegalBasis)
+if (window.__intaLegalBasisReleasePending) {
+    window.__intaLegalBasisReleasePending = false;
+    processExistingScripts();
+}
+
 
 
 function deleteAllCookies() {
