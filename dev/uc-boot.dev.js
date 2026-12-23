@@ -1104,7 +1104,7 @@ let ALLOWLIST = [
     "https://analytics.consentsmanagement.com",
     "https://vendor-list.consensu.org",
     "/dev/gvl-local.json",
-    "https://forms.hsforms.com",
+    /* "https://forms.hsforms.com",
     "https://js.hs-scripts.com",
     "https://js.hsforms.net",
     "https://api.hsforms.com",
@@ -1112,7 +1112,7 @@ let ALLOWLIST = [
     "https://track.hubspot.com",
     "https://js.usemessages.com",
     "https://cdn2.hubspot.net",
-    "https://cdn.hsforms.net",
+    "https://cdn.hsforms.net", */
     "https://cdn.weglot.com",
     "https://dev.visualwebsiteoptimizer.com",
     "https://www.google-analytics.com",

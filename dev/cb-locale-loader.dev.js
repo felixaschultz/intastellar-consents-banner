@@ -173,6 +173,59 @@
             + rows + '</section>';
     }
 
+    /*
+     * Each category's legal basis from the Legal Basis page (settings.legalBasis.purposes), for the
+     * visitor's regulation (GDPR Art. 13(1)(c)). Shown under the category's description; empty when
+     * the site set none. It changes no blocking: the categories always wait for consent.
+     * A locale can override the words as C.legalBasisLine = { label, object, bases: { id: text } }.
+     */
+    var INTA_LEGAL_BASIS_WORDS = {
+        en: ["Legal basis", "You can object by switching it off.", { consent: "Consent", legitimate_interest: "Legitimate interests", contract: "Contract", legal_obligation: "Legal obligation", vital_interest: "Vital interests", public_task: "Public task", opt_out: "You can opt out", express_consent: "Express consent", implied_consent: "Implied consent" }],
+        da: ["Retsgrundlag", "Du kan gøre indsigelse ved at slå det fra.", { consent: "Samtykke", legitimate_interest: "Legitim interesse", contract: "Kontrakt", legal_obligation: "Retlig forpligtelse", vital_interest: "Vitale interesser", public_task: "Offentlig myndighedsudøvelse" }],
+        de: ["Rechtsgrundlage", "Sie können widersprechen, indem Sie es ausschalten.", { consent: "Einwilligung", legitimate_interest: "Berechtigtes Interesse", contract: "Vertrag", legal_obligation: "Rechtliche Verpflichtung", vital_interest: "Lebenswichtige Interessen", public_task: "Öffentliche Aufgabe" }],
+        sv: ["Rättslig grund", "Du kan invända genom att stänga av det.", { consent: "Samtycke", legitimate_interest: "Berättigat intresse", contract: "Avtal", legal_obligation: "Rättslig förpliktelse", vital_interest: "Grundläggande intressen", public_task: "Allmänt intresse" }],
+        nb: ["Rettslig grunnlag", "Du kan protestere ved å slå det av.", { consent: "Samtykke", legitimate_interest: "Berettiget interesse", contract: "Avtale", legal_obligation: "Rettslig forpliktelse", vital_interest: "Vitale interesser", public_task: "Allmennhetens interesse" }],
+        nl: ["Rechtsgrond", "U kunt bezwaar maken door het uit te zetten.", { consent: "Toestemming", legitimate_interest: "Gerechtvaardigd belang", contract: "Overeenkomst", legal_obligation: "Wettelijke verplichting", vital_interest: "Vitale belangen", public_task: "Algemeen belang" }],
+        fr: ["Base juridique", "Vous pouvez vous y opposer en le désactivant.", { consent: "Consentement", legitimate_interest: "Intérêt légitime", contract: "Contrat", legal_obligation: "Obligation légale", vital_interest: "Intérêts vitaux", public_task: "Mission d'intérêt public" }],
+        es: ["Base jurídica", "Puede oponerse desactivándolo.", { consent: "Consentimiento", legitimate_interest: "Interés legítimo", contract: "Contrato", legal_obligation: "Obligación legal", vital_interest: "Intereses vitales", public_task: "Interés público" }],
+        it: ["Base giuridica", "Puoi opporti disattivandolo.", { consent: "Consenso", legitimate_interest: "Legittimo interesse", contract: "Contratto", legal_obligation: "Obbligo legale", vital_interest: "Interessi vitali", public_task: "Interesse pubblico" }],
+        pl: ["Podstawa prawna", "Możesz wnieść sprzeciw, wyłączając to.", { consent: "Zgoda", legitimate_interest: "Prawnie uzasadniony interes", contract: "Umowa", legal_obligation: "Obowiązek prawny", vital_interest: "Żywotne interesy", public_task: "Zadanie publiczne" }]
+    };
+
+    function intaLegalBasisWords() {
+        var P = window.__intaCmpLocalePayload;
+        var C = (P && P.categories) || {};
+        var slug = String((P && P.slug) || document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+        var w = INTA_LEGAL_BASIS_WORDS[slug] || INTA_LEGAL_BASIS_WORDS.en;
+        var o = C.legalBasisLine || {};
+        return { label: o.label || w[0], object: o.object || w[1], bases: o.bases || w[2], fallback: INTA_LEGAL_BASIS_WORDS.en[2] };
+    }
+
+    /** "Legal basis: Legitimate interests. You can object by switching it off." for a purpose, or "". */
+    window.intaLegalBasisLineText = function intaLegalBasisLineText(purpose) {
+        if (typeof window.intaPurposeLegalBasis !== "function" || typeof window.intaVisitorLegalFramework !== "function") return "";
+        var basis = window.intaPurposeLegalBasis(purpose, window.intaVisitorLegalFramework());
+        if (!basis) return "";
+        var W = intaLegalBasisWords();
+        var name = W.bases[basis] || W.fallback[basis] || basis.charAt(0).toUpperCase() + basis.slice(1).replace(/_/g, " ");
+        return W.label + ": " + name + "." + (basis === "legitimate_interest" ? " " + W.object : "");
+    };
+
+    /** Fills the category lines; run again when the legal basis or the visitor's location arrives. */
+    window.intaRenderLegalBasisLines = function intaRenderLegalBasisLines() {
+        var lines = document.querySelectorAll(".intaLegalBasisLine[data-inta-purpose]");
+        for (var i = 0; i < lines.length; i++) {
+            var text = window.intaLegalBasisLineText(lines[i].getAttribute("data-inta-purpose"));
+            lines[i].textContent = text;
+            lines[i].style.display = text ? "" : "none";
+        }
+    };
+
+    function intaLegalBasisLineHtml(purpose) {
+        var text = window.intaLegalBasisLineText(purpose);
+        return '<p class="intaLegalBasisLine" data-inta-purpose="' + purpose + '"' + (text ? "" : ' style="display:none;"') + '>' + intaEscapeHtml(text) + '</p>';
+    }
+
     window.intaBuildCmpUiFromLocale = function intaBuildCmpUiFromLocale(P) {
         if (!P || !P.categories) {
             if (typeof intastellarDevMode !== "undefined" && intastellarDevMode) {
@@ -275,11 +328,11 @@
             + '<section class="required">' + uidHtml
             + '<h3 class="intaExpandCookieList">' + C.necessary.title + ' <span class="intaCookieCount" id="inta-cookie-count-necessary">(' + intaCountCookiesInList(inta_requiredCookieList) + ')</span> <i class="intastellar__arrow"></i></h3><p>' + C.necessary.description + '</p>'
             + '<article class="intaCookieListOverview">' + listAllCookies(inta_requiredCookieList) + "</article></section>"
-            + "<section><h3 class=\"intaExpandCookieList\">" + C.functional.title + ' <span class="intaCookieCount" id="inta-cookie-count-functional"></span> <i class="intastellar__arrow"></i></h3><p>' + C.functional.description + '</p>'
+            + "<section><h3 class=\"intaExpandCookieList\">" + C.functional.title + ' <span class="intaCookieCount" id="inta-cookie-count-functional"></span> <i class="intastellar__arrow"></i></h3><p>' + C.functional.description + '</p>' + intaLegalBasisLineHtml("functional")
             + '<article class="intaCookieListOverview" id="inta-cookie-list-functional"></article></section>'
-            + "<section><h3 class=\"intaExpandCookieList\">" + C.statisic.title + ' <span class="intaCookieCount" id="inta-cookie-count-statistics"></span> <i class="intastellar__arrow"></i></h3><p>' + C.statisic.description + '</p>'
+            + "<section><h3 class=\"intaExpandCookieList\">" + C.statisic.title + ' <span class="intaCookieCount" id="inta-cookie-count-statistics"></span> <i class="intastellar__arrow"></i></h3><p>' + C.statisic.description + '</p>' + intaLegalBasisLineHtml("analytics")
             + '<article class="intaCookieListOverview" id="inta-cookie-list-statistics"></article></section>'
-            + "<section><h3 class=\"intaExpandCookieList\">" + C.marketing.title + ' <span class="intaCookieCount" id="inta-cookie-count-marketing"></span> <i class="intastellar__arrow"></i></h3><p>' + C.marketing.description + '</p>'
+            + "<section><h3 class=\"intaExpandCookieList\">" + C.marketing.title + ' <span class="intaCookieCount" id="inta-cookie-count-marketing"></span> <i class="intastellar__arrow"></i></h3><p>' + C.marketing.description + '</p>' + intaLegalBasisLineHtml("marketing")
             + '<article class="intaCookieListOverview" id="inta-cookie-list-marketing"></article></section>'
             /* Security and unclassified are informational-only categories from the cookie-banner API
                (no consent toggle). They're hidden until intaApplyCookieBannerApiData finds cookies in
