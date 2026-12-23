@@ -1261,11 +1261,8 @@ function isAllowed(url) {
         // Allow all requests to the same origin
         if (parsedUrl.origin === window.location.origin) return true;
 
-        if (
-            /(?:\.hubspot\.com|\.hsforms\.com|\.hs-scripts\.com|\.hsforms\.net|\.usemessages\.com|\.cdn2\.hubspot\.net|\.cdn\.hsforms\.net)$/i.test(parsedUrl.hostname)
-        ) {
-            return true;
-        }
+        // HubSpot (Forms, chat …) is not allowlisted here: when a site runs it under a
+        // legitimate interest, it comes through Legal Basis Tracking (intaLegalBasisAllows).
 
         // Allow if matches any allowlist origin
         if (ALLOWLIST.some(domain => parsedUrl.origin === domain)) return true;
