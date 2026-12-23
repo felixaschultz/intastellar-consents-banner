@@ -292,6 +292,8 @@ let allScripts = window.allScripts = [
             "([\-\.]hubspot+)",
             "([\-\.]openai+)",
             "([\-\.]hs-sites+)",
+            "([\-\.]hs-scripts+)",
+            "([\-\.]usemessages+)",
             "([a-z]+){2,5}(:[0-9]{1,5})?(\\\\.*)"
         ]
     },
