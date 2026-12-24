@@ -1533,6 +1533,11 @@ function loopBlock(addedNodes, script, logo) {
         if (!intaIsLoopBlockEmbedTarget(frae)) {
             return;
         }
+        // A legal basis service (e.g. the HubSpot chat iframe on app-eu1.hubspot.com) runs without consent
+        let legalBasisSrc = intaLoopBlockEmbedSrc(frae);
+        if (legalBasisSrc && intaLegalBasisAllows(legalBasisSrc)) {
+            return;
+        }
         if (getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.advertisementCookies === "checked"
             && intaCookieConsents?.functionalCookies === "checked" && intaCookieConsents?.staticsticCookies === "checked") {
             return;

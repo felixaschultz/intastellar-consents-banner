@@ -3790,7 +3790,8 @@ function processExistingScripts() {
     // Process blocked iframes that should now be allowed
     document.querySelectorAll('inta-consents-iframe[data-src], inta-consents[data-src]').forEach(blocked => {
         let type = blocked.querySelector('.--changePermission')?.dataset?.type;
-        if ((type === 'intMarketingCookies' && intaCookieConsents?.advertisementCookies === "checked") ||
+        if (intaLegalBasisAllows(blocked.getAttribute('data-src')) ||
+            (type === 'intMarketingCookies' && intaCookieConsents?.advertisementCookies === "checked") ||
             (type === 'intFunctionalCookies' && intaCookieConsents?.functionalCookies === "checked") ||
             (type === 'intStaticsCookies' && intaCookieConsents?.staticsticCookies === "checked")) {
 

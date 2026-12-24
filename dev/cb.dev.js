@@ -1986,7 +1986,10 @@ function intaHasStoredConsentCookie() {
 function intaApplyCmpVisibilityFromCookie() {
     var overlay = window._IntastellarConsentsBanner;
     var root = window.intaconsents;
-    var hasConsent = intaHasStoredConsentCookie();
+    // Jurisdiction Configuration can leave a visitor without a banner (regulation not enabled):
+    // the banner then stays closed as if they had chosen, and the settings button still opens it
+    var jurisdiction = window.__intaJurisdiction;
+    var hasConsent = intaHasStoredConsentCookie() || Boolean(jurisdiction && jurisdiction.showBanner === false);
     var isFloating = window.INTA && window.INTA.settings && window.INTA.settings.design === 'premium';
     var design = window.INTA && window.INTA.settings && window.INTA.settings.design;
 

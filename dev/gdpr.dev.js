@@ -539,7 +539,11 @@ function intaFetchLegalBasis() {
     if (!domain) return;
     fetch(INTA_LEGAL_BASIS_URL + encodeURIComponent(domain), { credentials: "omit" })
         .then(function (response) { return response.ok ? response.json() : null; })
-        .then(function (data) { if (data) intaApplyFetchedLegalBasis(data.legalBasis); })
+        .then(function (data) {
+            if (!data) return;
+            intaApplyFetchedLegalBasis(data.legalBasis);
+            intaApplyFetchedJurisdiction(data.jurisdiction);
+        })
         .catch(function () { /* config.js's list stays in force */ });
 }
 
@@ -579,6 +583,86 @@ function intaVisitorLegalFramework() {
     return null;
 }
 window.intaVisitorLegalFramework = intaVisitorLegalFramework;
+
+/*
+ * Jurisdiction Configuration (Settings → Jurisdiction in the CMP), fetched with the legal basis.
+ * { mode: "auto" } changes nothing: the banner works as it always has. In managed mode only the
+ * regulations the site enabled get a banner:
+ *   opt-in        scripts wait for consent (as without a configuration)
+ *   opt-out       scripts run until the visitor says no; a US opt-out (link or GPC) keeps marketing off
+ *   notice-only   scripts run; the banner informs and still lets the visitor say no
+ *   not enabled, or no regulation for the visitor: no banner, scripts run
+ * Until both the setting and the visitor's location are known, nothing changes, and a choice
+ * the visitor made always wins. Nothing is stored: a default isn't a consent.
+ */
+var INTA_JURISDICTION_AUTO_TYPES = { CCPA: "opt-out", CDPA: "opt-out", CPA: "opt-out", UCPA: "opt-out", CTDPA: "opt-out", APA: "opt-out" };
+
+/** What the configuration means for this visitor: { framework, type, showBanner, runBeforeChoice }, or null for no change. */
+function intaJurisdictionDecision(jurisdiction, framework, locationKnown) {
+    if (!jurisdiction || jurisdiction.mode !== "managed" || !jurisdiction.frameworks || !locationKnown) return null;
+    var f = framework ? jurisdiction.frameworks[framework] : null;
+    if (!f || f.enabled !== true) return { framework: framework || null, type: "none", showBanner: false, runBeforeChoice: true };
+    var type = !f.bannerType || f.bannerType === "auto" ? (INTA_JURISDICTION_AUTO_TYPES[framework] || "opt-in") : f.bannerType;
+    if (type !== "opt-out" && type !== "notice-only") return { framework: framework, type: "opt-in", showBanner: true, runBeforeChoice: false };
+    return { framework: framework, type: type, showBanner: true, runBeforeChoice: true };
+}
+
+/** Whether the visitor has made a choice (the consent cookie), read without needing uc-core. */
+function intaHasStoredConsentChoice() {
+    var name = window.int_hideCookieBannerName || "IntastellarConsentSolution";
+    var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+    return Boolean(m && decodeURIComponent(m[1]).indexOf("__inta") > -1);
+}
+
+/** Tells already-loaded tags about consents granted by default (opt-out and notice-only regions). */
+function intaApplyJurisdictionSignals(marketing) {
+    try {
+        gtag("consent", "update", {
+            analytics_storage: "granted", functionality_storage: "granted", personalization_storage: "granted",
+            ad_storage: marketing ? "granted" : "denied", ad_user_data: marketing ? "granted" : "denied", ad_personalization: marketing ? "granted" : "denied"
+        });
+    } catch (e) { /* ignore */ }
+    try {
+        (window._hsp = window._hsp || []).push(["setHubSpotCookieConsent", { analytics: true, advertisement: marketing, functional: true }]);
+    } catch (e) { /* ignore */ }
+    try {
+        if (marketing && window.uetq && typeof window.uetq.push === "function") window.uetq.push("consent", "update", { ad_storage: "granted" });
+    } catch (e) { /* ignore */ }
+}
+
+/** Applies the configuration once the setting and the visitor's location are both known. True when scripts were released. */
+function intaApplyJurisdiction() {
+    var settings = (window.INTA && window.INTA.settings) || {};
+    var decision = intaJurisdictionDecision(settings.jurisdiction, intaVisitorLegalFramework(), Boolean(window._intaGeo && window._intaGeo.country));
+    window.__intaJurisdiction = decision;
+    if (!decision) return false;
+    if (typeof window.intaApplyCmpVisibilityFromCookie === "function") window.intaApplyCmpVisibilityFromCookie();
+    if (!decision.runBeforeChoice || window.__intaJurisdictionGranted || intaHasStoredConsentChoice()) return false;
+    window.__intaJurisdictionGranted = true;
+    var marketing = !(typeof intaUsSaleOptedOut === "function" && intaUsSaleOptedOut());
+    intaCookieConsents = window.intaCookieConsents = {
+        functionalCookies: "checked",
+        staticsticCookies: "checked",
+        advertisementCookies: marketing ? "checked" : false,
+        jurisdictionDefault: true
+    };
+    intaApplyJurisdictionSignals(marketing);
+    if (window.notRequired) intaBuildNotRequiredRegexp();
+    if (typeof processExistingScripts === "function") processExistingScripts();
+    else window.__intaLegalBasisReleasePending = true;
+    return true;
+}
+
+/** Takes the configuration from the fetch (banner-legal-basis) and applies it. */
+function intaApplyFetchedJurisdiction(jurisdiction) {
+    if (!jurisdiction || typeof jurisdiction !== "object") return false;
+    window.INTA = window.INTA || {};
+    window.INTA.settings = window.INTA.settings || {};
+    window.INTA.settings.jurisdiction = jurisdiction;
+    return intaApplyJurisdiction();
+}
+window.intaApplyJurisdiction = intaApplyJurisdiction;
+window.intaApplyFetchedJurisdiction = intaApplyFetchedJurisdiction;
 intaFetchLegalBasis();
 
 /* @uc-boot:end */
@@ -2029,6 +2113,8 @@ function intaApplyGeoRegionalDefaults(data) {
     } else if (window.INTA?.settings?.pdpl) {
         window.INTA.settings.pdpl = false;
     }
+    // Jurisdiction Configuration needs the visitor's regulation (after GPC, so an opt-out holds)
+    if (typeof intaApplyJurisdiction === "function") intaApplyJurisdiction();
 }
 
 function intaGeoAlreadyConfigured() {
@@ -5082,6 +5168,11 @@ function loopBlock(addedNodes, script, logo) {
         if (!intaIsLoopBlockEmbedTarget(frae)) {
             return;
         }
+        // A legal basis service (e.g. the HubSpot chat iframe on app-eu1.hubspot.com) runs without consent
+        let legalBasisSrc = intaLoopBlockEmbedSrc(frae);
+        if (legalBasisSrc && intaLegalBasisAllows(legalBasisSrc)) {
+            return;
+        }
         if (getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.advertisementCookies === "checked"
             && intaCookieConsents?.functionalCookies === "checked" && intaCookieConsents?.staticsticCookies === "checked") {
             return;
@@ -5521,7 +5612,8 @@ function processExistingScripts() {
     // Process blocked iframes that should now be allowed
     document.querySelectorAll('inta-consents-iframe[data-src], inta-consents[data-src]').forEach(blocked => {
         let type = blocked.querySelector('.--changePermission')?.dataset?.type;
-        if ((type === 'intMarketingCookies' && intaCookieConsents?.advertisementCookies === "checked") ||
+        if (intaLegalBasisAllows(blocked.getAttribute('data-src')) ||
+            (type === 'intMarketingCookies' && intaCookieConsents?.advertisementCookies === "checked") ||
             (type === 'intFunctionalCookies' && intaCookieConsents?.functionalCookies === "checked") ||
             (type === 'intStaticsCookies' && intaCookieConsents?.staticsticCookies === "checked")) {
 
