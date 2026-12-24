@@ -928,6 +928,8 @@ function intaApplyGeoRegionalDefaults(data) {
     } else if (window.INTA?.settings?.pdpl) {
         window.INTA.settings.pdpl = false;
     }
+    // Jurisdiction Configuration needs the visitor's regulation (after GPC, so an opt-out holds)
+    if (typeof intaApplyJurisdiction === "function") intaApplyJurisdiction();
 }
 
 function intaGeoAlreadyConfigured() {
