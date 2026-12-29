@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Dengan mengklik 'Terima', anda bersetuju dengan semua tujuan ini. Sebagai alternatif, anda boleh memilih tujuan tertentu yang anda setujui dengan menandakan kotak semak dan mengklik 'Simpan Tetapan'.</p>"
             + "<p>Anda boleh menarik balik persetujuan anda pada bila-bila masa dengan mengklik ikon kecil di penjuru bawah " + arrangeWord + " laman web.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Dasar privasi Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Dasar privasi Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

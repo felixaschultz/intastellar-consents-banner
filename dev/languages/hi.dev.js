@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>'स्वीकार करें' पर क्लिक करके, आप इन सभी उद्देश्यों के लिए सहमति देते हैं। वैकल्पिक रूप से, आप चेकबॉक्स को चिह्नित करके और 'सेटिंग्स सहेजें' पर क्लिक करके उन विशिष्ट उद्देश्यों का चयन कर सकते हैं जिनसे आप सहमत हैं।</p>"
             + "<p>आप वेबसाइट के निचले " + arrangeWord + " कोने में छोटे आइकन पर क्लिक करके किसी भी समय अपनी सहमति वापस ले सकते हैं।</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International गोपनीयता नीति</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International गोपनीयता नीति</button>',
         categories: categories
     };
 })();

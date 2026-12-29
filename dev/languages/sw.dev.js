@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Kwa kubofya 'Kubali', unakubali madhumuni haya yote. Vinginevyo, unaweza kuchagua madhumuni mahususi unayokubaliana nayo kwa kuweka alama kwenye visanduku na kubofya 'Hifadhi Mipangilio'.</p>"
             + "<p>Unaweza kuondoa idhini yako wakati wowote kwa kubofya aikoni ndogo kwenye kona ya chini " + arrangeWord + " ya tovuti.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Sera ya faragha ya Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Sera ya faragha ya Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

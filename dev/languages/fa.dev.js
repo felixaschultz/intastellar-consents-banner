@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>با کلیک روی «پذیرفتن»، شما با تمام این اهداف موافقت می‌کنید. همچنین می‌توانید با علامت زدن کادرها و کلیک روی «ذخیره تنظیمات»، اهداف خاصی را که با آن‌ها موافقید انتخاب کنید.</p>"
             + "<p>می‌توانید در هر زمان با کلیک روی نماد کوچک در گوشه پایین " + arrangeWord + " وب‌سایت، رضایت خود را پس بگیرید.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">خط‌مشی حریم خصوصی Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">خط‌مشی حریم خصوصی Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

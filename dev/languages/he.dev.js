@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>בלחיצה על 'אישור', אתה מסכים לכל המטרות הללו. לחלופין, תוכל לבחור את המטרות הספציפיות שאתה מסכים להן על ידי סימון התיבות ולחיצה על 'שמור הגדרות'.</p>"
             + "<p>תוכל למשוך את הסכמתך בכל עת על ידי לחיצה על הסמל הקטן בפינה ה" + arrangeWord + " התחתונה של האתר.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">מדיניות הפרטיות של Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">מדיניות הפרטיות של Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

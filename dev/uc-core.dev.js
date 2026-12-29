@@ -809,6 +809,10 @@ let intaCookieConsentsUserId = (getCookie(int_hideCookieBannerName)) ? JSON.pars
 /** Intastellar script URL when `document.currentScript` is null (Remix, Vite, Webpack, ES modules). */
 
 let isWordPress = document.getElementById('intastellar-gdpr-settings-js') !== null;
+// Declared in uc-core only. uc-boot code reads them behind `typeof X !== "undefined"` guards:
+// a second `let` in uc.js would make an older cached uc-core.js (or the reverse) fail to load
+// with "Can't create duplicate variable", and an unguarded read before uc-core.js arrives threw
+// "FunctionalCheckbox is not defined", aborting the script observer for that batch of nodes.
 let FunctionalCheckbox = document.querySelector("#functional");
 let StaticsCheckBox = document.querySelector("#statics");
 let MarketingCheckBox = document.querySelector("#marketing");
@@ -931,6 +935,8 @@ function intaApplyGeoRegionalDefaults(data) {
     }
     // Jurisdiction Configuration needs the visitor's regulation (after GPC, so an opt-out holds)
     if (typeof intaApplyJurisdiction === "function") intaApplyJurisdiction();
+    // Show the rights buttons for the laws that apply here (the banner was likely built already)
+    if (typeof window.intaSyncRightsButtons === "function") window.intaSyncRightsButtons();
 }
 
 function intaGeoAlreadyConfigured() {
@@ -3781,9 +3787,11 @@ function processExistingScripts() {
         if (!stillBlocked) {
             // This script should now be allowed - replace it
             let newScript = document.createElement('script');
-            newScript.type = 'text/javascript';
+            // Back to the type it had before it was blocked (module stays module)
+            let origType = intaOriginalScriptType(script);
+            if (origType) newScript.type = origType;
             if (src) newScript.src = src;
-            if (script.innerText) newScript.text = script.innerText;
+            if (script.textContent) newScript.text = script.textContent;
             script.parentNode?.replaceChild(newScript, script);
         }
     });

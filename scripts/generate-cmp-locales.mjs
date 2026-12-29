@@ -92,22 +92,20 @@ function transformSettingsTemplate(raw) {
 
 function buildSettingsSuffix(meta) {
     const chunks = [];
-    if (meta.popiaLabel) {
-        chunks.push(
-            '(window.INTA && window.INTA.settings && window.INTA.settings.popia ? \''
-            + '<button onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">'
-            + meta.popiaLabel.replace(/'/g, "\\'")
-            + "</button>' : \"\")"
-        );
-    }
-    if (meta.lgpdLabel) {
-        chunks.push(
-            '(window.INTA && window.INTA.settings && window.INTA.settings.lgpd ? \''
-            + '<button onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">'
-            + meta.lgpdLabel.replace(/'/g, "\\'")
-            + "</button>' : \"\")"
-        );
-    }
+    // Rights buttons are always rendered and hidden unless the visitor's location turned the
+    // law on (flag === true). The banner is often built before the location lookup returns,
+    // and a site's `lgpd: { on: true }` config object is truthy, so a conditional render showed
+    // the LGPD button to every visitor; window.intaSyncRightsButtons() updates them later.
+    const rightsButton = (flag, fn, label) =>
+        "'<button data-inta-rights=\"" + flag + "\"' + (window.INTA && window.INTA.settings && window.INTA.settings." + flag + " === true ? '' : ' hidden') + "
+        + "' onclick=\"" + fn + "()\" class=\"intastellarCookie-settings__privacyLink\">"
+        + label.replace(/'/g, "\\'")
+        + "</button>'";
+    // Every locale gets both: without a translated label the button is named in its modal's
+    // language (the LGPD modal is Portuguese, the POPIA modal English). Before, 33 locales had
+    // no LGPD/POPIA button at all, so those visitors could not open the rights modal.
+    chunks.push(rightsButton("popia", "showPOPIAModal", meta.popiaLabel || "Your Privacy Rights (POPIA)"));
+    chunks.push(rightsButton("lgpd", "showLGPDModal", meta.lgpdLabel || "Seus direitos de privacidade (LGPD)"));
     chunks.push(
         "'<button onClick=\"showPrivacy()\" class=\"intastellarCookie-settings__privacyLink\">"
         + meta.privacyPolicyButton.replace(/'/g, "\\'")
@@ -200,7 +198,8 @@ function main() {
             }
             bannerExpr = parsed.bannerExpr;
             settingsMessageExpr = parsed.settingsMessageExpr;
-            settingsSuffixExpr = parsed.settingsSuffixExpr;
+            // Rebuilt from the catalog so changes to the rights buttons reach every locale
+            settingsSuffixExpr = meta.privacyPolicyButton ? buildSettingsSuffix(meta) : parsed.settingsSuffixExpr;
         }
 
         const categories = LANG_CATEGORIES[meta.langKey];

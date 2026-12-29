@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Kliknutím na „Přijmout“ souhlasíte se všemi těmito účely. Případně si můžete vybrat konkrétní účely, se kterými souhlasíte, zaškrtnutím políček a kliknutím na „Uložit nastavení“.</p>"
             + "<p>Svůj souhlas můžete kdykoli odvolat kliknutím na malou ikonu v " + arrangeWord + " dolním rohu webu.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Zásady ochrany osobních údajů Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Zásady ochrany osobních údajů Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

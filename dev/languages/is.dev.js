@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Með því að smella á 'Samþykkja' samþykkir þú alla þessa tilgangi. Að öðrum kosti geturðu valið tiltekna tilgangi sem þú samþykkir með því að haka við reitina og smella á 'Vista stillingar'.</p>"
             + "<p>Þú getur afturkallað samþykki þitt hvenær sem er með því að smella á litla táknið neðst " + arrangeWord + " á vefsíðunni.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Persónuverndarstefna Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Persónuverndarstefna Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

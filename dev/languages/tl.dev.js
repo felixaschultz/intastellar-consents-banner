@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Sa pag-click ng 'Tanggapin', sumasang-ayon ka sa lahat ng layuning ito. Bilang alternatibo, maaari mong piliin ang mga tiyak na layunin na sinasang-ayunan mo sa pamamagitan ng pag-check sa mga checkbox at pag-click sa 'I-save ang mga Setting'.</p>"
             + "<p>Maaari mong bawiin ang iyong pahintulot anumang oras sa pamamagitan ng pag-click sa maliit na icon sa ibabang " + arrangeWord + " sulok ng website.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Patakaran sa privacy ng Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Patakaran sa privacy ng Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

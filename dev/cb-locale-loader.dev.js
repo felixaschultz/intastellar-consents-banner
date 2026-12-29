@@ -260,7 +260,7 @@
             // rights buttons too, or nova visitors could not open any rights modal. Only the
             // rights buttons (POPIA/LGPD, with their translated labels) from the suffix — not
             // its "Intastellar Solutions privacy policy" link.
-            + ((P.settingsMessageSuffix || "").match(/<button onclick="show(?:POPIA|LGPD)Modal\(\)"[^>]*>[\s\S]*?<\/button>/g) || []).join("")
+            + ((P.settingsMessageSuffix || "").match(/<button data-inta-rights="[^"]*"[^>]*>[\s\S]*?<\/button>/g) || []).join("")
             + intaRegionalRightsButtonsHtml()
             + (window.INTA.settings.design == "banner" && window.innerWidth > 768 ? generatePoweredBy() : "");
         var builtCookieBtn = generateCookieButtons(P.acceptLabel || "Accept", P.declineLabel || "Decline", P.settingsLabel || "Settings");
@@ -327,6 +327,8 @@
         var style = document.createElement("style");
         style.id = "inta-fineprint-styles";
         style.textContent = [
+            // Rights buttons that don't apply to this visitor (designs set display on these buttons)
+            "[data-inta-rights][hidden]{display:none!important;}",
             ".intastellarCookie-consentModeNotice,.inta-tcf-notice p{font-size:12.5px!important;line-height:1.5!important;opacity:.78;}",
             ".intastellarCookie-consentModeNotice{margin-top:12px!important;padding-top:10px!important;border-top:1px solid rgba(128,128,128,.3);}",
             ".inta-tcf-notice{margin-top:6px!important;}",
@@ -344,16 +346,34 @@
      * PIPEDA in Quebec, matching which modal is created. Before this, these four modals were
      * built but nothing opened them.
      */
-    function intaRegionalRightsButtonsHtml() {
+    function intaRightsButtonVisible(flag) {
         var S = (window.INTA && window.INTA.settings) || {};
-        function btn(fn, label) {
-            return '<button onclick="' + fn + '()" class="intastellarCookie-settings__privacyLink">' + label + "</button>";
-        }
-        return (S.law25 ? btn("showLaw25Modal", "Vos droits en matière de vie privée (Loi 25)")
-                : S.pipeda ? btn("showPIPEDAModal", "Your Privacy Rights (PIPEDA)") : "")
-            + (S.australianPrivacy ? btn("showAustralianPrivacyModal", "Your Privacy Rights (Australian Privacy Act)") : "")
-            + (S.pdpl ? btn("showPDPLModal", "حقوقك في الخصوصية (PDPL)") : "");
+        // Only a flag set by the location lookup (true) counts; a site's config object does not.
+        if (flag === "pipeda") return S.pipeda === true && S.law25 !== true;
+        return S[flag] === true;
     }
+
+    function intaRegionalRightsButtonsHtml() {
+        function btn(flag, fn, label) {
+            return '<button data-inta-rights="' + flag + '"' + (intaRightsButtonVisible(flag) ? "" : " hidden")
+                + ' onclick="' + fn + '()" class="intastellarCookie-settings__privacyLink">' + label + "</button>";
+        }
+        return btn("law25", "showLaw25Modal", "Vos droits en matière de vie privée (Loi 25)")
+            + btn("pipeda", "showPIPEDAModal", "Your Privacy Rights (PIPEDA)")
+            + btn("australianPrivacy", "showAustralianPrivacyModal", "Your Privacy Rights (Australian Privacy Act)")
+            + btn("pdpl", "showPDPLModal", "حقوقك في الخصوصية (PDPL)");
+    }
+
+    /*
+     * The banner is usually built before the visitor's location is known. All rights buttons
+     * are rendered hidden and this shows the ones that apply; intaApplyGeoRegionalDefaults
+     * (uc.js) calls it once the location lookup has set the flags.
+     */
+    window.intaSyncRightsButtons = function intaSyncRightsButtons() {
+        document.querySelectorAll("[data-inta-rights]").forEach(function (b) {
+            b.hidden = !intaRightsButtonVisible(b.getAttribute("data-inta-rights"));
+        });
+    };
 
     window.intaBuildCmpSettingsFooterHtml = function intaBuildCmpSettingsFooterHtml(C) {
         var uidHtml = "<p>ID: " + ((getCookie(int_hideCookieBannerName))
@@ -432,8 +452,8 @@
                 + "<ol><li>Functionality</li><li>Analytics</li><li>Advertising</li></ol>"
                 + "<p>By clicking 'Accept', you consent to all of these purposes. Alternatively, you can select the specific purposes you agree to by ticking the checkboxes and clicking 'Save Settings'.</p>"
                 + "<p>You can withdraw your consent at any time by clicking the small icon in the bottom " + arrangeWord + " corner of the website.</p>",
-            settingsMessageSuffix: (window.INTA && window.INTA.settings && window.INTA.settings.popia ? '<button onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights POPIA</button>' : "")
-                + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd ? '<button onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights LGPD</button>' : "")
+            settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights POPIA</button>'
+                + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights LGPD</button>'
                 + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International privacy policy</button>',
             categories: {
                 saveSettings: "Decline All",

@@ -6463,6 +6463,21 @@ function learnMore(e) {
 /* - - - Helper function for saving settings - - - */
 
 /* - - - END - - - */
+/*
+ * Block or allow a page script by type, leaving non-JavaScript scripts (JSON-LD, templates)
+ * alone: a JSON-LD block that mentions facebook.com used to become text/blocked here, and
+ * processExistingScripts then ran it as JavaScript ("Unexpected token ':'"). Uses uc.js's
+ * intaSetScriptType, which also restores the original type (module) on release.
+ */
+function intaCbSetScriptType(script, type) {
+    if (typeof intaSetScriptType === "function") return intaSetScriptType(script, type);
+    let t = (script.getAttribute("type") || "").trim().toLowerCase();
+    if (t && t !== "text/blocked" && t !== "module" && !/(java|ecma|j|live)script/.test(t)) return;
+    if (type === "text/blocked" ? t === "text/blocked" : t !== "text/blocked") return;
+    if (type === "text/blocked") { script.setAttribute("data-inta-type", script.getAttribute("type") || ""); script.type = type; }
+    else { let o = script.getAttribute("data-inta-type"); if (o) script.setAttribute("type", o); else script.removeAttribute("type"); }
+}
+
 function updateConsents(consent, type = null) {
 
     window.allScripts.map((script) => {
@@ -6471,7 +6486,7 @@ function updateConsents(consent, type = null) {
                 document.querySelectorAll("script").forEach((script) => {
 
                     if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                        script.type = "text/javascript";
+                        intaCbSetScriptType(script, "text/javascript");
                     }
                 })
             })
@@ -6549,7 +6564,7 @@ function updateConsents(consent, type = null) {
                 script.scripts.forEach((src) => {
                     document.querySelectorAll("script").forEach((script) => {
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
                         }
                     })
                 })
@@ -6566,7 +6581,7 @@ function updateConsents(consent, type = null) {
                 script.scripts.forEach((src) => {
                     document.querySelectorAll("script").forEach((script) => {
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
                         }
                     })
                 })
@@ -6585,7 +6600,7 @@ function updateConsents(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
 
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
                         }
                     })
                 })
@@ -6622,7 +6637,7 @@ function updateConsents(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
 
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
                         }
                     })
                 })
@@ -6651,7 +6666,7 @@ function updateConsents(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
 
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
                         }
                     })
                 })
@@ -6689,7 +6704,7 @@ function updateConsents(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
 
                         if (new RegExp(src, "ig").test(script.src) || script.innerText.indexOf(src) > -1) {
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
                         }
                     })
                 })
@@ -6732,7 +6747,7 @@ function saveINTCookieSettings(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText)) {
 
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
 
                         }
                     })
@@ -6759,7 +6774,7 @@ function saveINTCookieSettings(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText)) {
 
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
 
                         }
                     })
@@ -6784,7 +6799,7 @@ function saveINTCookieSettings(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText)) {
 
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
 
                         }
                     })
@@ -6805,7 +6820,7 @@ function saveINTCookieSettings(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText)) {
 
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
 
                         }
                     })
@@ -6834,7 +6849,7 @@ function saveINTCookieSettings(consent, type = null) {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText)) {
 
-                            script.type = "text/javascript";
+                            intaCbSetScriptType(script, "text/javascript");
 
                         }
                     })
@@ -6859,7 +6874,7 @@ function saveINTCookieSettings(consent, type = null) {
                 script.scripts.forEach((src) => {
                     document.querySelectorAll("script").forEach((script) => {
                         if (window.notRequired.test(script.src) || window.notRequired.test(script.innerText) > -1) {
-                            script.type = "text/blocked";
+                            intaCbSetScriptType(script, "text/blocked");
                         }
                     })
                 })

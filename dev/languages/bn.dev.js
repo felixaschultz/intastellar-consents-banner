@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>'গ্রহণ করুন'-এ ক্লিক করে, আপনি এই সমস্ত উদ্দেশ্যে সম্মতি দেন। বিকল্পভাবে, চেকবক্স চিহ্নিত করে এবং 'সেটিংস সংরক্ষণ করুন'-এ ক্লিক করে আপনি যে নির্দিষ্ট উদ্দেশ্যগুলোতে সম্মত তা নির্বাচন করতে পারেন।</p>"
             + "<p>আপনি ওয়েবসাইটের নিচের " + arrangeWord + " কোণায় থাকা ছোট আইকনে ক্লিক করে যেকোনো সময় আপনার সম্মতি প্রত্যাহার করতে পারেন।</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International-এর গোপনীয়তা নীতি</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International-এর গোপনীয়তা নীতি</button>',
         categories: categories
     };
 })();

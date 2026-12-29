@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>S klikom na „Sprejmi” se strinjate z vsemi temi nameni. Druga možnost je, da izberete določene namene, s katerimi se strinjate, tako da označite potrditvena polja in kliknete „Shrani nastavitve”.</p>"
             + "<p>Svojo privolitev lahko kadar koli prekličete s klikom na majhno ikono v spodnjem " + arrangeWord + " kotu spletne strani.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Politika zasebnosti Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Politika zasebnosti Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

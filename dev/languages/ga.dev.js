@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Trí chliceáil ar 'Glac Leis', tugann tú toiliú do na críocha seo go léir. Nó, is féidir leat na críocha sonracha lena n-aontaíonn tú a roghnú trí na boscaí seiceála a mharcáil agus cliceáil ar 'Sábháil Socruithe'.</p>"
             + "<p>Is féidir leat do thoiliú a tharraingt siar am ar bith trí chliceáil ar an deilbhín beag sa chúinne " + arrangeWord + " íochtair den suíomh gréasáin.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Beartas príobháideachais Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Beartas príobháideachais Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

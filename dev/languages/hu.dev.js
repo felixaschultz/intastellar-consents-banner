@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Az „Elfogadás” gombra kattintva Ön hozzájárul mindezen célokhoz. Alternatív megoldásként kiválaszthatja azokat a konkrét célokat, amelyekhez hozzájárul, a jelölőnégyzetek bejelölésével és a „Beállítások mentése” gombra kattintva.</p>"
             + "<p>Hozzájárulását bármikor visszavonhatja a weboldal alsó " + arrangeWord + " sarkában található kis ikonra kattintva.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International adatvédelmi szabályzata</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International adatvédelmi szabályzata</button>',
         categories: categories
     };
 })();

@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Făcând clic pe „Acceptă”, vă dați consimțământul pentru toate aceste scopuri. Alternativ, puteți selecta scopurile specifice cu care sunteți de acord, bifând casetele și făcând clic pe „Salvează setările”.</p>"
             + "<p>Vă puteți retrage consimțământul în orice moment făcând clic pe pictograma mică din colțul din " + arrangeWord + " jos al site-ului.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Politica de confidențialitate Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Politica de confidențialitate Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

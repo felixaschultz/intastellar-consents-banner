@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>'قبول کریں' پر کلک کرکے، آپ ان تمام مقاصد کے لیے رضامندی دیتے ہیں۔ متبادل کے طور پر، آپ چیک باکسز کو نشان زد کرکے اور 'ترتیبات محفوظ کریں' پر کلک کرکے مخصوص مقاصد کا انتخاب کر سکتے ہیں جن سے آپ متفق ہیں۔</p>"
             + "<p>آپ کسی بھی وقت ویب سائٹ کے نیچے " + arrangeWord + " کونے میں موجود چھوٹے آئیکن پر کلک کرکے اپنی رضامندی واپس لے سکتے ہیں۔</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International کی رازداری کی پالیسی</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International کی رازداری کی پالیسی</button>',
         categories: categories
     };
 })();

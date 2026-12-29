@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Bằng cách nhấp vào 'Chấp nhận', bạn đồng ý với tất cả các mục đích này. Ngoài ra, bạn có thể chọn các mục đích cụ thể mà bạn đồng ý bằng cách đánh dấu vào các hộp kiểm và nhấp vào 'Lưu cài đặt'.</p>"
             + "<p>Bạn có thể rút lại sự đồng ý của mình bất cứ lúc nào bằng cách nhấp vào biểu tượng nhỏ ở góc dưới bên " + arrangeWord + " của trang web.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Chính sách quyền riêng tư của Intastellar Solutions, International</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Chính sách quyền riêng tư của Intastellar Solutions, International</button>',
         categories: categories
     };
 })();

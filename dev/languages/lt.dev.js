@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>Spustelėję „Sutinku“, sutinkate su visais šiais tikslais. Taip pat galite pasirinkti konkrečius tikslus, su kuriais sutinkate, pažymėdami žymimuosius langelius ir spustelėdami „Išsaugoti nustatymus“.</p>"
             + "<p>Savo sutikimą galite atšaukti bet kuriuo metu spustelėję mažą piktogramą apatiniame " + arrangeWord + " svetainės kampe.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International privatumo politika</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International privatumo politika</button>',
         categories: categories
     };
 })();

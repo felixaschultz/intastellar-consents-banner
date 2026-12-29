@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>'Kabul Et'e tıklayarak tüm bu amaçlara onay vermiş olursunuz. Alternatif olarak, ilgili kutucukları işaretleyip 'Ayarları Kaydet'e tıklayarak onayladığınız belirli amaçları seçebilirsiniz.</p>"
             + "<p>Onayınızı, web sitesinin alt " + arrangeWord + " köşesindeki küçük simgeye tıklayarak istediğiniz zaman geri çekebilirsiniz.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International gizlilik politikası</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International gizlilik politikası</button>',
         categories: categories
     };
 })();

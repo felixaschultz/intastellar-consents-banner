@@ -588,12 +588,43 @@ function intaScriptCategoryConsented(type) {
     return true; // unclassified: treat as necessary, don't block
 }
 
+/*
+ * Script type changes go through here. A <script> whose type is not JavaScript (JSON-LD,
+ * importmap, text/template, text/x-handlebars, …) is data: the browser never runs it, and
+ * turning it into text/javascript made it run, throwing "Unexpected token ':'" (JSON-LD) or
+ * "Unexpected token '{'" (templates). Blocking keeps the original type in data-inta-type and
+ * releasing puts it back, so type="module" stays a module instead of failing as a classic script.
+ */
+function intaIsDataScript(node) {
+    let t = (node.getAttribute("type") || "").trim().toLowerCase();
+    if (!t || t === "text/blocked" || t === "module") return false;
+    return !/^(?:text|application)\/(?:x-)?(?:javascript|ecmascript|jscript|livescript)(?:1\.[0-5])?(?:\s*;.*)?$/.test(t);
+}
+function intaOriginalScriptType(node) {
+    let orig = node.getAttribute("data-inta-type");
+    return orig === null || orig === "text/blocked" ? "" : orig;
+}
+function intaSetScriptType(node, type) {
+    if (!node || node.tagName !== "SCRIPT" || intaIsDataScript(node)) return;
+    if (type === "text/blocked") {
+        if (node.getAttribute("type") === "text/blocked") return;
+        node.setAttribute("data-inta-type", node.getAttribute("type") || "");
+        node.type = "text/blocked";
+        return;
+    }
+    // Allowing: a script that isn't blocked keeps its own type
+    if (node.getAttribute("type") !== "text/blocked") return;
+    let orig = intaOriginalScriptType(node);
+    if (orig) node.setAttribute("type", orig); else node.removeAttribute("type");
+}
+
 /** Mark a not-yet-inserted script node so the browser never fetches/executes it. */
 function intaNeutralizeScriptNode(node, pendingSrc) {
     if (node.getAttribute("data-inta-blocked") === "1") return;
+    if (intaIsDataScript(node)) return;
     node.setAttribute("data-inta-blocked", "1");
     if (pendingSrc) node.setAttribute("data-inta-pending-src", pendingSrc);
-    node.type = "text/blocked";
+    intaSetScriptType(node, "text/blocked");
 }
 
 /** Runs before a SCRIPT node is inserted; returns true if it neutralized the node. */
@@ -1969,7 +2000,7 @@ let beforeScriptExecuteListener = function (event, node) {
 
     if (getCookie(int_hideCookieBannerName) == "" || getCookie(int_hideCookieBannerName)?.indexOf("__inta") == -1 || intaCookieConsents?.advertisementCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.functionalCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.staticsticCookies == "false" || intaCookieConsents?.advertisementCookies == "null" && intaCookieConsents?.functionalCookies == "null" && intaCookieConsents?.staticsticCookies == "null"
         || intaCookieConsents?.advertisementCookies == "" && intaCookieConsents?.functionalCookies == "" && intaCookieConsents?.staticsticCookies == ""
-        || !FunctionalCheckbox?.checked || !StaticsCheckBox?.checked || !MarketingCheckBox?.checked
+        || !(typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) || !(typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) || !(typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
     ) {
         if (
             src.indexOf(window.location.hostname) == -1
@@ -1980,16 +2011,16 @@ let beforeScriptExecuteListener = function (event, node) {
             ) {
                 node.defer = true;
                 node.async = true;
-                node.type = "text/blocked";
+                intaSetScriptType(node, "text/blocked");
                 /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
             }
         } else if (src.indexOf(window.location.hostname) == -1
             && src.indexOf("jquery") > -1) {
-            node.type = "text/javascript";
+            intaSetScriptType(node, "text/javascript");
             node.defer = false;
             node.async = false;
         } else {
-            node.type = "text/javascript";
+            intaSetScriptType(node, "text/javascript");
             /* if(document.querySelector(scriptTag) === null){
                 node.parentElement.appendChild(scriptTag);
             } */
@@ -2001,7 +2032,7 @@ let beforeScriptExecuteListener = function (event, node) {
         ) {
             node.defer = true;
             node.async = true;
-            node.type = "text/blocked";
+            intaSetScriptType(node, "text/blocked");
             /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
         } else {
             /* if(document.querySelector(scriptTag) === null){
@@ -2011,8 +2042,8 @@ let beforeScriptExecuteListener = function (event, node) {
     } else if (intaCookieConsents?.functionalCookies === "checked" &&
         intaCookieConsents?.advertisementCookies === "checked" &&
         intaCookieConsents?.staticsticCookies === "checked"
-        || FunctionalCheckbox?.checked && StaticsCheckBox?.checked && MarketingCheckBox?.checked) {
-        node.type = "text/javascript";
+        || (typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) && (typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) && (typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)) {
+        intaSetScriptType(node, "text/javascript");
     }
 
     if (node.getAttribute("type") === "text/blocked")
@@ -2089,8 +2120,10 @@ function checkCookieStatus() {
 
                         node.removeAttribute("charset");
                         addedNodes.forEach((node) => {
+                            // The batch can hold other nodes (text, divs, JSON-LD) next to this script
+                            if (node.nodeType !== 1 || node.tagName !== "SCRIPT" || intaIsDataScript(node)) return;
 
-                            src = node.src;
+                            src = node.src || "";
                             if (src.indexOf(window.location.hostname) == -1) {
                                 if (src.trim() === "") {
                                     return;
@@ -2101,9 +2134,9 @@ function checkCookieStatus() {
                             }
 
                             if (intaCookieConsents?.advertisementCookies === "checked" || intaCookieConsents?.functionalCookies === "checked" || intaCookieConsents?.staticsticCookies === "checked"
-                                || FunctionalCheckbox?.checked || StaticsCheckBox?.checked || MarketingCheckBox?.checked
+                                || (typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) || (typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) || (typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
                             ) {
-                                node.type = "text/javascript";
+                                intaSetScriptType(node, "text/javascript");
                                 return;
                             }
 
@@ -2111,7 +2144,7 @@ function checkCookieStatus() {
 
                             if (getCookie(int_hideCookieBannerName) == "" || getCookie(int_hideCookieBannerName)?.indexOf("__inta") == -1 || getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 || getCookie(int_hideCookieBannerName)?.indexOf("__inta") == -1 || intaCookieConsents?.advertisementCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.functionalCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.staticsticCookies == "false" || intaCookieConsents?.advertisementCookies == "null" && intaCookieConsents?.functionalCookies == "null" && intaCookieConsents?.staticsticCookies == "null"
                                 || intaCookieConsents?.advertisementCookies == "" && intaCookieConsents?.functionalCookies == "" && intaCookieConsents?.staticsticCookies == ""
-                                || !FunctionalCheckbox?.checked && !StaticsCheckBox?.checked && !MarketingCheckBox?.checked
+                                || !(typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) && !(typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) && !(typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
                             ) {
                                 if (
                                     src.indexOf(window.location.hostname) == -1
@@ -2120,7 +2153,7 @@ function checkCookieStatus() {
                                     if (
                                         notRequired.test(src)
                                     ) {
-                                        node.type = "text/blocked";
+                                        intaSetScriptType(node, "text/blocked");
                                         node.defer = true;
                                         node.async = true;
 
@@ -2130,7 +2163,7 @@ function checkCookieStatus() {
                                     }
                                 } else if (src.indexOf(window.location.hostname) == -1
                                     && src.indexOf("jquery") == 1) {
-                                    node.type = "text/javascript";
+                                    intaSetScriptType(node, "text/javascript");
                                     node.defer = false;
                                     node.async = false;
                                 }
@@ -2140,7 +2173,7 @@ function checkCookieStatus() {
                                 ) {
                                     node.defer = true;
                                     node.async = true;
-                                    node.type = "text/blocked";
+                                    intaSetScriptType(node, "text/blocked");
                                     /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
                                     /* deleteAllCookies(); */
                                 }
@@ -2158,9 +2191,9 @@ function checkCookieStatus() {
                                 || intaCookieConsents?.advertisementCookies == "" &&
                                 intaCookieConsents?.functionalCookies == "" &&
                                 intaCookieConsents?.staticsticCookies == ""
-                                || !FunctionalCheckbox?.checked &&
-                                !StaticsCheckBox?.checked &&
-                                !MarketingCheckBox?.checked
+                                || !(typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) &&
+                                !(typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) &&
+                                !(typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
                             ) {
                                 if (
                                     src.indexOf(window.location.hostname) == -1
@@ -2169,14 +2202,14 @@ function checkCookieStatus() {
                                     if (
                                         notRequired.test(src)
                                     ) {
-                                        node.type = "text/blocked";
+                                        intaSetScriptType(node, "text/blocked");
                                         node.defer = true;
                                         node.async = true;
                                         /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
                                     }
                                 } else if (src.indexOf(window.location.hostname) == -1
                                     && src.indexOf("jquery") == 1) {
-                                    node.type = "text/javascript";
+                                    intaSetScriptType(node, "text/javascript");
                                     node.defer = false;
                                     node.async = false;
                                 }
@@ -2184,7 +2217,7 @@ function checkCookieStatus() {
                                     notRequired.test(node.innerText)
                                     && node.innerText.toLowerCase().indexOf("elementor") == -1
                                 ) {
-                                    node.type = "text/blocked";
+                                    intaSetScriptType(node, "text/blocked");
                                     node.defer = true;
                                     node.async = true;
                                     /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
@@ -2201,7 +2234,7 @@ function checkCookieStatus() {
                     } else if (node.nodeType === 1 && node.tagName === "NOSCRIPT" && node.type !== 'application/ld+json' && node.innerText.indexOf("window.INTA") == -1 && node.innerText.indexOf("window.INT") == -1 && node.innerText.toLowerCase().indexOf("elementor") == -1) {
                         if (getCookie(int_hideCookieBannerName) == "" || getCookie(int_hideCookieBannerName)?.indexOf("__inta") == -1 || intaCookieConsents?.advertisementCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.functionalCookies == "false" && getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && intaCookieConsents?.staticsticCookies == "false" || intaCookieConsents?.advertisementCookies == "null" && intaCookieConsents?.functionalCookies == "null" && intaCookieConsents?.staticsticCookies == "null"
                             || intaCookieConsents?.advertisementCookies == "" && intaCookieConsents?.functionalCookies == "" && intaCookieConsents?.staticsticCookies == ""
-                            || FunctionalCheckbox?.checked && StaticsCheckBox?.checked && MarketingCheckBox?.checked
+                            || (typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) && (typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) && (typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
                         ) {
 
                             if (
@@ -2210,12 +2243,12 @@ function checkCookieStatus() {
                             ) {
                                 node.defer = true;
                                 node.async = true;
-                                node.type = "text/blocked";
+                                intaSetScriptType(node, "text/blocked");
                                 /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
                                 /* deleteAllCookies(); */
                             }
                         } else if (intaCookieConsents?.functionalCookies == "false" && intaCookieConsents?.advertisementCookies == "false" && intaCookieConsents?.staticsticCookies == "false"
-                            || !FunctionalCheckbox?.checked && !StaticsCheckBox?.checked && !MarketingCheckBox?.checked
+                            || !(typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) && !(typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) && !(typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
                         ) {
 
                             if (
@@ -2224,7 +2257,7 @@ function checkCookieStatus() {
                             ) {
                                 node.defer = true;
                                 node.async = true;
-                                node.type = "text/blocked";
+                                intaSetScriptType(node, "text/blocked");
                                 /*if(node.parentElement !== null) node.parentElement.removeChild(node);*/
                             } else {
                                 /* node.parentElement.appendChild(node); */
@@ -2232,12 +2265,12 @@ function checkCookieStatus() {
                         } else if (intaCookieConsents?.functionalCookies === "checked" &&
                             intaCookieConsents?.advertisementCookies === "checked" &&
                             intaCookieConsents?.staticsticCookies === "checked" ||
-                            FunctionalCheckbox?.checked &&
-                            StaticsCheckBox?.checked &&
-                            MarketingCheckBox?.checked
+                            (typeof FunctionalCheckbox !== "undefined" && FunctionalCheckbox?.checked) &&
+                            (typeof StaticsCheckBox !== "undefined" && StaticsCheckBox?.checked) &&
+                            (typeof MarketingCheckBox !== "undefined" && MarketingCheckBox?.checked)
 
                         ) {
-                            node.type = "text/javascript";
+                            intaSetScriptType(node, "text/javascript");
                         }
                     }
                 });

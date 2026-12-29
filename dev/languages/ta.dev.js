@@ -57,7 +57,9 @@
             + "</ol>"
             + "<p>'ஏற்கவும்' என்பதை கிளிக் செய்வதன் மூலம், இந்த நோக்கங்கள் அனைத்திற்கும் நீங்கள் ஒப்புதல் அளிக்கிறீர்கள். மாற்றாக, தேர்வு பெட்டிகளை குறித்து 'அமைப்புகளை சேமி' என்பதை கிளிக் செய்வதன் மூலம் நீங்கள் ஒப்புக்கொள்ளும் குறிப்பிட்ட நோக்கங்களை தேர்ந்தெடுக்கலாம்.</p>"
             + "<p>இணையதளத்தின் கீழ் " + arrangeWord + " மூலையில் உள்ள சிறிய ஐகானைக் கிளிக் செய்வதன் மூலம் எந்த நேரத்திலும் உங்கள் ஒப்புதலை திரும்பப் பெறலாம்.</p>",
-        settingsMessageSuffix: '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International தனியுரிமைக் கொள்கை</button>',
+        settingsMessageSuffix: '<button data-inta-rights="popia"' + (window.INTA && window.INTA.settings && window.INTA.settings.popia === true ? '' : ' hidden') + ' onclick="showPOPIAModal()" class="intastellarCookie-settings__privacyLink">Your Privacy Rights (POPIA)</button>'
+            + '<button data-inta-rights="lgpd"' + (window.INTA && window.INTA.settings && window.INTA.settings.lgpd === true ? '' : ' hidden') + ' onclick="showLGPDModal()" class="intastellarCookie-settings__privacyLink">Seus direitos de privacidade (LGPD)</button>'
+            + '<button onClick="showPrivacy()" class="intastellarCookie-settings__privacyLink">Intastellar Solutions, International தனியுரிமைக் கொள்கை</button>',
         categories: categories
     };
 })();
