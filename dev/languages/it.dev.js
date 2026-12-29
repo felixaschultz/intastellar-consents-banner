@@ -34,6 +34,7 @@
         acceptLabel: "Accetta",
         acceptShortLabel: "Accetta",
         declineLabel: "Rifiuta",
+        saveSelectionLabel: "Salva",
         settingsLabel: "Impostazioni",
         policyLinkLabel: "La nostra politica sulla privacy e sui cookie",
         bannerMessage: "Accettando tutti i cookie, supporti " + document.domain + " nello sviluppo di una soluzione migliore per te.</p><p>Scegli se vuoi consentire solo i cookie necessari o se vuoi consentire tutti i cookie.",

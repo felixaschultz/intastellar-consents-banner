@@ -34,6 +34,7 @@
         acceptLabel: "Прийняти",
         acceptShortLabel: "Прийняти",
         declineLabel: "Відхилити все",
+        saveSelectionLabel: "Зберегти налаштування",
         settingsLabel: "Налаштування",
         policyLinkLabel: "Наша політика конфіденційності та файлів cookie",
         bannerMessage: "Приймаючи всі файли cookie, ви підтримуєте " + document.domain + " у розробці кращого рішення для вас.</p><p>Оберіть, чи хочете ви дозволити лише необхідні файли cookie, чи дозволити всі файли cookie.",

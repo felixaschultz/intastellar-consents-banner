@@ -129,6 +129,58 @@ function serializeCategoriesLiteral(categories) {
         .replace(/"([^"]+)":/g, "$1:");
 }
 
+// Label of the details view's left button once a category is switched on (it reads
+// declineLabel while none is). Before this, languages missing from cb.js's own table got Danish.
+const SAVE_SELECTION_LABELS = {
+    "en": "Save settings",
+    "da": "Gem",
+    "de": "Speichern",
+    "es": "Guardar",
+    "fr": "Enregistrer",
+    "sv": "Spara",
+    "no": "Lagre",
+    "fi": "Tallenna",
+    "nl": "Opslaan",
+    "it": "Salva",
+    "pt": "Salvar",
+    "ru": "Сохранить",
+    "pl": "Zapisz",
+    "zh": "保存设置",
+    "ja": "設定を保存",
+    "th": "บันทึกการตั้งค่า",
+    "el": "Αποθήκευση ρυθμίσεων",
+    "af": "Stoor instellings",
+    "ar": "حفظ الإعدادات",
+    "ko": "저장",
+    "et": "Salvesta seaded",
+    "hi": "सेटिंग्स सहेजें",
+    "tr": "Ayarları Kaydet",
+    "vi": "Lưu cài đặt",
+    "id": "Simpan pengaturan",
+    "tl": "I-save ang mga setting",
+    "ms": "Simpan tetapan",
+    "uk": "Зберегти налаштування",
+    "he": "שמור הגדרות",
+    "cs": "Uložit",
+    "sk": "Uložiť nastavenia",
+    "hu": "Mentés",
+    "ro": "Salvează setările",
+    "bg": "Запази настройките",
+    "hr": "Spremi postavke",
+    "sl": "Shrani nastavitve",
+    "lt": "Išsaugoti nustatymus",
+    "lv": "Saglabāt iestatījumus",
+    "ga": "Sábháil socruithe",
+    "mt": "Issejvja s-settings",
+    "is": "Vista stillingar",
+    "sr": "Сачувај подешавања",
+    "fa": "ذخیره تنظیمات",
+    "ur": "ترتیبات محفوظ کریں",
+    "bn": "সেটিংস সংরক্ষণ করুন",
+    "sw": "Hifadhi mipangilio",
+    "ta": "அமைப்புகளைச் சேமி"
+};
+
 function buildLocaleFile(meta, bannerExpr, settingsMessageExpr, settingsSuffixExpr, categoriesLiteral) {
     return `(function () {
     var categories = ${categoriesLiteral};
@@ -140,6 +192,7 @@ function buildLocaleFile(meta, bannerExpr, settingsMessageExpr, settingsSuffixEx
         acceptLabel: ${jsString(meta.acceptLabel)},
         acceptShortLabel: ${jsString(meta.acceptShortLabel)},
         declineLabel: ${jsString(meta.declineLabel)},
+        saveSelectionLabel: ${jsString(meta.saveSelectionLabel || SAVE_SELECTION_LABELS[meta.slug] || "Save settings")},
         settingsLabel: ${jsString(meta.settingsLabel)},
         policyLinkLabel: ${jsString(meta.policyLinkLabel)},
         bannerMessage: ${bannerExpr},

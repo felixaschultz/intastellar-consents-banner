@@ -34,6 +34,7 @@
         acceptLabel: "Glac Leis",
         acceptShortLabel: "Glac Leis",
         declineLabel: "Diúltaigh do Chách",
+        saveSelectionLabel: "Sábháil socruithe",
         settingsLabel: "Socruithe",
         policyLinkLabel: "Ár mBeartas Príobháideachais agus Fianán",
         bannerMessage: "Trí gach fianán a ghlacadh, tacaíonn tú le " + document.domain + " i bhforbairt réiteach níos fearr duitse.</p><p>Roghnaigh ar mhaith leat na fianáin riachtanacha amháin a cheadú nó gach fianán a cheadú.",

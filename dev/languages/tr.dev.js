@@ -34,6 +34,7 @@
         acceptLabel: "Kabul Et",
         acceptShortLabel: "Kabul Et",
         declineLabel: "Tümünü Reddet",
+        saveSelectionLabel: "Ayarları Kaydet",
         settingsLabel: "Ayarlar",
         policyLinkLabel: "Gizlilik ve Çerez Politikamız",
         bannerMessage: "Tüm çerezleri kabul ederek " + document.domain + " için daha iyi bir çözüm geliştirmesine destek olursunuz.</p><p>Yalnızca gerekli çerezlere mi yoksa tüm çerezlere mi izin vermek istediğinizi seçin.",

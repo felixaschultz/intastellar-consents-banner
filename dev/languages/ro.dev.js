@@ -34,6 +34,7 @@
         acceptLabel: "Acceptă",
         acceptShortLabel: "Acceptă",
         declineLabel: "Respinge tot",
+        saveSelectionLabel: "Salvează setările",
         settingsLabel: "Setări",
         policyLinkLabel: "Politica noastră de confidențialitate și cookie-uri",
         bannerMessage: "Acceptând toate cookie-urile, susțineți " + document.domain + " în dezvoltarea unei soluții mai bune pentru dvs.</p><p>Alegeți dacă doriți să permiteți doar cookie-urile necesare sau să permiteți toate cookie-urile.",

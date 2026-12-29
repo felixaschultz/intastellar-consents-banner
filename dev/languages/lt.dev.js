@@ -34,6 +34,7 @@
         acceptLabel: "Sutinku",
         acceptShortLabel: "Sutinku",
         declineLabel: "Atmesti viską",
+        saveSelectionLabel: "Išsaugoti nustatymus",
         settingsLabel: "Nustatymai",
         policyLinkLabel: "Mūsų privatumo ir slapukų politika",
         bannerMessage: "Priimdami visus slapukus, jūs padedate " + document.domain + " sukurti geresnį sprendimą jums.</p><p>Pasirinkite, ar norite leisti tik būtinus slapukus, ar leisti visus slapukus.",

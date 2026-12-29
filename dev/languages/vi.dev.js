@@ -34,6 +34,7 @@
         acceptLabel: "Chấp nhận",
         acceptShortLabel: "Chấp nhận",
         declineLabel: "Từ chối tất cả",
+        saveSelectionLabel: "Lưu cài đặt",
         settingsLabel: "Cài đặt",
         policyLinkLabel: "Chính sách Quyền riêng tư và Cookie của chúng tôi",
         bannerMessage: "Bằng cách chấp nhận tất cả cookie, bạn hỗ trợ " + document.domain + " phát triển một giải pháp tốt hơn cho bạn.</p><p>Hãy chọn xem bạn muốn chỉ cho phép các cookie cần thiết hay cho phép tất cả cookie.",

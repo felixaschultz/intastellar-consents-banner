@@ -34,6 +34,7 @@
         acceptLabel: "Elfogadás",
         acceptShortLabel: "Elfogadás",
         declineLabel: "Összes elutasítása",
+        saveSelectionLabel: "Mentés",
         settingsLabel: "Beállítások",
         policyLinkLabel: "Adatvédelmi és cookie-szabályzatunk",
         bannerMessage: "Az összes cookie elfogadásával támogatja " + document.domain + " abban, hogy jobb megoldást fejlesszen az Ön számára.</p><p>Válassza ki, hogy csak a szükséges cookie-kat szeretné engedélyezni, vagy az összes cookie-t.",

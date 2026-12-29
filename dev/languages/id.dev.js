@@ -34,6 +34,7 @@
         acceptLabel: "Terima",
         acceptShortLabel: "Terima",
         declineLabel: "Tolak Semua",
+        saveSelectionLabel: "Simpan pengaturan",
         settingsLabel: "Pengaturan",
         policyLinkLabel: "Kebijakan Privasi dan Cookie Kami",
         bannerMessage: "Dengan menerima semua cookie, Anda mendukung " + document.domain + " dalam mengembangkan solusi yang lebih baik untuk Anda.</p><p>Pilih apakah Anda hanya ingin mengizinkan cookie yang penting atau mengizinkan semua cookie.",

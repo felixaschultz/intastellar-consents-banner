@@ -34,6 +34,7 @@
         acceptLabel: "Tanggapin",
         acceptShortLabel: "Tanggapin",
         declineLabel: "Tanggihan Lahat",
+        saveSelectionLabel: "I-save ang mga setting",
         settingsLabel: "Mga Setting",
         policyLinkLabel: "Aming Patakaran sa Privacy at Cookie",
         bannerMessage: "Sa pagtanggap ng lahat ng cookies, sinusuportahan mo ang " + document.domain + " sa pagbuo ng mas mahusay na solusyon para sa iyo.</p><p>Piliin kung nais mo lang payagan ang mga kinakailangang cookies o payagan ang lahat ng cookies.",

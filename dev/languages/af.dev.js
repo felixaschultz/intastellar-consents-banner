@@ -34,6 +34,7 @@
         acceptLabel: "Aanvaar",
         acceptShortLabel: "Aanvaar",
         declineLabel: "Weier",
+        saveSelectionLabel: "Stoor instellings",
         settingsLabel: "Instellings",
         policyLinkLabel: "Ons Privaatheids- en koekiebeleid",
         bannerMessage: "Deur alle koekies te aanvaar, ondersteun u " + document.domain + " in die ontwikkeling van 'n beter oplossing vir u.</p><p>Kies of u slegs die nodige koekies wil toelaat of of u alle koekies wil toelaat.",

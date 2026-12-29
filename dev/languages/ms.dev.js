@@ -34,6 +34,7 @@
         acceptLabel: "Terima",
         acceptShortLabel: "Terima",
         declineLabel: "Tolak Semua",
+        saveSelectionLabel: "Simpan tetapan",
         settingsLabel: "Tetapan",
         policyLinkLabel: "Dasar Privasi dan Kuki Kami",
         bannerMessage: "Dengan menerima semua kuki, anda menyokong " + document.domain + " dalam membangunkan penyelesaian yang lebih baik untuk anda.</p><p>Pilih sama ada anda hanya mahu membenarkan kuki yang perlu atau membenarkan semua kuki.",

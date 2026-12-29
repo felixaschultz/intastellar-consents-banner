@@ -34,6 +34,7 @@
         acceptLabel: "Sprejmi",
         acceptShortLabel: "Sprejmi",
         declineLabel: "Zavrni vse",
+        saveSelectionLabel: "Shrani nastavitve",
         settingsLabel: "Nastavitve",
         policyLinkLabel: "Naša politika zasebnosti in piškotkov",
         bannerMessage: "S sprejetjem vseh piškotkov podpirate " + document.domain + " pri razvoju boljše rešitve za vas.</p><p>Izberite, ali želite dovoliti samo nujne piškotke ali dovoliti vse piškotke.",

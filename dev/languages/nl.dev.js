@@ -34,6 +34,7 @@
         acceptLabel: "Accepteren",
         acceptShortLabel: "Accepteren",
         declineLabel: "Weigeren",
+        saveSelectionLabel: "Opslaan",
         settingsLabel: "Instellingen",
         policyLinkLabel: "Ons privacy- en cookiebeleid",
         bannerMessage: "Door alle cookies te accepteren, ondersteunt u " + document.domain + " bij het ontwikkelen van een betere oplossing voor u.</p><p>Kies of u alleen de noodzakelijke cookies wilt toestaan of dat u alle cookies wilt toestaan.",

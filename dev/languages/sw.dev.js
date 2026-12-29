@@ -34,6 +34,7 @@
         acceptLabel: "Kubali",
         acceptShortLabel: "Kubali",
         declineLabel: "Kataa Vyote",
+        saveSelectionLabel: "Hifadhi mipangilio",
         settingsLabel: "Mipangilio",
         policyLinkLabel: "Sera yetu ya Faragha na Vidakuzi",
         bannerMessage: "Kwa kukubali vidakuzi vyote, unamuunga mkono " + document.domain + " katika kutengeneza suluhisho bora zaidi kwa ajili yako.</p><p>Chagua kama unataka kuruhusu vidakuzi muhimu pekee au kuruhusu vidakuzi vyote.",

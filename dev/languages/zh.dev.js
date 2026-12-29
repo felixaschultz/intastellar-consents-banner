@@ -34,6 +34,7 @@
         acceptLabel: "接受",
         acceptShortLabel: "接受",
         declineLabel: "拒绝",
+        saveSelectionLabel: "保存设置",
         settingsLabel: "设置",
         policyLinkLabel: "我们的隐私和 Cookie 政策",
         bannerMessage: "通过接受所有cookie，您支持" + document.domain + "为您开发更好的解决方案。</p><p>选择是否只允许必要的cookie或允许所有cookie。",

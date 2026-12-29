@@ -34,6 +34,7 @@
         acceptLabel: "Prihvati",
         acceptShortLabel: "Prihvati",
         declineLabel: "Odbij sve",
+        saveSelectionLabel: "Spremi postavke",
         settingsLabel: "Postavke",
         policyLinkLabel: "Naša politika privatnosti i kolačića",
         bannerMessage: "Prihvaćanjem svih kolačića podržavate " + document.domain + " u razvoju boljeg rješenja za vas.</p><p>Odaberite želite li dopustiti samo nužne kolačiće ili dopustiti sve kolačiće.",

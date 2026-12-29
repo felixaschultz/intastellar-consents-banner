@@ -34,6 +34,7 @@
         acceptLabel: "پذیرفتن",
         acceptShortLabel: "پذیرفتن",
         declineLabel: "رد همه",
+        saveSelectionLabel: "ذخیره تنظیمات",
         settingsLabel: "تنظیمات",
         policyLinkLabel: "خط‌مشی حریم خصوصی و کوکی ما",
         bannerMessage: "با پذیرفتن همه کوکی‌ها، از " + document.domain + " در توسعه راهکاری بهتر برای شما حمایت می‌کنید.</p><p>انتخاب کنید که آیا می‌خواهید فقط کوکی‌های ضروری را مجاز کنید یا همه کوکی‌ها را.",

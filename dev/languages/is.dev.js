@@ -34,6 +34,7 @@
         acceptLabel: "Samþykkja",
         acceptShortLabel: "Samþykkja",
         declineLabel: "Hafna öllu",
+        saveSelectionLabel: "Vista stillingar",
         settingsLabel: "Stillingar",
         policyLinkLabel: "Persónuverndar- og vafrakökustefna okkar",
         bannerMessage: "Með því að samþykkja allar vafrakökur styður þú " + document.domain + " við að þróa betri lausn fyrir þig.</p><p>Veldu hvort þú vilt aðeins leyfa nauðsynlegar vafrakökur eða leyfa allar vafrakökur.",

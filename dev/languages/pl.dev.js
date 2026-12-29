@@ -34,6 +34,7 @@
         acceptLabel: "Zaakceptuj",
         acceptShortLabel: "Zaakceptuj",
         declineLabel: "Odrzuć",
+        saveSelectionLabel: "Zapisz",
         settingsLabel: "Ustawienia",
         policyLinkLabel: "Nasza polityka prywatności i plików cookie",
         bannerMessage: "Akceptując wszystkie pliki cookie, wspierasz " + document.domain + " w opracowywaniu lepszego rozwiązania dla Ciebie.</p><p>Wybierz, czy chcesz zezwolić tylko na niezbędne pliki cookie, czy zezwolić na wszystkie pliki cookie.",

@@ -34,6 +34,7 @@
         acceptLabel: "承認",
         acceptShortLabel: "承認",
         declineLabel: "拒否",
+        saveSelectionLabel: "設定を保存",
         settingsLabel: "設定",
         policyLinkLabel: "私たちのプライバシーとクッキーポリシー",
         bannerMessage: "すべてのCookieを受け入れることで、" + document.domain + "がより良いソリューションを開発するのをサポートします。</p><p>必要なCookieのみを許可するか、すべてのCookieを許可するかを選択してください。",

@@ -34,6 +34,7 @@
         acceptLabel: "Prijať",
         acceptShortLabel: "Prijať",
         declineLabel: "Odmietnuť všetko",
+        saveSelectionLabel: "Uložiť nastavenia",
         settingsLabel: "Nastavenia",
         policyLinkLabel: "Naše zásady ochrany osobných údajov a cookies",
         bannerMessage: "Prijatím všetkých súborov cookie podporujete " + document.domain + " pri vývoji lepšieho riešenia pre vás.</p><p>Vyberte, či chcete povoliť iba nevyhnutné súbory cookie, alebo povoliť všetky súbory cookie.",

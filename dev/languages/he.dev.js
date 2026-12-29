@@ -34,6 +34,7 @@
         acceptLabel: "אישור",
         acceptShortLabel: "אישור",
         declineLabel: "דחה הכול",
+        saveSelectionLabel: "שמור הגדרות",
         settingsLabel: "הגדרות",
         policyLinkLabel: "מדיניות הפרטיות והעוגיות שלנו",
         bannerMessage: "באישור כל העוגיות, אתה תומך ב-" + document.domain + " בפיתוח פתרון טוב יותר עבורך.</p><p>בחר האם ברצונך לאפשר רק את העוגיות ההכרחיות או לאפשר את כל העוגיות.",

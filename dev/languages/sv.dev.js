@@ -34,6 +34,7 @@
         acceptLabel: "Acceptera",
         acceptShortLabel: "Acceptera",
         declineLabel: "Avvisa",
+        saveSelectionLabel: "Spara",
         settingsLabel: "Inställningar",
         policyLinkLabel: "Vår integritets- och cookiepolicy",
         bannerMessage: "Genom att acceptera alla cookies stöder du " + document.domain + " i att utveckla en bättre lösning för dig.</p><p>Välj om du vill tillåta endast nödvändiga cookies eller om du vill tillåta alla cookies.",

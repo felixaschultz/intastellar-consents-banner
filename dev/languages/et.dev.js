@@ -34,6 +34,7 @@
         acceptLabel: "Nõustu",
         acceptShortLabel: "Nõustu",
         declineLabel: "Keeldu",
+        saveSelectionLabel: "Salvesta seaded",
         settingsLabel: "Seaded",
         policyLinkLabel: "Meie privaatsus- ja küpsiste poliitika",
         bannerMessage: "Kõigi küpsiste aktsepteerimisega toetate " + document.domain + " parema lahenduse arendamist teile.</p><p>Valige, kas lubada ainult vajalikke küpsiseid või kõiki küpsiseid.",

@@ -34,6 +34,7 @@
         acceptLabel: "Godta",
         acceptShortLabel: "Godta",
         declineLabel: "Avslå",
+        saveSelectionLabel: "Lagre",
         settingsLabel: "Innstillinger",
         policyLinkLabel: "Vår personvern- og informasjonskapsler",
         bannerMessage: "Ved å akseptere alle informasjonskapsler støtter du " + document.domain + " i å utvikle en bedre løsning for deg.</p><p>Velg om du vil tillate bare nødvendige informasjonskapsler eller om du vil tillate alle informasjonskapsler.",

@@ -39,6 +39,7 @@
         acceptLabel: "Akzeptieren",
         acceptShortLabel: "Akzeptieren",
         declineLabel: "Ablehnen",
+        saveSelectionLabel: "Speichern",
         settingsLabel: "Einstellungen",
         policyLinkLabel: "Unsere Datenschutz Erklährung und Cookie politik",
         bannerMessage: "Wenn Sie auf akzeptieren klicken, unterstützen Sie " + document.domain + " bei der Weiterentwicklung von unserer Webseite.</p><p>Wählen Sie zwischen alle Cookies akzeptieren oder Ablehnen.",

@@ -4673,22 +4673,21 @@ function updateSaveButtonText() {
     const vendorLegitChecksChecked = vendorLegitChecks.length > 0 && Array.from(vendorLegitChecks).every(function (check) { return check.checked; });
 
     if (!saveBtn) return;
+    // Labels from the visitor's locale file (all 47 languages); the table above only covers
+    // some exact language codes and falls back to Danish for everything else
+    const P = window.__intaCmpLocalePayload || {};
+    const saveText = P.saveSelectionLabel || settingsSaveLang.saveSettingsText;
+    const declineText = P.declineLabel || settingsSaveLang.necessaryCookiesText;
     if (
         (FunctionalCheckbox && FunctionalCheckbox.checked) ||
         (StaticsCheckBox && StaticsCheckBox.checked) ||
         (MarketingCheckBox && MarketingCheckBox.checked) ||
         vendorChecksChecked || vendorLegitChecksChecked
     ) {
-        saveBtn.innerText = intaGetTextOverride("saveSettingsButton", settingsSaveLang.saveSettingsText);
+        saveBtn.innerText = intaGetTextOverride("saveSettingsButton", saveText);
     } else {
-        saveBtn.innerText = intaGetNecessaryButtonText(settingsSaveLang.necessaryCookiesText);
+        saveBtn.innerText = intaGetNecessaryButtonText(declineText);
     }
-
-    console.log((FunctionalCheckbox && FunctionalCheckbox.checked) ||
-        (StaticsCheckBox && StaticsCheckBox.checked) ||
-        (MarketingCheckBox && MarketingCheckBox.checked));
-
-    console.log("Update save button text", saveBtn.innerText);
 }
 
 onWindowLoad(function () {

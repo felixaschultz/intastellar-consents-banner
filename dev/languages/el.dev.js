@@ -34,6 +34,7 @@
         acceptLabel: "Αποδοχή",
         acceptShortLabel: "Αποδοχή",
         declineLabel: "Απόρριψη",
+        saveSelectionLabel: "Αποθήκευση ρυθμίσεων",
         settingsLabel: "Ρυθμίσεις",
         policyLinkLabel: "Η Πολιτική Απορρήτου και Cookies μας",
         bannerMessage: "Αποδεχόμενοι όλα τα cookies, υποστηρίζετε το " + document.domain + " στην ανάπτυξη μιας καλύτερης λύσης για εσάς.</p><p>Επιλέξτε αν θέλετε να επιτρέψετε μόνο τα απαραίτητα cookies ή αν θέλετε να επιτρέψετε όλα τα cookies.",

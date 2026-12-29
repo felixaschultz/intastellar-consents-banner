@@ -39,6 +39,7 @@
         acceptLabel: "Accepter",
         acceptShortLabel: "Accepter",
         declineLabel: "Afvis",
+        saveSelectionLabel: "Gem",
         settingsLabel: "Indstillinger",
         policyLinkLabel: "Vores privat og cookie politik",
         bannerMessage: "Ved at acceptere alle cookies understøtter du " + document.domain + " med at udvikle en bedre løsning til dig.</p><p>Vælg om du vil tillade kun de nødvendige cookies eller om du vil tillade alle cookies.",

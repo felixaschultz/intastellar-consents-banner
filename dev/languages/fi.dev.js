@@ -34,6 +34,7 @@
         acceptLabel: "Hyväksy",
         acceptShortLabel: "Hyväksy",
         declineLabel: "Hylkää",
+        saveSelectionLabel: "Tallenna",
         settingsLabel: "Asetukset",
         policyLinkLabel: "Tietosuojakäytäntömme ja evästekäytäntömme",
         bannerMessage: "Hyväksymällä kaikki evästeet tuet " + document.domain + " paremman ratkaisun kehittämisessä sinulle.</p><p>Valitse, haluatko sallia vain välttämättömät evästeet vai haluatko sallia kaikki evästeet.",

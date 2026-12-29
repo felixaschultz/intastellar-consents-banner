@@ -34,6 +34,7 @@
         acceptLabel: "Piekrītu",
         acceptShortLabel: "Piekrītu",
         declineLabel: "Noraidīt visu",
+        saveSelectionLabel: "Saglabāt iestatījumus",
         settingsLabel: "Iestatījumi",
         policyLinkLabel: "Mūsu privātuma un sīkfailu politika",
         bannerMessage: "Pieņemot visus sīkfailus, jūs atbalstāt " + document.domain + " labāka risinājuma izstrādē jums.</p><p>Izvēlieties, vai vēlaties atļaut tikai nepieciešamos sīkfailus, vai atļaut visus sīkfailus.",

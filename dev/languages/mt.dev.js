@@ -34,6 +34,7 @@
         acceptLabel: "Aċċetta",
         acceptShortLabel: "Aċċetta",
         declineLabel: "Irrifjuta Kollox",
+        saveSelectionLabel: "Issejvja s-settings",
         settingsLabel: "Settings",
         policyLinkLabel: "Il-Politika tagħna dwar il-Privatezza u l-Cookies",
         bannerMessage: "Billi taċċetta l-cookies kollha, qed tappoġġa lil " + document.domain + " fl-iżvilupp ta' soluzzjoni aħjar għalik.</p><p>Agħżel jekk tridx tippermetti biss il-cookies meħtieġa jew tippermetti l-cookies kollha.",

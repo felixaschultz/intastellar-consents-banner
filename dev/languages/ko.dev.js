@@ -34,6 +34,7 @@
         acceptLabel: "동의",
         acceptShortLabel: "동의",
         declineLabel: "거부",
+        saveSelectionLabel: "저장",
         settingsLabel: "설정",
         policyLinkLabel: "우리의 개인정보 보호정책 및 쿠키 정책",
         bannerMessage: "모든 쿠키를 수락함으로써 " + document.domain + "이(가) 더 나은 솔루션을 개발할 수 있도록 지원합니다.</p><p>필수 쿠키만 허용할지 아니면 모든 쿠키를 허용할지 선택하세요.",

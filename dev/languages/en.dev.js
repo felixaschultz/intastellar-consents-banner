@@ -39,6 +39,7 @@
         acceptLabel: "Accept",
         acceptShortLabel: "Accept",
         declineLabel: "Decline All",
+        saveSelectionLabel: "Save settings",
         settingsLabel: "Settings",
         policyLinkLabel: "Our Privacy and cookie Policy",
         bannerMessage: "By accepting all cookies, you support " + document.domain + " in developing a better solution for you. </p><p> Select whether you want to allow only the necessary cookies or whether you want to allow all cookies.",
