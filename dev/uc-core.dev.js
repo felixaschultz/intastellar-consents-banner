@@ -890,10 +890,11 @@ function intaApplyGeoRegionalDefaults(data) {
     if (data.country === "ZA") {
         window.INTA = window.INTA || {};
         window.INTA.settings = window.INTA.settings || {};
-        window.INTA.settings.popia = window.INTA.settings.popin || {};
         window.INTA.settings.popia = true;
-    } else if (window.INTA?.settings?.popin) {
-        window.INTA.settings.popin.on = false;
+    } else if (window.INTA?.settings?.popia) {
+        // Was `settings.popin` (a typo): POPIA was never switched off outside South Africa,
+        // so a site with POPIA enabled showed the POPIA rights button to every visitor.
+        window.INTA.settings.popia = false;
     }
 
     // Canada: PIPEDA (federal) applies to all provinces; Law 25 applies specifically to Quebec
@@ -3439,10 +3440,9 @@ function intaPreloadCmpLocaleScript() {
 })();
 
 function updateCookiePreferenceOfBlockedIframes(dataType) {
-    if (dataType == "intMarketingCookies") {
-        document.querySelector("#marketing").checked = true;
-    } else if (dataType == "intFunctionalCookies") {
-        document.querySelector("#functional").checked = true;
+    let checkbox = { intMarketingCookies: "#marketing", intFunctionalCookies: "#functional", intStaticsCookies: "#statics" }[dataType];
+    if (checkbox && document.querySelector(checkbox)) {
+        document.querySelector(checkbox).checked = true;
     }
     saveINTCookieSettings("changePermission");
     document.querySelector("[name=intastellar-solutions-sharinglibrary-iframe]")?.contentWindow
@@ -3536,7 +3536,6 @@ function recordCookie(value) {
     intaScheduleCookieEventFlush();
 }
 
-/* Helper function to create Consents Block message for iframes etc.*/
 
 /* - - - Helper function for message on the content block - - - */
 function handleInputChange(event) {
@@ -3789,6 +3788,19 @@ function processExistingScripts() {
         }
     });
 
+    // Blocked SDK widgets (Facebook) that marketing consent now allows: put the original back
+    document.querySelectorAll('[data-inta-widget-html]').forEach(blocked => {
+        if (intaCookieConsents?.advertisementCookies !== "checked") return;
+        let holder = document.createElement('div');
+        holder.innerHTML = blocked.getAttribute('data-inta-widget-html');
+        let widget = holder.firstElementChild;
+        if (!widget || !blocked.parentElement) return;
+        blocked.parentElement.replaceChild(widget, blocked);
+        if (window.FB && window.FB.XFBML && typeof window.FB.XFBML.parse === 'function') {
+            window.FB.XFBML.parse(widget.parentElement);
+        }
+    });
+
     // Process blocked iframes that should now be allowed
     document.querySelectorAll('inta-consents-iframe[data-src], inta-consents[data-src]').forEach(blocked => {
         let type = blocked.querySelector('.--changePermission')?.dataset?.type;
@@ -3798,16 +3810,18 @@ function processExistingScripts() {
             (type === 'intStaticsCookies' && intaCookieConsents?.staticsticCookies === "checked")) {
 
             let iframe = document.createElement('iframe');
-            iframe.src = blocked.getAttribute('data-src');
             iframe.border = '0';
             iframe.frameBorder = '0';
+            // The embed's own size, style, title and allow list (saved when it was blocked)
+            let restored = intaRestoreBlockedEmbedAttrs(iframe, blocked);
 
             if (blocked.getAttribute('data-class')) {
                 iframe.setAttribute('class', blocked.getAttribute('data-class'));
-            } else {
+            } else if (!restored) {
                 iframe.width = '560';
                 iframe.height = '315';
             }
+            iframe.src = blocked.getAttribute('data-src');
 
             blocked.parentElement?.replaceChild(iframe, blocked);
         }

@@ -1154,18 +1154,120 @@ function dispatchTCFConsentChangedIfAvailable(wasUserInteraction) {
     }
 }
 
-/* LGPD Modal */
-function showLGPDModal() {
-    const lgpdModal = document.querySelector('#lgpd-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (lgpdModal) {
+/**
+ * Regional rights modals (LGPD, POPIA, PIPEDA, Law 25, Australian Privacy Act, PDPL):
+ * layout shared by every design, like intaInjectVendorListStyles(). All six use the same
+ * .inta-lgpd-* markup. Each design stylesheet makes the modal look like its own banner by
+ * setting these variables (the defaults below are a neutral light dialog):
+ *   type and colour  --inta-rights-font, -bg, -fg, -muted, -border, -accent (solid colour,
+ *                    for text and tints), -accent-bg (button fill, may be a gradient),
+ *                    -on-accent
+ *   header           --inta-rights-header-bg, -header-fg, -header-muted, -header-border,
+ *                    -icon-bg, -icon-fg, -close-bg, -close-fg
+ *   shape            --inta-rights-width, -inner-width (content column inside a wide
+ *                    sheet), -radius, -top-border, -shadow, -item-bg, -item-border,
+ *                    -item-radius
+ *   placement        --inta-rights-align (flex-end: sheet at the bottom), -gap, -backdrop
+ *   buttons          --inta-rights-btn-radius, -btn-transform, -btn-weight, -btn-size,
+ *                    -btn-padding, -btn-width
+ * Selectors carry the dialog ids, so a host page's own `button`, `ul` or `p` rules don't
+ * reach into the modal. Logical properties keep the Arabic (PDPL) text right-to-left.
+ */
+function intaInjectRightsModalStyles() {
+    if (document.getElementById('inta-rights-modal-styles')) {
+        return;
+    }
+    let M = ':is(#lgpd-modal,#popia-modal,#pipeda-modal,#law25-modal,#au-privacy-modal,#pdpl-modal)';
+    let style = document.createElement('style');
+    style.id = 'inta-rights-modal-styles';
+    style.textContent = [
+        M + '{--_accent:var(--inta-rights-accent,var(--inta-brand-solid,#003399));display:none;position:fixed;inset:0;z-index:2147483647;box-sizing:border-box;padding:var(--inta-rights-gap,16px);align-items:var(--inta-rights-align,center);justify-content:center;background:var(--inta-rights-backdrop,rgba(12,12,20,.55));animation:inta-rights-fade .2s ease;}',
+        M + '.inta-lgpd-active{display:flex;}',
+        M + ' *,' + M + ' *::before,' + M + ' *::after{box-sizing:border-box;}',
+        M + ' .inta-lgpd-modal-box{display:flex;flex-direction:column;width:min(100%,var(--inta-rights-width,560px));max-height:min(var(--inta-rights-max-height,88vh),100%);overflow:hidden;margin:0;background:var(--inta-rights-bg,#fff);color:var(--inta-rights-fg,#1a1a1f);border-radius:var(--inta-rights-radius,16px);border-top:var(--inta-rights-top-border,0);box-shadow:var(--inta-rights-shadow,0 24px 64px rgba(10,10,20,.28));font-family:var(--inta-rights-font,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif);font-size:14px;line-height:1.5;text-align:start;animation:inta-rights-rise .28s cubic-bezier(.16,1,.3,1);}',
+        // Header, body and footer share one content column; a wide sheet (banner) centres it.
+        M + ' :is(.inta-lgpd-modal-header,.inta-lgpd-modal-body,.inta-lgpd-modal-footer){padding-inline:max(24px,calc((100% - var(--inta-rights-inner-width,100%)) / 2));}',
+        M + ' .inta-lgpd-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex:none;padding-block:20px 16px;background:var(--inta-rights-header-bg,transparent);color:var(--inta-rights-header-fg,inherit);border-bottom:var(--inta-rights-header-border,0);}',
+        M + ' .inta-lgpd-modal-header-left{display:flex;align-items:center;gap:12px;min-width:0;}',
+        M + ' .inta-lgpd-modal-header-icon{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--inta-rights-icon-bg,color-mix(in srgb,var(--_accent) 12%,transparent));color:var(--inta-rights-icon-fg,var(--_accent));font-size:16px;line-height:1;}',
+        M + ' .inta-lgpd-modal-title{margin:0;font-size:var(--inta-rights-title-size,18px);font-weight:var(--inta-rights-title-weight,700);line-height:1.3;letter-spacing:-.01em;color:inherit;}',
+        M + ' .inta-lgpd-modal-subtitle{margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--inta-rights-header-muted,var(--inta-rights-muted,#5f5f66));}',
+        M + ' .inta-lgpd-modal-close{display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:var(--inta-rights-close-bg,color-mix(in srgb,currentColor 9%,transparent));color:var(--inta-rights-close-fg,inherit);font:inherit;font-size:14px;line-height:1;cursor:pointer;transition:background .15s;}',
+        M + ' .inta-lgpd-modal-close:hover{background:var(--inta-rights-close-bg-hover,color-mix(in srgb,currentColor 16%,transparent));}',
+        M + ' .inta-lgpd-modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block:4px 20px;}',
+        M + ' .inta-lgpd-modal-body{padding-top:var(--inta-rights-body-top,4px);}',
+        M + ' .inta-lgpd-modal-intro{margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--inta-rights-muted,#5f5f66);}',
+        M + ' .inta-lgpd-modal-intro strong{color:var(--inta-rights-fg,#1a1a1f);font-weight:600;}',
+        M + ' .inta-lgpd-rights-list{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none;}',
+        M + ' .inta-lgpd-right-item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin:0;padding:12px 14px;background:var(--inta-rights-item-bg,transparent);border:var(--inta-rights-item-border,1px solid var(--inta-rights-border,#e8e8ed));border-radius:var(--inta-rights-item-radius,12px);}',
+        M + ' .inta-lgpd-right-number{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:color-mix(in srgb,var(--_accent) 12%,transparent);color:var(--_accent);font-size:12px;font-weight:700;line-height:1;}',
+        M + ' .inta-lgpd-right-content{min-width:0;}',
+        M + ' .inta-lgpd-right-title{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--inta-rights-fg,#1a1a1f);}',
+        M + ' .inta-lgpd-right-title strong{font-weight:inherit;color:inherit;}',
+        M + ' .inta-lgpd-right-desc{margin-top:2px;font-size:13px;line-height:1.55;color:var(--inta-rights-muted,#5f5f66);}',
+        M + ' .inta-lgpd-dpo-section{margin-top:16px;padding:14px 16px;border-radius:var(--inta-rights-item-radius,12px);background:color-mix(in srgb,var(--_accent) 6%,var(--inta-rights-bg,#fff));border:1px solid color-mix(in srgb,var(--_accent) 22%,transparent);}',
+        M + ' .inta-lgpd-dpo-label{margin-bottom:4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--_accent);}',
+        M + ' .inta-lgpd-dpo-text{font-size:13px;line-height:1.55;color:var(--inta-rights-muted,#5f5f66);}',
+        M + ' :is(.inta-lgpd-dpo-text,.inta-lgpd-modal-intro) a{color:var(--_accent);text-decoration:underline;text-underline-offset:2px;}',
+        M + ' .inta-lgpd-modal-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex:none;padding-block:14px;border-top:1px solid var(--inta-rights-border,#e8e8ed);}',
+        M + ' .inta-lgpd-footer-note{flex:1 1 220px;margin:0;font-size:12px;line-height:1.45;color:var(--inta-rights-muted,#5f5f66);}',
+        M + ' .inta-lgpd-btn-close-modal{flex:0 0 var(--inta-rights-btn-width,auto);margin:0;padding:var(--inta-rights-btn-padding,12px 22px);border:0;border-radius:var(--inta-rights-btn-radius,10px);background:var(--inta-rights-accent-bg,var(--inta-brand-color,var(--_accent)));color:var(--inta-rights-on-accent,#fff);font:inherit;font-size:var(--inta-rights-btn-size,14px);font-weight:var(--inta-rights-btn-weight,600);line-height:1.2;letter-spacing:normal;text-transform:var(--inta-rights-btn-transform,none);white-space:nowrap;cursor:pointer;transition:filter .15s;}',
+        M + ' .inta-lgpd-btn-close-modal:hover{filter:brightness(1.08);}',
+        // PDPL is Arabic first: lay its header and rights rows out right to left too (icon and
+        // numbers on the right, close button on the left); the English spans keep dir="ltr".
+        '#pdpl-modal :is(.inta-lgpd-modal-header,.inta-lgpd-right-item){direction:rtl;}',
+        M + ' :is(.inta-lgpd-btn-close-modal,.inta-lgpd-modal-close):focus-visible{outline:2px solid var(--_accent);outline-offset:2px;}',
+        // Phones: every design becomes a bottom sheet with a full-width button.
+        '@media (max-width:480px){' + M + '{padding:0;align-items:flex-end;}' + M + ' .inta-lgpd-modal-box{width:100%;max-height:92vh;border-radius:var(--inta-rights-radius,16px) var(--inta-rights-radius,16px) 0 0;}' + M + ' :is(.inta-lgpd-modal-header,.inta-lgpd-modal-body,.inta-lgpd-modal-footer){padding-inline:18px;}' + M + ' .inta-lgpd-modal-footer{flex-direction:column-reverse;align-items:stretch;}' + M + ' .inta-lgpd-footer-note{flex:none;}' + M + ' .inta-lgpd-btn-close-modal{flex:none;width:100%;}}',
+        '@media (prefers-reduced-motion:reduce){' + M + ',' + M + ' .inta-lgpd-modal-box{animation:none;}}',
+        '@keyframes inta-rights-fade{from{opacity:0;}to{opacity:1;}}',
+        '@keyframes inta-rights-rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(style);
+}
 
-        intastellarConsents.style.display = 'none';
-        lgpdModal.classList.add('inta-lgpd-active');
+/*
+ * Regional rights modals (LGPD, POPIA, PIPEDA, Law 25, Australian Privacy Act, PDPL).
+ * The banner is hidden while one is open, so the modal is never underneath it. That has
+ * to be an !important inline style: the shared stylesheet forces
+ * `.intastellarCookieConstents.--active{display:grid!important}`, which an ordinary
+ * inline `display:none` loses to — the modal opened behind the banner. Closing puts
+ * back exactly what was there (instead of forcing display:grid onto a banner that may
+ * not have been open).
+ */
+function intaShowRightsModal(modal) {
+    if (!modal) return;
+    let banner = document.querySelector('.intastellarCookieConstents');
+    if (banner && !banner.hasAttribute('data-inta-rights-hidden')) {
+        banner.setAttribute('data-inta-rights-hidden', banner.style.getPropertyValue('display') + '|' + banner.style.getPropertyPriority('display'));
+        banner.style.setProperty('display', 'none', 'important');
+    }
+    modal.classList.add('inta-lgpd-active');
+}
+
+function intaCloseRightsModal(modal) {
+    if (!modal) return;
+    modal.classList.remove('inta-lgpd-active');
+    // Another rights modal still open: keep the banner hidden.
+    if (document.querySelector('[role="dialog"].inta-lgpd-active')) return;
+    let banner = document.querySelector('.intastellarCookieConstents');
+    if (banner && banner.hasAttribute('data-inta-rights-hidden')) {
+        let saved = banner.getAttribute('data-inta-rights-hidden').split('|');
+        banner.removeAttribute('data-inta-rights-hidden');
+        if (saved[0]) banner.style.setProperty('display', saved[0], saved[1] || '');
+        else banner.style.removeProperty('display');
     }
 }
 
+/* LGPD Modal */
+function showLGPDModal() {
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#lgpd-modal')) createLGPDModal();
+    intaShowRightsModal(document.querySelector('#lgpd-modal'));
+}
+
 function createLGPDModal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-lgpd-modal');
     modal.innerHTML = `
     <div id="lgpd-modal" role="dialog" aria-modal="true" aria-labelledby="lgpd-title">
@@ -1272,26 +1374,18 @@ function createLGPDModal() {
 }
 
 function closeLGPDModal() {
-    const lgpdModal = document.querySelector('#lgpd-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (lgpdModal) {
-        intastellarConsents.style.display = 'grid';
-        lgpdModal.classList.remove('inta-lgpd-active');
-
-    }
+    intaCloseRightsModal(document.querySelector('#lgpd-modal'));
 }
 
 /* POPIA Modal (South Africa) */
 function showPOPIAModal() {
-    const popiaModal = document.querySelector('#popia-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (popiaModal) {
-        intastellarConsents.style.display = 'none';
-        popiaModal.classList.add('inta-lgpd-active');
-    }
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#popia-modal')) createPOPIAModal();
+    intaShowRightsModal(document.querySelector('#popia-modal'));
 }
 
 function createPOPIAModal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-popia-modal');
     modal.innerHTML = `
     <div id="popia-modal" role="dialog" aria-modal="true" aria-labelledby="popia-title">
@@ -1384,25 +1478,18 @@ function createPOPIAModal() {
 }
 
 function closePOPIAModal() {
-    const popiaModal = document.querySelector('#popia-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (popiaModal) {
-        intastellarConsents.style.display = 'grid';
-        popiaModal.classList.remove('inta-lgpd-active');
-    }
+    intaCloseRightsModal(document.querySelector('#popia-modal'));
 }
 
 /* PIPEDA Modal (Canada — federal) */
 function showPIPEDAModal() {
-    const modal = document.querySelector('#pipeda-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'none';
-        modal.classList.add('inta-lgpd-active');
-    }
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#pipeda-modal')) createPIPEDAModal();
+    intaShowRightsModal(document.querySelector('#pipeda-modal'));
 }
 
 function createPIPEDAModal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-pipeda-modal');
     modal.innerHTML = `
     <div id="pipeda-modal" role="dialog" aria-modal="true" aria-labelledby="pipeda-title">
@@ -1495,25 +1582,18 @@ function createPIPEDAModal() {
 }
 
 function closePIPEDAModal() {
-    const modal = document.querySelector('#pipeda-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'grid';
-        modal.classList.remove('inta-lgpd-active');
-    }
+    intaCloseRightsModal(document.querySelector('#pipeda-modal'));
 }
 
 /* Law 25 Modal (Quebec, Canada — stricter than PIPEDA, French primary) */
 function showLaw25Modal() {
-    const modal = document.querySelector('#law25-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'none';
-        modal.classList.add('inta-lgpd-active');
-    }
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#law25-modal')) createLaw25Modal();
+    intaShowRightsModal(document.querySelector('#law25-modal'));
 }
 
 function createLaw25Modal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-law25-modal');
     modal.innerHTML = `
     <div id="law25-modal" role="dialog" aria-modal="true" aria-labelledby="law25-title">
@@ -1608,25 +1688,18 @@ function createLaw25Modal() {
 }
 
 function closeLaw25Modal() {
-    const modal = document.querySelector('#law25-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'grid';
-        modal.classList.remove('inta-lgpd-active');
-    }
+    intaCloseRightsModal(document.querySelector('#law25-modal'));
 }
 
 /* Australian Privacy Act 1988 (Cth) — Australian Privacy Principles (APPs) */
 function showAustralianPrivacyModal() {
-    const modal = document.querySelector('#au-privacy-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'none';
-        modal.classList.add('inta-lgpd-active');
-    }
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#au-privacy-modal')) createAustralianPrivacyModal();
+    intaShowRightsModal(document.querySelector('#au-privacy-modal'));
 }
 
 function createAustralianPrivacyModal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-au-privacy-modal');
     modal.innerHTML = `
     <div id="au-privacy-modal" role="dialog" aria-modal="true" aria-labelledby="au-privacy-title">
@@ -1719,25 +1792,18 @@ function createAustralianPrivacyModal() {
 }
 
 function closeAustralianPrivacyModal() {
-    const modal = document.querySelector('#au-privacy-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'grid';
-        modal.classList.remove('inta-lgpd-active');
-    }
+    intaCloseRightsModal(document.querySelector('#au-privacy-modal'));
 }
 
 /* Saudi Arabia Personal Data Protection Law (PDPL) — SDAIA / NDMO — Arabic primary */
 function showPDPLModal() {
-    const modal = document.querySelector('#pdpl-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'none';
-        modal.classList.add('inta-lgpd-active');
-    }
+    // Built when the banner is, or here if the visitor's location arrived after that.
+    if (!document.querySelector('#pdpl-modal')) createPDPLModal();
+    intaShowRightsModal(document.querySelector('#pdpl-modal'));
 }
 
 function createPDPLModal() {
+    intaInjectRightsModalStyles();
     const modal = document.createElement('inta-pdpl-modal');
     modal.innerHTML = `
     <div id="pdpl-modal" role="dialog" aria-modal="true" aria-labelledby="pdpl-title">
@@ -1834,12 +1900,7 @@ function createPDPLModal() {
 }
 
 function closePDPLModal() {
-    const modal = document.querySelector('#pdpl-modal');
-    const intastellarConsents = document.querySelector('.intastellarCookieConstents');
-    if (modal) {
-        intastellarConsents.style.display = 'grid';
-        modal.classList.remove('inta-lgpd-active');
-    }
+    intaCloseRightsModal(document.querySelector('#pdpl-modal'));
 }
 
 /**
@@ -2943,6 +3004,19 @@ function intaVendorListInput(ev) {
     __intaVendorSearchTimer = setTimeout(function () { intaFilterVendorList(value); }, 150);
 }
 
+/*
+ * uc.js declares `let intaCookieConsents` at the top level. That is a different variable
+ * from window.intaCookieConsents, and uc.js reads the plain name (processExistingScripts,
+ * the iframe restore checks), so setting only window.intaCookieConsents left uc.js on the
+ * page-load value: nothing that was accepted got released until the next page load.
+ */
+function intaSetCookieConsents(consents) {
+    window.intaCookieConsents = consents;
+    try {
+        intaCookieConsents = consents;
+    } catch (e) { /* uc.js not on the page */ }
+}
+
 /**
  * Vendor list styles shared by every design. The vendor rows reuse the category
  * toggle markup (.checkMarkContainer) so each design's own switch styling applies,
@@ -3781,6 +3855,11 @@ let cookieColor = window?.INTA?.settings === undefined || window?.INTA?.settings
 // .intastellarCookieSettings--acceptAll, not this button, so it needs its
 // own way to reach cookieColor. Works for gradient values too (cookieColor
 // can be a radial-gradient(...) string, a valid background-image value).
+// Every design: the regional rights modals (intaInjectRightsModalStyles) use the brand
+// colour as a fill (--inta-brand-color, may be a gradient) and for text and tints, which
+// need a plain colour (--inta-brand-solid: a gradient's first colour stop).
+document.documentElement.style.setProperty("--inta-brand-color", cookieColor);
+document.documentElement.style.setProperty("--inta-brand-solid", /gradient\(/i.test(cookieColor) ? ((cookieColor.match(/#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^)]*\)/i) || ["rgba(0, 51, 153, 1)"])[0]) : cookieColor);
 if (window.INTA.settings.design === "nova") {
     document.documentElement.style.setProperty("--inta-nova-brand-color", cookieColor);
 } else if (window.INTA.settings.design === "premium") {
@@ -3934,12 +4013,10 @@ if (window.INTA.settings.design === "premium") {
     let cookieColorSoftBg = pSBC(0.88, cookieColor);
     let cookieColorSoftBorder = pSBC(0.55, cookieColor);
     intaCookieBannerStyle.innerHTML = "" +
-        ".intastellarCookieConstents,.intastellarCookie-settings__container,.intastellarCookieConstents__content-footer.view,.intCookie_ConsentContainer-content{border-top: 3px solid " + cookieColor + " !important;}" +
+        ".intastellarCookieConstents,.intastellarCookie-settings__container,.intastellarCookieConstents__content-footer.view{border-top: 3px solid " + cookieColor + " !important;}" +
         ".intastellarCookieConstents__content-footer,.intastellarCookieConstents__content{border-color: " + cookieColorSoftBorder + ";}" +
         ".intastellarCookie-settings__btn.--bg{background-color:" + cookieColorSoftBg + " !important;color: " + cookieColor + " !important;border: 1px solid " + cookieColorSoftBorder + " !important;}" +
         ".intastellarCookie-settings__btn.--bg:hover{background-color: " + cookieColor + " !important;color: #fff !important;}" +
-        ".intastellarCookie-settings__btn.--changePermission{background: transparent !important; color: " + cookieColor + " !important; border: 1px solid " + cookieColorSoftBorder + " !important; transition: background .2s ease-in-out, color .2s ease-in-out; width: max-content; margin-inline: auto !important;}" +
-        ".intastellarCookie-settings__btn.--changePermission:hover{background: " + cookieColorSoftBg + " !important; color: " + cookieColor + " !important; border-color: " + cookieColor + " !important;}" +
         ".intCookieSetting__checkbox:checked ~ .checkmark{background: " + checkMarkColor + ";}" +
         ".intastellarCCPA__popupClose{background:" + cookieColorSoftBg + "; color: " + cookieColor + ";}" +
         ".intastellarCookie-settings__close:hover{background: " + cookieColorSoftBg + " !important;}" +
@@ -3948,7 +4025,7 @@ if (window.INTA.settings.design === "premium") {
         ".intastellarCookie-settingsMoreContainer{display:none;position: fixed; top: 50%; left: 50%; background: #fff; padding: 15px;z-index: 1000; transform: translate(-50%,-50%);}" +
         withText;
 } else {
-    intaCookieBannerStyle.innerHTML = ".intastellarCookie-settingsContainer,.intastellarCookieConstents__contentC, .intastellarCCPAContainer, .intastellarCookie-settings__btn.intastellarCookieSettings--acceptAll{background: " + cookieColor + " !important;color: #fff !important;} .intCookie_ConsentLogo-container{border-color: #fff; background: linear-gradient(#fff 0 0) padding-box, " + cookieColor + " border-box;} .intCookie_ConsentContainer-content{border-color: #fff; background: linear-gradient(#fff 0 0) padding-box, " + cookieColor + " border-box;} .intastellarCookie-settings__btn.--changePermission{background: transparent !important; border-image-slice: 1;border-color: " + cookieColor + ";border-image:" + cookieColor + " 1 !important; border-width: 3px; border-style: solid; transition: background .25s ease-in-out; width: max-content; margin-inline: auto !important;} .intastellarCookie-settings__btn.--changePermission:hover{background: " + cookieColor + " !important; color: #fff !important;} .intCookieSetting__checkbox:checked ~ .checkmark{background: " + checkMarkColor + ";}.intastellarCCPA__popupClose{background:" + cookieColor + "; color: #fff;} .intastellarCookie-settings__close:hover{background: " + brightColor + " !important;} .intastellarCookieConstents__content-main .intastellarCookie-settings__privacyLink{color: #fff !important;} .intastellarCookie-settings__privacyLink{text-decoration: underline !important;}.intastellarCookie-settings__content .intastellarCookie-settings__privacyLink{color: " + cookieTextColor + ";}.intastellarCookie-settings__content p{color: " + cookieTextColor + " !important;}.intastellarCookie-settings__intHeader{color:" + cookieTextColor + " !important;}.intastellarCookie-settings__container{background-color: " + backgroundColor + " !important;} .intastellarCookie-settingsMoreContainer{display:none;position: fixed; top: 50%; left: 50%; background: #fff; padding: 15px;z-index: 1000; transform: translate(-50%,-50%);}" + withText;
+    intaCookieBannerStyle.innerHTML = ".intastellarCookie-settingsContainer,.intastellarCookieConstents__contentC, .intastellarCCPAContainer, .intastellarCookie-settings__btn.intastellarCookieSettings--acceptAll{background: " + cookieColor + " !important;color: #fff !important;} .intCookieSetting__checkbox:checked ~ .checkmark{background: " + checkMarkColor + ";}.intastellarCCPA__popupClose{background:" + cookieColor + "; color: #fff;} .intastellarCookie-settings__close:hover{background: " + brightColor + " !important;} .intastellarCookieConstents__content-main .intastellarCookie-settings__privacyLink{color: #fff !important;} .intastellarCookie-settings__privacyLink{text-decoration: underline !important;}.intastellarCookie-settings__content .intastellarCookie-settings__privacyLink{color: " + cookieTextColor + ";}.intastellarCookie-settings__content p{color: " + cookieTextColor + " !important;}.intastellarCookie-settings__intHeader{color:" + cookieTextColor + " !important;}.intastellarCookie-settings__container{background-color: " + backgroundColor + " !important;} .intastellarCookie-settingsMoreContainer{display:none;position: fixed; top: 50%; left: 50%; background: #fff; padding: 15px;z-index: 1000; transform: translate(-50%,-50%);}" + withText;
 }
 intaGetDocumentHead().appendChild(intaCookieBannerStyle);
 
@@ -4319,7 +4396,7 @@ function IntaAcceptAll() {
         functionalCookies: "checked",
         advertisementCookies: "checked",
     };
-    window.intaCookieConsents = intaConsentsObjectVariable.consents;
+    intaSetCookieConsents(intaConsentsObjectVariable.consents);
     intaConsentsObjectVariable.time = new Date().getTime()
     let cV = 1;
     intaTcfUpdateConsent('accept_all');
@@ -4418,7 +4495,7 @@ function IntaSaveNeccessary() {
         functionalCookies: false,
         advertisementCookies: false,
     };
-    window.intaCookieConsents = intaConsentsObjectVariable.consents;
+    intaSetCookieConsents(intaConsentsObjectVariable.consents);
     intaConsentsObjectVariable.time = new Date().getTime()
     let cV = 1;
     intaTcfUpdateConsent('decline_all');
@@ -4754,7 +4831,7 @@ onWindowLoad(function () {
                     functionalCookies: "checked",
                     advertisementCookies: "checked",
                 };
-                window.intaCookieConsents = intaConsentsObjectVariable.consents;
+                intaSetCookieConsents(intaConsentsObjectVariable.consents);
                 intaConsentsObjectVariable.time = new Date().getTime();
                 intaConsentsObjectVariable.time_to_decision = new Date().getTime() - window._intaBannerShownAt;
                 intaTcfUpdateConsent('accept_all');
@@ -4845,7 +4922,7 @@ onWindowLoad(function () {
                     functionalCookies: "checked",
                     advertisementCookies: "checked",
                 };
-                window.intaCookieConsents = intaConsentsObjectVariable.consents;
+                intaSetCookieConsents(intaConsentsObjectVariable.consents);
 
                 intaCookieConsents.advertisementCookies = true;
                 intaCookieConsents.staticsticCookies = true;
@@ -4939,7 +5016,7 @@ onWindowLoad(function () {
                     functionalCookies: false,
                     advertisementCookies: false,
                 };
-                window.intaCookieConsents = intaConsentsObjectVariable.consents;
+                intaSetCookieConsents(intaConsentsObjectVariable.consents);
                 intaCookieConsents.advertisementCookies = false;
                 intaCookieConsents.staticsticCookies = false;
                 intaCookieConsents.functionalCookies = false;
@@ -6411,6 +6488,11 @@ function updateConsents(consent, type = null) {
         int__cookiesToKeep.push.apply(int__cookiesToKeep, marketingCookie);
         int__cookiesToKeep.push.apply(int__cookiesToKeep, functionalCookies);
         deleteAllCookies();
+        // Release what was blocked (scripts, embeds) now. This returned before any of that, so
+        // after Accept all the embeds stayed placeholders until the next page load.
+        if (typeof processExistingScripts === "function") {
+            processExistingScripts();
+        }
 
         return;
     }
@@ -6493,7 +6575,9 @@ function updateConsents(consent, type = null) {
     }
 
     if (intaCookieConsents?.functionalCookies === "checked") {
-        const intaBlockItemsContainer = document.querySelectorAll("inta-consents[data-src]");
+        // Placeholders whose button grants functional cookies (older ones without a type: inta-consents)
+        const intaBlockItemsContainer = [...document.querySelectorAll("inta-consents-iframe[data-src], inta-consents[data-src]")].filter((c) =>
+            (c.querySelector(".--changePermission")?.dataset?.type || (c.tagName === "INTA-CONSENTS-IFRAME" ? "intMarketingCookies" : "intFunctionalCookies")) === "intFunctionalCookies");
 
         window.allScripts.map((script) => {
             if (script.type == "functional") {
@@ -6517,9 +6601,11 @@ function updateConsents(consent, type = null) {
             newIframe.border = "0";
             newIframe.frameBorder = "0";
 
+            // The embed's own size, style, title and allow list, saved when uc.js blocked it
+            const restored = typeof intaRestoreBlockedEmbedAttrs === "function" && intaRestoreBlockedEmbedAttrs(newIframe, container);
             if (container.getAttribute("data-class")) {
                 newIframe.setAttribute("class", container.getAttribute("data-class"))
-            } else {
+            } else if (!restored) {
                 newIframe.width = "560";
                 newIframe.height = "315";
             }
@@ -6548,7 +6634,9 @@ function updateConsents(consent, type = null) {
     // marketing blocked even after Accept all.
     const intaSaleOptedOut = typeof intaUsSaleOptedOut === "function" && intaUsSaleOptedOut();
     if (intaCookieConsents?.advertisementCookies === "checked" && !intaSaleOptedOut) {
-        const intaBlockItemsContainer = document.querySelectorAll("inta-consents-iframe[data-src]");
+        // Placeholders whose button grants marketing (older ones without a type: the iframe element)
+        const intaBlockItemsContainer = [...document.querySelectorAll("inta-consents-iframe[data-src], inta-consents[data-src]")].filter((c) =>
+            (c.querySelector(".--changePermission")?.dataset?.type || (c.tagName === "INTA-CONSENTS-IFRAME" ? "intMarketingCookies" : "intFunctionalCookies")) === "intMarketingCookies");
         const marketingScriptTags = document.querySelectorAll("script[data-marketing]");
         let newArray = [...inta_marketingCookieList.map((cookie) => cookie.cookies.map((c) => (c.cookie != undefined) ? c.cookie : ""))].flat(1)
         int__cookiesToKeep.push.apply(int__cookiesToKeep, newArray);
@@ -6574,16 +6662,19 @@ function updateConsents(consent, type = null) {
             const newIframe = document.createElement("iframe");
             newIframe.border = "0";
             newIframe.frameBorder = "0";
-            newIframe.setAttribute("inta-yt-placeholder-img", container?.querySelector("inta-consents-bg")?.getAttribute("inta-bg-img"));
+            const posterImg = container?.querySelector("inta-consents-bg")?.getAttribute("inta-bg-img");
+            if (posterImg) newIframe.setAttribute("inta-yt-placeholder-img", posterImg);
 
             if (container.getAttribute("data-src").indexOf("youtube") > -1 || container.getAttribute("data-src").indexOf("youtu.be") > -1) {
                 newIframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
                 newIframe.title = "YouTube video player";
             }
 
+            // The embed's own size, style, title and allow list, saved when uc.js blocked it
+            const restored = typeof intaRestoreBlockedEmbedAttrs === "function" && intaRestoreBlockedEmbedAttrs(newIframe, container);
             if (container.getAttribute("data-class")) {
                 newIframe.setAttribute("class", container.getAttribute("data-class"))
-            } else {
+            } else if (!restored) {
                 newIframe.width = "560";
                 newIframe.height = "315";
             }
@@ -6781,7 +6872,7 @@ function saveINTCookieSettings(consent, type = null) {
         functionalCookies: (FunctionalCheckbox?.checked) ? "checked" : false,
         advertisementCookies: (MarketingCheckBox?.checked) ? "checked" : false,
     };
-    window.intaCookieConsents = intaConsentsObjectVariable.consents;
+    intaSetCookieConsents(intaConsentsObjectVariable.consents);
     /* One full-matrix Shopify sync (per-category calls removed — they caused multiple consent log entries). */
     intaCbShopifySyncFromBannerCheckboxes();
     dataLayer.push({

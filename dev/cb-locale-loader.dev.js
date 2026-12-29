@@ -246,6 +246,7 @@
             + (P.consentModeNotice ? "<p class='intastellarCookie-consentModeNotice'>" + P.consentModeNotice + "</p>" : "")
             + generatePolicyUrl(policyLabel)
             + (P.settingsMessageSuffix || "")
+            + intaRegionalRightsButtonsHtml()
             + (window.INTA.settings.design == "banner" && window.innerWidth > 768 ? generatePoweredBy() : "");
         var builtMessage =
             wrapStart
@@ -255,6 +256,12 @@
             + (P.consentModeNotice ? "</p><p class='intastellarCookie-consentModeNotice'>" + P.consentModeNotice : "")
             + wrapEnd
             + generatePolicyUrl(policyLabel)
+            // The short text is nova's first layer (and the reopen card's): it needs the
+            // rights buttons too, or nova visitors could not open any rights modal. Only the
+            // rights buttons (POPIA/LGPD, with their translated labels) from the suffix — not
+            // its "Intastellar Solutions privacy policy" link.
+            + ((P.settingsMessageSuffix || "").match(/<button onclick="show(?:POPIA|LGPD)Modal\(\)"[^>]*>[\s\S]*?<\/button>/g) || []).join("")
+            + intaRegionalRightsButtonsHtml()
             + (window.INTA.settings.design == "banner" && window.innerWidth > 768 ? generatePoweredBy() : "");
         var builtCookieBtn = generateCookieButtons(P.acceptLabel || "Accept", P.declineLabel || "Decline", P.settingsLabel || "Settings");
         intastellarShowHideDetailsText = P.showHideDetails || "Show details";
@@ -327,6 +334,25 @@
             ".inta-tcf-notice .inta-tcf-notice-item{margin:0 0 1px!important;}"
         ].join("");
         (document.head || document.documentElement).appendChild(style);
+    }
+
+    /*
+     * Buttons for the rights modals that have no per-locale label: PIPEDA, Law 25, the
+     * Australian Privacy Act and PDPL. Their modals (cb.dev.js) are written in the law's own
+     * language, so each button is labelled in that language too. Shown only where the law
+     * applies (the settings flags are set from the visitor's location); Law 25 replaces
+     * PIPEDA in Quebec, matching which modal is created. Before this, these four modals were
+     * built but nothing opened them.
+     */
+    function intaRegionalRightsButtonsHtml() {
+        var S = (window.INTA && window.INTA.settings) || {};
+        function btn(fn, label) {
+            return '<button onclick="' + fn + '()" class="intastellarCookie-settings__privacyLink">' + label + "</button>";
+        }
+        return (S.law25 ? btn("showLaw25Modal", "Vos droits en matière de vie privée (Loi 25)")
+                : S.pipeda ? btn("showPIPEDAModal", "Your Privacy Rights (PIPEDA)") : "")
+            + (S.australianPrivacy ? btn("showAustralianPrivacyModal", "Your Privacy Rights (Australian Privacy Act)") : "")
+            + (S.pdpl ? btn("showPDPLModal", "حقوقك في الخصوصية (PDPL)") : "");
     }
 
     window.intaBuildCmpSettingsFooterHtml = function intaBuildCmpSettingsFooterHtml(C) {

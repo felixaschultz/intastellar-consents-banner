@@ -836,6 +836,7 @@ function loadUcBlockedIframeMessages() {
     var s = document.createElement("script");
     s.src = base;
     s.async = true;
+    s.onload = intaRefreshBlockedEmbedCopy;
     intaAppendToDocumentHead(s);
 }
 
@@ -861,7 +862,7 @@ function intaBlockedIframeButtonText(scriptType, localeKey) {
     if (typeof window.__intaBlockedIframeButtonText === "function") {
         return window.__intaBlockedIframeButtonText(scriptType, localeKey);
     }
-    return "Accept cookies";
+    return "Accept " + ({ functional: "functional", statics: "analytics" }[scriptType] || "marketing") + " cookies";
 }
 
 function intaNormalizeBlockedIframeDomain(domain, node, cookieList) {
@@ -880,14 +881,39 @@ function intaNormalizeBlockedIframeDomain(domain, node, cookieList) {
     return domain;
 }
 
+function intaEscapeHtmlAttr(value) {
+    return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/*
+ * The placeholder copy lives in uc-blocked-iframe.js, which is only fetched when the first
+ * embed is blocked, so the first placeholders are built before it arrives. They carry the
+ * provider and category, and intaRefreshBlockedEmbedCopy() rewrites them in the visitor's
+ * language once it has loaded (before, they kept the English fallback "Accept cookies").
+ */
 function intaPickBlockedIframeStrings(domain, node, scriptType, cookieList) {
     intaEnsureBlockedIframeMessagesLoaded();
     var localeKey = intaResolveBlockedIframeLocaleKey();
     var normalized = intaNormalizeBlockedIframeDomain(domain, node, cookieList);
     return {
-        textLanguage: intaBlockedIframeContentMessage(normalized, localeKey),
-        btnText: intaBlockedIframeButtonText(scriptType, localeKey)
+        textLanguage: "<inta-consents-text class='intCookie_ConsentText' data-inta-domain='" + intaEscapeHtmlAttr(normalized) + "'>"
+            + intaBlockedIframeContentMessage(normalized, localeKey) + "</inta-consents-text>",
+        btnText: "<span class='intCookie_ConsentBtnLabel' data-inta-script-type='" + intaEscapeHtmlAttr(scriptType) + "'>"
+            + intaBlockedIframeButtonText(scriptType, localeKey) + "</span>"
     };
+}
+
+function intaRefreshBlockedEmbedCopy() {
+    if (typeof window.__intaBlockedIframeContentMessage !== "function") {
+        return;
+    }
+    var localeKey = intaResolveBlockedIframeLocaleKey();
+    document.querySelectorAll(".intCookie_ConsentText[data-inta-domain]").forEach(function (el) {
+        el.innerHTML = window.__intaBlockedIframeContentMessage(el.getAttribute("data-inta-domain"), localeKey);
+    });
+    document.querySelectorAll(".intCookie_ConsentBtnLabel[data-inta-script-type]").forEach(function (el) {
+        el.textContent = window.__intaBlockedIframeButtonText(el.getAttribute("data-inta-script-type"), localeKey);
+    });
 }
 
 // --- Start Cookie Interception ---
@@ -1550,39 +1576,146 @@ function decodeIntaConsentsObject(number) {
 
     return string;
 }
+/*
+ * Blocked embed placeholder (an iframe or widget held back until the visitor consents).
+ * The layout is shared by every design and injected here, because uc.js builds the
+ * placeholders before the design stylesheet (cb.js) has loaded. Each design stylesheet
+ * gives it its own look by setting --inta-embed-* tokens:
+ *   --inta-embed-font, -bg, -fg, -muted, -border, -top-border, -radius, -shadow,
+ *   -btn-bg (may be a gradient), -btn-fg, -btn-radius, -btn-transform, -btn-weight,
+ *   -logo-width ("powered by" logo, 150px), -logo-filter (that logo on a dark card)
+ * Colours fall back to the site's brand colour (--inta-brand-color / --inta-brand-solid,
+ * set by cb.js). The placeholder keeps the embed's size (intaBlockedEmbedPrepare) and
+ * container queries fit the content to it: small embeds hide the logo and "powered by".
+ */
+function intaInjectBlockedEmbedStyles() {
+    if (document.getElementById("inta-embed-styles")) {
+        return;
+    }
+    var E = ":is(inta-consents-iframe,inta-consents)[data-inta-embed]";
+    var style = document.createElement("style");
+    style.id = "inta-embed-styles";
+    style.textContent = [
+        E + "{--_accent:var(--inta-brand-solid,#003399);display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:200px;margin:0;container:inta-embed/inline-size;}",
+        E + ".--sized{container-type:size;min-height:0;}",
+        E + " *," + E + " *::before," + E + " *::after{box-sizing:border-box;}",
+        E + " .intCookie_ConsentContainer-content{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:inherit;margin:0;padding:24px;overflow:hidden;background:var(--inta-embed-bg,#fff);color:var(--inta-embed-fg,#1a1a1f);border:var(--inta-embed-border,1px solid #e3e3e8);border-top:var(--inta-embed-top-border,var(--inta-embed-border,1px solid #e3e3e8));border-radius:var(--inta-embed-radius,12px);box-shadow:var(--inta-embed-shadow,none);font-family:var(--inta-embed-font,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif);font-size:14px;line-height:1.45;text-align:center;}",
+        // Optional poster image (the site's own, see inta-yt-placeholder-img) under a dark scrim.
+        E + " .intCookie_ConsentContainer-bgIMG{position:absolute;inset:0;display:block;background-color:#111;background-size:cover;background-position:center;}",
+        E + " .intCookie_ConsentContainer-content.yt-frame{color:#fff;border:0;}",
+        E + " .intCookie_ConsentContainer-content.yt-frame::after{content:\"\";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.72));}",
+        E + " .intCookie_ConsentContainer-info{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:420px;margin:0;padding:0;}",
+        E + " .intCookie_ConsentLogo-container{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border-radius:50%;overflow:hidden;background:var(--inta-embed-bg,#fff);border:1px solid color-mix(in srgb,currentColor 14%,transparent);box-shadow:0 2px 8px rgba(10,10,20,.08);}",
+        E + " .intCookie_ConsentLogo{width:72%;height:72%;margin:0;padding:0;object-fit:contain;}",
+        E + " .intCookie_ConsentIcon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--_accent) 12%,transparent);color:var(--_accent);}",
+        E + " .yt-frame .intCookie_ConsentIcon{background:rgba(255,255,255,.16);color:#fff;}",
+        E + " .intCookie_ConsentText,"+ E + " .intCookie_ConsentText p{display:block;margin:0;font-size:15px;font-weight:600;line-height:1.4;color:inherit;}",
+        E + " .intCookie_ConsentBtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;width:auto;max-width:100%;margin:0;padding:10px 20px;border:0;border-radius:var(--inta-embed-btn-radius,10px);background:var(--inta-embed-btn-bg,var(--inta-brand-color,var(--_accent)));color:var(--inta-embed-btn-fg,#fff);font:inherit;font-size:14px;font-weight:var(--inta-embed-btn-weight,600);line-height:1.2;letter-spacing:normal;text-transform:var(--inta-embed-btn-transform,none);white-space:normal;cursor:pointer;transition:filter .15s;}",
+        E + " .intCookie_ConsentBtn:hover{filter:brightness(1.08);}",
+        E + " .intCookie_ConsentBtn:focus-visible{outline:2px solid var(--_accent);outline-offset:2px;}",
+        E + " .inta-poweredBy{display:inline-flex;align-items:center;gap:8px;margin:2px 0 0;padding:0;color:var(--inta-embed-muted,#6b6b73);font-size:12.5px;line-height:1;text-decoration:none;}",
+        E + " .yt-frame .inta-poweredBy{color:rgba(255,255,255,.75);}",
+        E + " .inta-poweredByImg{width:var(--inta-embed-logo-width,150px);max-width:100%;height:auto;margin:0;padding:0;object-fit:contain;filter:var(--inta-embed-logo-filter,none);}",
+        E + " .yt-frame .inta-poweredByImg{filter:brightness(0) invert(1);opacity:.8;}",
+        // Small embeds (a 152px audio player, a narrow widget): drop the extras, keep text + button.
+        "@container inta-embed (max-height:230px){" + E + " :is(.intCookie_ConsentLogo-container,.intCookie_ConsentIcon,.inta-poweredBy){display:none;}" + E + " .intCookie_ConsentContainer-content{padding:12px 16px;}" + E + " .intCookie_ConsentContainer-info{gap:8px;}}",
+        "@container inta-embed (max-height:110px){" + E + " .intCookie_ConsentText{display:none;}}",
+        "@container inta-embed (max-width:340px){" + E + " .intCookie_ConsentContainer-content{padding:16px;}" + E + " .inta-poweredByImg{width:min(var(--inta-embed-logo-width,150px),120px);}" + E + " .intCookie_ConsentText,"+ E + " .intCookie_ConsentText p{font-size:14px;}}"
+    ].join("");
+    intaAppendToDocumentHead(style);
+}
+
+/** A CSS length from an iframe width/height attribute or inline style ("560" -> "560px"). */
+function intaBlockedEmbedLength(value) {
+    value = String(value || "").trim();
+    if (/^\d+(\.\d+)?$/.test(value)) return value + "px";
+    if (/^\d+(\.\d+)?(px|%|vw|vh|rem|em)$/.test(value)) return value;
+    return "";
+}
+
+/*
+ * Gives the placeholder the embed's size, so blocking doesn't shift the page layout, and
+ * remembers the embed's attributes (size, style, title, allow...) so the iframe comes back
+ * as it was after consent instead of as a bare 560x315 frame.
+ */
+function intaBlockedEmbedPrepare(container, node) {
+    intaInjectBlockedEmbedStyles();
+    container.setAttribute("data-inta-embed", "");
+    if (!node || !node.getAttribute) return;
+    try {
+        if (node.tagName === "IFRAME") {
+            var saved = {};
+            ["width", "height", "style", "title", "allow", "allowfullscreen", "loading", "referrerpolicy", "name", "id", "scrolling", "frameborder"].forEach(function (name) {
+                if (node.hasAttribute(name)) saved[name] = node.getAttribute(name);
+            });
+            container.setAttribute("data-inta-attrs", JSON.stringify(saved));
+        }
+        var w = intaBlockedEmbedLength(node.style && node.style.width) || intaBlockedEmbedLength(node.getAttribute("width") || node.getAttribute("data-width"));
+        var h = intaBlockedEmbedLength(node.style && node.style.height) || intaBlockedEmbedLength(node.getAttribute("height") || node.getAttribute("data-height"));
+        if (w) container.style.width = w;
+        if (h && /px$/.test(w) && /px$/.test(h)) {
+            // Fixed-size embed: keep its proportions as it shrinks to fit (max-width:100%).
+            container.style.aspectRatio = parseFloat(w) + " / " + parseFloat(h);
+            container.classList.add("--sized");
+        } else if (/px$/.test(h)) {
+            container.style.height = h;
+            container.classList.add("--sized");
+        }
+    } catch (e) { /* the placeholder still works at its default size */ }
+}
+
+/** Puts back the attributes intaBlockedEmbedPrepare saved; false if there were none. */
+function intaRestoreBlockedEmbedAttrs(iframe, container) {
+    var raw = container && container.getAttribute && container.getAttribute("data-inta-attrs");
+    if (!raw) return false;
+    try {
+        var saved = JSON.parse(raw);
+        Object.keys(saved).forEach(function (name) { iframe.setAttribute(name, saved[name]); });
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
 function ConsentsBlock(logo, textLanguage, btnText, datatype, img) {
+    intaInjectBlockedEmbedStyles();
     let p = "";
     if (window.location.host.indexOf("intastellarsolutions.com") == -1) {
-        p = `<a class="inta-poweredBy" href='https://www.intastellarsolutions.com' target='_blank' rel='noopener' style="align-items: center; text-decoration: none; font-size: 11.5px; display: flex; justify-content: center;">powered by <img class="inta-poweredByImg" src="https://www.intastellarsolutions.com/assets/logos/intastellar-consents-logo.svg" alt="Intastellar Consents"></a>`;
+        p = `<a class="inta-poweredBy" href='https://www.intastellarsolutions.com' target='_blank' rel='noopener'>powered by <img class="inta-poweredByImg" src="https://www.intastellarsolutions.com/assets/logos/intastellar-consents-logo.svg" alt="Intastellar Consents"></a>`;
     }
+    let button = `<button type='button' class='intCookie_ConsentBtn --changePermission' onClick='updateCookiePreferenceOfBlockedIframes("${datatype}")' data-type='${datatype}'>${btnText}</button>`;
+    // A lock in the brand colour when the site has no logo.
+    let icon = `<inta-consents-icon class="intCookie_ConsentIcon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></inta-consents-icon>`;
     if (img !== undefined && img != "") {
+        // The poster is the site's own image (inta-yt-placeholder-img). It is never fetched from
+        // YouTube: img.youtube.com would get every visitor's IP address before consent.
+        // Percent-encode by hand: encodeURIComponent leaves ( ) ' alone, which end a CSS url().
+        let cssUrl = String(img).replace(/["'()\\\s<>]/g, function (c) { return "%" + ("0" + c.charCodeAt(0).toString(16).toUpperCase()).slice(-2); });
         return `
         <inta-consents-content class="intCookie_ConsentContainer-content yt-frame">
-            <inta-consents-bg class="intCookie_ConsentContainer-bgIMG" inta-bg-img="${img}"></inta-consents-bg>
+            <inta-consents-bg class="intCookie_ConsentContainer-bgIMG" inta-bg-img="${intaEscapeHtmlAttr(img)}" style="background-image:url(${cssUrl})"></inta-consents-bg>
             <inta-consents-section class="intCookie_ConsentContainer-info">
+                ${icon}
                 ${textLanguage}
-                <button class='intastellarCookie-settings__btn --changePermission' onClick='updateCookiePreferenceOfBlockedIframes("${datatype}")' data-type='${datatype}'>${btnText}</button>
+                ${button}
                 ${p}
             </inta-consents-section>
         </inta-consents-content>
         `
-    } else {
-        return `
-            <inta-consents-content class="intCookie_ConsentContainer-content">
-                ${logo === null ? "" : `
-                <inta-consents-logo class="intCookie_ConsentLogo-container">
-                    <img src="${logo}" class="intCookie_ConsentLogo" alt="Company logo">
-                </inta-consents-logo>
-                `}
-                
-                <inta-consents-section class="intCookie_ConsentContainer-info">
-                    ${textLanguage}
-                    <button class='intastellarCookie-settings__btn --changePermission' onClick='updateCookiePreferenceOfBlockedIframes("${datatype}")' data-type='${datatype}'>${btnText}</button>
-                    ${p}
-                </inta-consents-section>
-            </inta-consents-content>
-        `
     }
+    return `
+        <inta-consents-content class="intCookie_ConsentContainer-content">
+            <inta-consents-section class="intCookie_ConsentContainer-info">
+                ${logo === null || logo === undefined || logo === "" ? icon : `
+                <inta-consents-logo class="intCookie_ConsentLogo-container">
+                    <img src="${intaEscapeHtmlAttr(logo)}" class="intCookie_ConsentLogo" alt="">
+                </inta-consents-logo>`}
+                ${textLanguage}
+                ${button}
+                ${p}
+            </inta-consents-section>
+        </inta-consents-content>
+    `
 }
 
 /* Helper function to check class names */
@@ -1634,23 +1767,28 @@ function loopBlock(addedNodes, script, logo) {
         }
         if (getCookie(int_hideCookieBannerName) == "" || getCookie(int_hideCookieBannerName)?.indexOf("__inta") == -1 || getCookie(int_hideCookieBannerName) != "" && getCookie(int_hideCookieBannerName)?.indexOf("__inta") > -1 && !intaCookieConsents?.advertisementCookies && script.type == "marketing") {
             if (containsClass(frae, "fb-") && frae.getAttribute("data-href")?.indexOf("facebook.com") > -1) {
+                // A Facebook SDK widget (div.fb-page etc.), not an iframe: it was swapped for an
+                // empty element. It has no data-src, so it comes back when the page reloads
+                // after consent (updateCookiePreferenceOfBlockedIframes).
+                let fbCopy = intaPickBlockedIframeStrings("www.facebook.com", frae, "marketing", inta_marketingCookieList);
+                settingsContent.classList.add("intCookie_ConsentContainer");
+                settingsContent.innerHTML = ConsentsBlock(logo, fbCopy.textLanguage, fbCopy.btnText, "intMarketingCookies");
+                intaBlockedEmbedPrepare(settingsContent, frae);
+                // Restored by processExistingScripts once marketing is accepted; the Facebook SDK
+                // (released with the other scripts) then renders it.
+                settingsContent.setAttribute("data-inta-widget-html", frae.outerHTML);
                 frae?.parentElement?.replaceChild(settingsContent, frae);
+                return;
             }
             var embedSrc = intaLoopBlockEmbedSrc(frae);
             if (embedSrc && new RegExp(script.scripts.join("|"), "ig").test(embedSrc)) {
                 frae.sandbox = "";
                 let ytIMG = "";
-                let video_id = "";
 
-                if (embedSrc.match("^(?:https?:)?//[^/]*(?:youtube(?:-nocookie)?\.com|youtu\.be).*[=/]([-\\w]{11})(?:\\?|=|&|$)")) {
-                    video_id = embedSrc.match("^(?:https?:)?//[^/]*(?:youtube(?:-nocookie)?\.com|youtu\.be).*[=/]([-\\w]{11})(?:\\?|=|&|$)")?.pop();
-                    if (video_id && !frae?.hasAttribute("inta-yt-placeholder-img")) {
-                        ytIMG = "https://img.youtube.com/vi/" + video_id + "/maxresdefault.jpg";
-                    } else if (frae?.hasAttribute("inta-yt-placeholder-img")) {
-                        ytIMG = frae?.getAttribute("inta-yt-placeholder-img");
-                    }
-                } else if (frae?.hasAttribute("inta-yt-placeholder-img")) {
-                    ytIMG = frae?.getAttribute("inta-yt-placeholder-img");
+                // Poster image only when the site provides one. Not fetched from img.youtube.com:
+                // that would send the visitor's IP address to Google before consent.
+                if (frae?.hasAttribute("inta-yt-placeholder-img") && frae.getAttribute("inta-yt-placeholder-img") !== "null") {
+                    ytIMG = frae.getAttribute("inta-yt-placeholder-img");
                 }
                 let a = document.createElement('a');
                 a.href = embedSrc;
@@ -1674,6 +1812,9 @@ function loopBlock(addedNodes, script, logo) {
                 let copy = intaPickBlockedIframeStrings(externalDomain, frae, script.type, inta_marketingCookieList);
                 let textLanguage = copy.textLanguage;
                 let btnText = copy.btnText;
+                // Before any consent every category comes through here: the button must grant the
+                // embed's own category (it said "Accept functional cookies" but granted marketing).
+                let embedConsentType = { functional: "intFunctionalCookies", statics: "intStaticsCookies" }[script.type] || "intMarketingCookies";
                 if (!frae.classList.contains("trustpilot-widget")) {
                     settingsContent.setAttribute("data-src", a?.href);
                 }
@@ -1684,7 +1825,8 @@ function loopBlock(addedNodes, script, logo) {
                 if (frae.classList.length > 0) {
                     settingsContent.setAttribute("data-class", frae.className);
                 }
-                settingsContent.innerHTML = ConsentsBlock(logo, textLanguage, btnText, "intMarketingCookies", ytIMG);
+                settingsContent.innerHTML = ConsentsBlock(logo, textLanguage, btnText, embedConsentType, ytIMG);
+                intaBlockedEmbedPrepare(settingsContent, frae);
 
                 if (frae.style.display != "none" && embedSrc) {
                     frae?.parentElement?.replaceChild(settingsContent, frae);
@@ -1719,6 +1861,7 @@ function loopBlock(addedNodes, script, logo) {
                 settingsContent.classList.add("intCookie_ConsentContainer");
                 settingsContent.setAttribute("data-src", a?.href);
                 settingsContent.innerHTML = ConsentsBlock(logo, textLanguage, btnText, "intFunctionalCookies");
+                intaBlockedEmbedPrepare(settingsContent, frae);
 
                 if (functionalEmbedSrc.indexOf("hs-sites.com") > -1) {
                     frae?.parentElement?.replaceChild("", frae);
@@ -1751,6 +1894,7 @@ function loopBlock(addedNodes, script, logo) {
                 settingsContent.classList.add("intCookie_ConsentContainer");
 
                 settingsContent.innerHTML = ConsentsBlock(logo, textLanguage, btnText, "intFunctionalCookies");
+                intaBlockedEmbedPrepare(settingsContent, frae);
 
                 var mapEmbedSrc = intaLoopBlockEmbedSrc(frae);
                 settingsContent.setAttribute("data-src", mapEmbedSrc || frae.src || "");
@@ -1793,6 +1937,7 @@ function blockBlockQuotes(tweet, script, logo) {
         let settingsContent = document.createElement("inta-consents");
         settingsContent.classList.add("intCookie_ConsentContainer");
         settingsContent.innerHTML = ConsentsBlock(logo, textLanguage, btnText, "intMarketingCookies");
+        intaBlockedEmbedPrepare(settingsContent, tweet);
 
         settingsContent.setAttribute("data-src", a?.href);
         if (tweet.src.indexOf("hs-sites.com") > -1) {

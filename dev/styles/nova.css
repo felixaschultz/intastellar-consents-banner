@@ -1057,113 +1057,6 @@ intastellarconsents .intastellarCCPAContainer {
     object-fit: contain;
 }
 
-/* ── Blocked embed placeholders (YouTube/Facebook/etc.) — light card so it
-   reads cleanly against arbitrary page content, not the dark card theme. ── */
-
-.intCookie_ConsentContainer-content {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 200px;
-    padding: 32px 28px;
-    box-sizing: border-box;
-    text-align: center;
-    background: var(--inta-nova-panel-bg);
-    color: var(--inta-nova-panel-fg);
-    border: 1px solid var(--inta-nova-panel-border);
-    border-radius: var(--inta-nova-radius);
-    box-shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 8px 24px rgba(20, 20, 30, 0.1);
-    overflow: hidden;
-}
-
-.intCookie_ConsentContainer-bgIMG {
-    display: none;
-}
-
-/* Decorative nova badge — the same cookie/planet icon as the main card and
-   reopen bubble, so a blocked embed still reads as "this site's nova
-   banner" rather than a generic gray placeholder. Only shown when
-   ConsentsBlock() hasn't already rendered the site's own company logo
-   (.intCookie_ConsentLogo-container — a sibling, not shown for the
-   thumbnail/"yt-frame" variant at all) to avoid two competing icons. */
-.intCookie_ConsentContainer-content:not(:has(.intCookie_ConsentLogo-container))::before {
-    content: "";
-    position: relative;
-    z-index: 1;
-    flex: 0 0 auto;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background-color: #ffffff;
-    background-image: var(--inta-nova-badge-icon);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 60%;
-    border: 3px solid var(--inta-nova-card-bg);
-    box-shadow: 0 4px 12px rgba(10, 10, 20, 0.18);
-}
-
-.intCookie_ConsentContainer-info {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-}
-
-.intCookie_ConsentContainer-info p {
-    color: var(--inta-nova-panel-fg);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0;
-    max-width: 30ch;
-}
-
-.intCookie_ConsentContainer-info .intastellarCookie-settings__btn {
-    width: auto;
-    min-width: 170px;
-    min-height: 44px;
-    padding: 0 20px;
-    background: var(--inta-nova-card-bg);
-    color: var(--inta-nova-card-fg);
-}
-
-.intCookie_ConsentLogo-container {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--inta-nova-panel-bg);
-    border: 1px solid var(--inta-nova-panel-border);
-}
-
-.intCookie_ConsentLogo {
-    width: 70%;
-    height: 70%;
-    object-fit: contain;
-}
-
-.inta-poweredBy {
-    color: var(--inta-nova-panel-muted) !important;
-    font-size: 12px !important;
-    margin-top: 0;
-}
-
-.inta-poweredByImg {
-    width: 90px;
-    height: auto;
-    object-fit: contain;
-    margin-left: 6px;
-}
-
 /* ── CCPA/CPRA "Do not sell or share my personal data" opt-out pill + popup ─
    Placed on the OPPOSITE corner from the main card (cb.dev.js adds
    .intastellarCCPAContainer--otherSide when arrange: "ltr", mirroring the
@@ -1297,232 +1190,41 @@ intastellarconsents .intastellarCCPAContainer {
     line-height: 1;
 }
 
-/* ── LGPD / POPIA rights modals — #lgpd-modal and #popia-modal share the same
-   .inta-lgpd-* classes (createLGPDModal()/createPOPIAModal() in cb.dev.js).
-   Unstyled, these render as plain unhidden text inline in the page — there's
-   no default display:none anywhere in the shared markup/CSS for them. A
-   full-screen takeover (not corner-anchored) since cb.dev.js's own
-   show/closeLGPDModal()/show/closePOPIAModal() already hide the compact card
-   behind it (intastellarConsents.style.display = 'none'), unlike the
-   categories panel. ─────────────────────────────────────────────────────── */
+/* ── Regional rights modals (LGPD, POPIA, PIPEDA, Law 25, Australian Privacy Act, PDPL) ──
+   The layout is shared by every design (cb.dev.js, intaInjectRightsModalStyles()); this
+   stylesheet only sets the --inta-rights-* tokens so the modal looks like nova's settings panel: white rounded panel, bordered cards, full-width brand button. */
 
-#lgpd-modal,
-#popia-modal {
-    display: none;
+:root {
+    --inta-rights-font: var(--inta-nova-font);
+    --inta-rights-bg: var(--inta-nova-panel-bg);
+    --inta-rights-fg: var(--inta-nova-panel-fg);
+    --inta-rights-muted: var(--inta-nova-panel-muted);
+    --inta-rights-border: var(--inta-nova-panel-border);
+    --inta-rights-radius: var(--inta-nova-radius);
+    --inta-rights-width: 520px;
+    --inta-rights-shadow: var(--inta-nova-card-shadow);
+    --inta-rights-backdrop: rgba(12, 12, 20, 0.55);
+    --inta-rights-item-radius: 12px;
+    --inta-rights-btn-radius: 12px;
+    --inta-rights-btn-width: 100%;
+    --inta-rights-btn-padding: 15px 22px;
+    --inta-rights-btn-size: 15px;
+    --inta-rights-btn-weight: 700;
 }
 
-#lgpd-modal.inta-lgpd-active,
-#popia-modal.inta-lgpd-active {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 2147483010;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-    background: rgba(12, 12, 20, 0.55);
-    font-family: var(--inta-nova-font);
-}
-
-.inta-lgpd-modal-box {
-    width: min(100%, 560px);
-    max-height: 85vh;
-    overflow-y: auto;
-    box-sizing: border-box;
-    background: var(--inta-nova-panel-bg);
-    color: var(--inta-nova-panel-fg);
-    border-radius: var(--inta-nova-radius);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-    text-align: left;
-}
-
-.inta-lgpd-modal-header {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 24px 18px;
-    background: var(--inta-nova-panel-bg);
-    border-bottom: 1px solid var(--inta-nova-panel-border);
-}
-
-.inta-lgpd-modal-header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.inta-lgpd-modal-header-icon {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--inta-nova-card-bg);
-    color: var(--inta-nova-card-fg);
-    font-size: 20px;
-}
-
-.inta-lgpd-modal-title {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--inta-nova-panel-fg);
-}
-
-.inta-lgpd-modal-subtitle {
-    margin-top: 2px;
-    font-size: 12.5px;
-    color: var(--inta-nova-panel-muted);
-}
-
-.inta-lgpd-modal-close {
-    flex: 0 0 auto;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: none;
-    background: var(--inta-nova-panel-border);
-    color: var(--inta-nova-panel-fg);
-    font-size: 15px;
-    line-height: 1;
-    cursor: pointer;
-}
-
-.inta-lgpd-modal-close:hover {
-    background: #d9d9e0;
-}
-
-.inta-lgpd-modal-body {
-    padding: 20px 24px 4px;
-}
-
-.inta-lgpd-modal-intro {
-    margin: 0 0 16px;
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--inta-nova-panel-fg);
-}
-
-.inta-lgpd-rights-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.inta-lgpd-right-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid var(--inta-nova-panel-border);
-    border-radius: 12px;
-}
-
-.inta-lgpd-right-number {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--inta-nova-card-bg);
-    color: var(--inta-nova-card-fg);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.inta-lgpd-right-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--inta-nova-panel-fg);
-    margin-bottom: 2px;
-}
-
-.inta-lgpd-right-desc {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--inta-nova-panel-muted);
-}
-
-.inta-lgpd-dpo-section {
-    margin: 16px 0 20px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    background: var(--inta-nova-panel-border);
-}
-
-.inta-lgpd-dpo-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--inta-nova-panel-muted);
-    margin-bottom: 6px;
-}
-
-.inta-lgpd-dpo-text {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--inta-nova-panel-fg);
-}
-
-.inta-lgpd-dpo-text a {
-    color: var(--inta-nova-panel-fg);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.inta-lgpd-modal-footer {
-    position: sticky;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 16px 24px;
-    background: var(--inta-nova-panel-bg);
-    border-top: 1px solid var(--inta-nova-panel-border);
-}
-
-.inta-lgpd-footer-note {
-    font-size: 11.5px;
-    color: var(--inta-nova-panel-muted);
-}
-
-.inta-lgpd-btn-close-modal {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 0 20px;
-    border: none;
-    border-radius: 10px;
-    background: var(--inta-nova-card-bg);
-    color: var(--inta-nova-card-fg);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.inta-lgpd-btn-close-modal:hover {
-    opacity: 0.9;
-}
-
-@media (max-width: 480px) {
-    .inta-lgpd-modal-header,
-    .inta-lgpd-modal-body,
-    .inta-lgpd-modal-footer {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
+/* ── Blocked embed placeholders (an iframe or widget held back until consent) ──
+   The layout is shared by every design (uc.js, intaInjectBlockedEmbedStyles()); this
+   stylesheet only sets the --inta-embed-* tokens so it looks like nova's settings panel: white rounded card, soft shadow. */
+:root {
+    --inta-embed-font: var(--inta-nova-font);
+    --inta-embed-bg: var(--inta-nova-panel-bg);
+    --inta-embed-fg: var(--inta-nova-panel-fg);
+    --inta-embed-muted: var(--inta-nova-panel-muted);
+    --inta-embed-border: 1px solid var(--inta-nova-panel-border);
+    --inta-embed-radius: var(--inta-nova-radius);
+    --inta-embed-shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 8px 24px rgba(20, 20, 30, 0.08);
+    --inta-embed-btn-radius: 12px;
+    --inta-embed-btn-weight: 700;
 }
 
 /* ── Small screens: full width with side margins, panel fills the viewport

@@ -196,16 +196,6 @@
     border: 2px solid rgb(124, 124, 124) !important;
 }
 
-.yt-frame .intastellarCookie-settings__btn.--changePermission {
-    color: #fff !important;
-    margin-top: 0px !important;
-}
-
-.intastellarCookie-settings__btn.--changePermission {
-    background-color: transparent !important;
-    color: #000 !important;
-}
-
 .intastellarCookie-settings__btn.--noBorderRadius,
 .intastellarCookie-settings__btn.--save {
     border-radius: 0;
@@ -416,68 +406,6 @@ inta-consents-banner button {
     text-transform: uppercase;
 }
 
-.intCookie_ConsentContainer {
-    margin: 60px auto;
-    width: 100%;
-    box-sizing: border-box;
-    display: block;
-}
-
-.intCookie_ConsentContainer.yt-frame {
-    margin: auto;
-}
-
-.intCookie_ConsentContainer-content {
-    max-width: 400px;
-    min-width: 400px;
-    margin-inline: auto;
-    padding: 25px 15px;
-    color: rgb(36, 36, 36);
-    background-color: #fff;
-    border: 3px dotted;
-    position: relative;
-    text-align: center;
-    border-radius: 5px;
-}
-
-.intCookie_ConsentContainer-content.yt-frame {
-    border: none !important;
-    max-width: 560px;
-    margin: 0;
-}
-
-.intCookie_ConsentContainer-content p {
-    margin-block-start: 1.5em;
-    line-height: initial;
-}
-
-.intCookie_ConsentLogo-container {
-    position: absolute;
-    width: 95px !important;
-    margin-inline: auto;
-    /* left: 50%; */
-    inset: -30% -50%;
-    border: 3px dotted;
-    background: #ffffff;
-    height: 95px !important;
-    border-radius: 50%;
-    box-shadow: 0px -6px 7px rgb(0 0 0 / 20%);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    margin-bottom: 4px;
-    z-index: 2;
-}
-
-.intCookie_ConsentLogo {
-    width: 95px !important;
-    height: auto !important;
-    padding: 10px !important;
-    box-sizing: border-box;
-}
-
 .intSettingsCompanyLogo {
     /* width: 100%; */
     max-width: 100px !important;
@@ -508,7 +436,6 @@ inta-consents-banner button {
     grid-row: 1/4;
     background-color: #003399;
 }
-
 
 .intastellarCookieConstents__content::-webkit-scrollbar {
     width: 0px !important;
@@ -653,41 +580,6 @@ inta-consents-banner button {
     transform: rotate(-135deg) translate(-3px, -4px);
 }
 
-.intCookie_ConsentContainer-bgIMG {
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    position: absolute;
-}
-
-.yt-frame .intCookie_ConsentContainer-info {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.63);
-    aspect-ratio: 16/9;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    padding: 10px 0px;
-}
-
-.yt-frame .inta-poweredBy {
-    filter: invert(100);
-}
-
-.inta-poweredBy {
-    padding: 0;
-}
-
-.inta-poweredBy img {
-    padding: 0 !important;
-    object-fit: contain;
-}
-
 /* .intastellarCookieConstents__content::-webkit-scrollbar {
     width: 5px;
   }
@@ -740,301 +632,49 @@ inta-consents-banner button {
     height: auto;
 }
 
-/* LGPD Modal */
-/* ── Overlay ── */
-#lgpd-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--overlay);
-    z-index: 9998;
-    animation: inta-lgpd-fadeIn 0.25s ease;
+/* ── Regional rights modals (LGPD, POPIA, PIPEDA, Law 25, Australian Privacy Act, PDPL) ──
+   The layout is shared by every design (cb.dev.js, intaInjectRightsModalStyles()); this
+   stylesheet only sets the --inta-rights-* tokens so the modal looks like the floating bannerV2 card: brand-coloured header, white body, uppercase buttons. */
+
+:root {
+    --inta-rights-font: "Roboto", Arial, sans-serif;
+    --inta-rights-backdrop: rgba(0, 0, 0, 0.49);
+    --inta-rights-header-bg: var(--inta-brand-color);
+    --inta-rights-header-fg: #fff;
+    --inta-rights-header-muted: rgba(255, 255, 255, 0.82);
+    --inta-rights-icon-bg: rgba(255, 255, 255, 0.18);
+    --inta-rights-icon-fg: #fff;
+    --inta-rights-close-bg: rgba(255, 255, 255, 0.16);
+    --inta-rights-close-bg-hover: rgba(255, 255, 255, 0.3);
+    --inta-rights-close-fg: #fff;
+    --inta-rights-title-weight: 400;
+    --inta-rights-body-top: 20px;
+    --inta-rights-item-bg: #f1f1f1;
+    --inta-rights-item-border: 0;
+    --inta-rights-item-radius: 4px;
+    --inta-rights-btn-radius: 4px;
+    --inta-rights-btn-transform: uppercase;
+    --inta-rights-btn-weight: 500;
+    --inta-rights-btn-size: 16px;
+    --inta-rights-btn-padding: 15px 36px;
+    --inta-rights-radius: 12px;
+    --inta-rights-width: 600px;
 }
 
-#lgpd-overlay.inta-lgpd-active {
-    display: block;
-}
-
-/* ── Modal ── */
-#lgpd-modal,
-#popia-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-}
-
-#lgpd-modal.inta-lgpd-active,
-#popia-modal.inta-lgpd-active {
-    display: flex;
-}
-
-.inta-lgpd-modal-box {
-    background: #fff;
-    border-radius: 5px;
-    max-width: 540px;
-    width: 100%;
-    max-height: 90vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-    animation: inta-lgpd-slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ── Modal Header ── */
-.inta-lgpd-modal-header {
-    background: #8B7B3A;
-    padding: 1.25rem 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-}
-
-.inta-lgpd-modal-header-left {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.inta-lgpd-modal-header-icon {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.85rem;
-}
-
-.inta-lgpd-modal-title {
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: normal;
-    letter-spacing: 0.03em;
-}
-
-.inta-lgpd-modal-subtitle {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 0.72rem;
-    margin-top: 0.1rem;
-    font-family: Arial, sans-serif;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-.inta-lgpd-modal-close {
-    background: rgba(255, 255, 255, 0.15);
-    border: none;
-    color: #fff;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-    flex-shrink: 0;
-}
-
-.inta-lgpd-modal-close:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
-/* ── Modal Body ── */
-.inta-lgpd-modal-body {
-    padding: 1.25rem 1.5rem;
-    overflow-y: auto;
-    flex: 1;
-}
-
-.inta-lgpd-modal-intro {
-    font-size: 0.83rem;
-    color: #5a5a5a;
-    line-height: 1.6;
-    font-family: Arial, sans-serif;
-    margin-bottom: 1.1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #eee;
-}
-
-.inta-lgpd-modal-intro strong {
-    color: #8B7B3A;
-}
-
-/* ── Rights list ── */
-.inta-lgpd-rights-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-.inta-lgpd-right-item {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-    padding: 0.75rem;
-    background: #f5f3ee;
-    border-radius: var(--radius-sm);
-    border-left: 3px solid #8B7B3A;
-    transition: border-color 0.2s, background 0.2s;
-}
-
-.inta-lgpd-right-item:hover {
-    background: #ede9df;
-    border-left-color: #A8956A;
-}
-
-.inta-lgpd-right-number {
-    background: #8B7B3A;
-    color: #fff;
-    font-size: 0.7rem;
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-}
-
-.inta-lgpd-right-content {}
-
-.inta-lgpd-right-title {
-    font-size: 0.88rem;
-    color: #1a1a1a;
-    margin-bottom: 0.2rem;
-    font-weight: normal;
-}
-
-.inta-lgpd-right-title strong {
-    color: #8B7B3A;
-}
-
-.inta-lgpd-right-desc {
-    font-size: 0.77rem;
-    color: #5a5a5a;
-    line-height: 1.5;
-    font-family: Arial, sans-serif;
-}
-
-/* ── DPO Section ── */
-.inta-lgpd-dpo-section {
-    margin-top: 1.1rem;
-    padding: 0.9rem 1rem;
-    background: #fdf8ee;
-    border: 1px solid #e8d9a0;
-    border-radius: var(--radius-sm);
-}
-
-.inta-lgpd-dpo-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #8B7B3A;
-    font-family: Arial, sans-serif;
-    margin-bottom: 0.4rem;
-}
-
-.inta-lgpd-dpo-text {
-    font-size: 0.8rem;
-    color: #5a5a5a;
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
-}
-
-.inta-lgpd-dpo-text a {
-    color: #8B7B3A;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.inta-lgpd-dpo-text a:hover {
-    text-decoration: underline;
-}
-
-/* ── Modal Footer ── */
-.inta-lgpd-modal-footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid #eee;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-.inta-lgpd-footer-note {
-    font-size: 0.72rem;
-    color: #5a5a5a;
-    font-family: Arial, sans-serif;
-}
-
-.inta-lgpd-btn-close-modal {
-    background: #8B7B3A;
-    color: #fff;
-    border: none;
-    padding: 0.6rem 1.25rem;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    font-size: 0.82rem;
-    font-family: Arial, sans-serif;
-    letter-spacing: 0.04em;
-    transition: background 0.2s;
-    white-space: nowrap;
-}
-
-.inta-lgpd-btn-close-modal:hover {
-    background: #A8956A;
-}
-
-/* ── Animations ── */
-@keyframes inta-lgpd-fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes inta-lgpd-slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ── Scrollbar ── */
-.inta-lgpd-modal-body::-webkit-scrollbar {
-    width: 4px;
-}
-
-.inta-lgpd-modal-body::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.inta-lgpd-modal-body::-webkit-scrollbar-thumb {
-    background: #A8956A;
-    border-radius: 4px;
+/* ── Blocked embed placeholders (an iframe or widget held back until consent) ──
+   The layout is shared by every design (uc.js, intaInjectBlockedEmbedStyles()); this
+   stylesheet only sets the --inta-embed-* tokens so it looks like bannerV2: white card with a brand-coloured top edge and uppercase button. */
+:root {
+    --inta-embed-font: "Roboto", Arial, sans-serif;
+    --inta-embed-bg: #fff;
+    --inta-embed-fg: #242424;
+    --inta-embed-muted: #6b6b6b;
+    --inta-embed-border: 1px solid #dedede;
+    --inta-embed-top-border: 3px solid var(--inta-brand-solid, #003399);
+    --inta-embed-btn-radius: 4px;
+    --inta-embed-btn-transform: uppercase;
+    --inta-embed-btn-weight: 500;
+    --inta-embed-radius: 12px;
 }
 
 /* Tooltip */
@@ -1499,10 +1139,6 @@ input:focus+.checkmark {
         z-index: 5000;
     }
 
-    .intCookie_ConsentContainer {
-        width: 90%;
-    }
-
     .intSettingsPoweredBy .intastellarCookie-settings__poweredByImg {
         width: 160px;
     }
@@ -1510,10 +1146,6 @@ input:focus+.checkmark {
     .intastellarCookie-settings__poweredByLink {
         width: 100%;
         margin: 0;
-    }
-
-    .yt-frame .inta-poweredBy {
-        margin-bottom: 15px;
     }
 
     .intastellarCookie-settings__container {
@@ -1590,11 +1222,6 @@ input:focus+.checkmark {
 
     .intCookieSaveSettingsContainer .intSettingsCompanyLogo {
         display: none;
-    }
-
-    .intCookie_ConsentContainer-content {
-        width: 100%;
-        min-width: 0;
     }
 
     .intastellarCookie-settings__container.intastellarCookie-settings__container--expand {

@@ -38,6 +38,8 @@
         --inta-premium-fg-muted: #97979e;
         --inta-premium-border: rgba(255, 255, 255, 0.09);
         --inta-premium-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.45);
+        /* blocked-embed placeholder: the dark "powered by" logo turned light */
+        --inta-embed-logo-filter: brightness(0) invert(1) opacity(0.7);
     }
 }
 
@@ -489,8 +491,8 @@ button.intastellarCookie-settings__privacyLink {
     border-color: var(--inta-premium-fg-muted);
 }
 
-/* .--bg (primary/accept) and .--changePermission (secondary) get their brand-color
-   tint/outline from premium.js; only shared box-model rules live here. */
+/* .--bg (primary/accept) gets its brand-color tint/outline from cb.dev.js; only shared
+   box-model rules live here. */
 
 /* ── Persistent reopen bubble ────────────────────────────────────────────── */
 
@@ -759,97 +761,6 @@ button.intastellarCookie-settings__privacyLink {
     color: var(--inta-premium-fg);
 }
 
-/* ── Blocked embed placeholders (YouTube/Facebook/etc. swapped out until the visitor
-   consents) — built by the shared ConsentsBlock() in uc-boot.dev.js/gdpr.dev.js, used
-   by every design. This gives it the same clean, theme-aware card look as the banner
-   itself instead of rendering unstyled on the bare page background. ──────────────── */
-
-.intCookie_ConsentContainer-content {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 200px;
-    padding: 32px 28px;
-    box-sizing: border-box;
-    text-align: center;
-    background: var(--inta-premium-bg);
-    color: var(--inta-premium-fg);
-    border: 1px solid var(--inta-premium-border);
-    border-top: 3px solid var(--inta-premium-border);
-    border-radius: var(--inta-premium-radius);
-    box-shadow: var(--inta-premium-shadow);
-    overflow: hidden;
-}
-
-/* No video-thumbnail backdrop — the placeholder is just a clean card matching the
-   rest of the design, not a dark frame standing in for the blocked video. */
-.intCookie_ConsentContainer-bgIMG {
-    display: none;
-}
-
-.intCookie_ConsentContainer-info {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    color: inherit;
-}
-
-.intCookie_ConsentContainer-info p {
-    color: var(--inta-premium-fg);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 0;
-    max-width: 30ch;
-}
-
-/* .--changePermission is styled full-width/48px for the banner's own button column
-   (see the ── Buttons ── rules above) — inside this placeholder card it sits alongside
-   plain text, not stacked with other buttons, so it should stay compact instead. */
-.intCookie_ConsentContainer-info .intastellarCookie-settings__btn {
-    width: auto;
-    min-width: 170px;
-    min-height: 42px;
-    padding: 0 20px;
-}
-
-.intCookie_ConsentLogo-container {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--inta-premium-bg);
-    border: 1px solid var(--inta-premium-border);
-}
-
-.intCookie_ConsentLogo {
-    width: 70%;
-    height: 70%;
-    object-fit: contain;
-}
-
-.inta-poweredBy {
-    color: var(--inta-premium-fg-muted) !important;
-    font-size: 11px !important;
-    margin-top: 0;
-}
-
-.inta-poweredByImg {
-    width: 64px;
-    height: auto;
-    object-fit: contain;
-    margin-left: 6px;
-}
-
 /* ── CCPA/CPRA "Do not sell or share" side tab + popup ──────────────────── */
 
 .intastellarCCPAContainer {
@@ -999,231 +910,43 @@ button.intastellarCookie-settings__privacyLink {
     color: var(--inta-premium-bg);
 }
 
-/* ── Regional rights modals (LGPD/POPIA/PIPEDA/Law 25/Australian Privacy/PDPL) ──
-   Every jurisdiction's modal (built in cb.dev.js) shares this one set of "inta-lgpd-*"
-   classes regardless of which law it represents — only the outer dialog id and the
-   text content differ, so styling this once covers all six. */
+/* ── Regional rights modals (LGPD, POPIA, PIPEDA, Law 25, Australian Privacy Act, PDPL) ──
+   The layout is shared by every design (cb.dev.js, intaInjectRightsModalStyles()); this
+   stylesheet only sets the --inta-rights-* tokens so the modal looks like premium's card and settings panel: brand top edge, soft tinted rows,
+   full-width brand button, light and dark mode. */
 
-#lgpd-modal,
-#popia-modal,
-#pipeda-modal,
-#law25-modal,
-#au-privacy-modal,
-#pdpl-modal {
-    display: none;
-    position: fixed;
-    z-index: 2147483004;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    padding: var(--inta-premium-gap);
-    background: rgba(0, 0, 0, 0.45);
+:root {
+    --inta-rights-font: var(--inta-premium-font);
+    --inta-rights-bg: var(--inta-premium-bg);
+    --inta-rights-fg: var(--inta-premium-fg);
+    --inta-rights-muted: var(--inta-premium-fg-muted);
+    --inta-rights-border: var(--inta-premium-border);
+    --inta-rights-radius: var(--inta-premium-radius);
+    --inta-rights-width: 480px;
+    --inta-rights-top-border: 3px solid var(--inta-brand-solid);
+    --inta-rights-shadow: var(--inta-premium-shadow);
+    --inta-rights-backdrop: rgba(20, 20, 30, 0.45);
+    --inta-rights-item-bg: color-mix(in srgb, var(--inta-premium-fg) 4%, transparent);
+    --inta-rights-item-border: 0;
+    --inta-rights-item-radius: 12px;
+    --inta-rights-btn-radius: 12px;
+    --inta-rights-btn-width: 100%;
+    --inta-rights-btn-padding: 14px 22px;
 }
 
-#lgpd-modal.inta-lgpd-active,
-#popia-modal.inta-lgpd-active,
-#pipeda-modal.inta-lgpd-active,
-#law25-modal.inta-lgpd-active,
-#au-privacy-modal.inta-lgpd-active,
-#pdpl-modal.inta-lgpd-active {
-    display: flex;
-}
-
-.inta-lgpd-modal-box {
-    width: 100%;
-    max-width: 480px;
-    max-height: calc(100vh - (var(--inta-premium-gap) * 2));
-    overflow-y: auto;
-    box-sizing: border-box;
-    background: var(--inta-premium-bg);
-    color: var(--inta-premium-fg);
-    border: 1px solid var(--inta-premium-border);
-    border-radius: var(--inta-premium-radius);
-    box-shadow: var(--inta-premium-shadow);
-    font-family: var(--inta-premium-font);
-    text-align: left;
-}
-
-.inta-lgpd-modal-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 20px 20px 16px;
-    border-bottom: 1px solid var(--inta-premium-border);
-}
-
-.inta-lgpd-modal-header-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.inta-lgpd-modal-header-icon {
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--inta-premium-border);
-    font-size: 16px;
-}
-
-.inta-lgpd-modal-title {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.005em;
-    color: var(--inta-premium-fg);
-}
-
-.inta-lgpd-modal-subtitle {
-    margin-top: 2px;
-    font-size: 12px;
-    color: var(--inta-premium-fg-muted);
-}
-
-.inta-lgpd-modal-close {
-    flex: 0 0 auto;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: none;
-    background: var(--inta-premium-border);
-    color: var(--inta-premium-fg);
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.inta-lgpd-modal-close:hover {
-    background: var(--inta-premium-fg-muted);
-    color: var(--inta-premium-bg);
-}
-
-.inta-lgpd-modal-body {
-    padding: 16px 20px 20px;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--inta-premium-fg);
-}
-
-.inta-lgpd-modal-intro {
-    margin: 0 0 14px;
-    color: var(--inta-premium-fg);
-}
-
-.inta-lgpd-rights-list {
-    list-style: none;
-    margin: 0 0 16px;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.inta-lgpd-right-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--inta-premium-border);
-}
-
-.inta-lgpd-right-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-}
-
-.inta-lgpd-right-number {
-    flex: 0 0 auto;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--inta-premium-border);
-    color: var(--inta-premium-fg);
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.inta-lgpd-right-content {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.inta-lgpd-right-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--inta-premium-fg);
-    margin-bottom: 2px;
-}
-
-.inta-lgpd-right-desc {
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--inta-premium-fg-muted);
-}
-
-.inta-lgpd-dpo-section {
-    padding: 14px;
-    background: var(--inta-premium-border);
-    border-radius: 12px;
-}
-
-.inta-lgpd-dpo-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--inta-premium-fg-muted);
-    margin-bottom: 6px;
-}
-
-.inta-lgpd-dpo-text {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--inta-premium-fg);
-}
-
-.inta-lgpd-dpo-text a {
-    color: var(--inta-premium-fg);
-}
-
-.inta-lgpd-modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 20px;
-    border-top: 1px solid var(--inta-premium-border);
-}
-
-.inta-lgpd-footer-note {
-    font-size: 11px;
-    color: var(--inta-premium-fg-muted);
-}
-
-.inta-lgpd-btn-close-modal {
-    flex: 0 0 auto;
-    padding: 10px 20px;
-    border-radius: 11px;
-    border: 1px solid var(--inta-premium-border);
-    background: transparent;
-    color: var(--inta-premium-fg);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.inta-lgpd-btn-close-modal:hover {
-    border-color: var(--inta-premium-fg-muted);
+/* ── Blocked embed placeholders (an iframe or widget held back until consent) ──
+   The layout is shared by every design (uc.js, intaInjectBlockedEmbedStyles()); this
+   stylesheet only sets the --inta-embed-* tokens so it looks like premium's card: brand-coloured top edge, light and dark mode. */
+:root {
+    --inta-embed-font: var(--inta-premium-font);
+    --inta-embed-bg: var(--inta-premium-bg);
+    --inta-embed-fg: var(--inta-premium-fg);
+    --inta-embed-muted: var(--inta-premium-fg-muted);
+    --inta-embed-border: 1px solid var(--inta-premium-border);
+    --inta-embed-top-border: 3px solid var(--inta-brand-solid, #003399);
+    --inta-embed-radius: var(--inta-premium-radius);
+    --inta-embed-shadow: var(--inta-premium-shadow);
+    --inta-embed-btn-radius: 12px;
 }
 
 /* ── Small screens: let the card use the full width with side margins ──── */
@@ -1236,19 +959,9 @@ button.intastellarCookie-settings__privacyLink {
 
     .intastellarCookieConstents,
     .intastellarCookie-settings__container,
-    .intastellarCCPApopup,
-    .inta-lgpd-modal-box {
+    .intastellarCCPApopup {
         max-width: none;
         width: calc(100% - 24px);
-    }
-
-    .inta-lgpd-modal-footer {
-        flex-direction: column-reverse;
-        align-items: stretch;
-    }
-
-    .inta-lgpd-btn-close-modal {
-        width: 100%;
     }
 }
 
