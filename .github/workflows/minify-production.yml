@@ -2,6 +2,7 @@
 # dev/gdpr.dev.js → split → uc-boot.dev.js + uc-core.dev.js → uc.js + uc-core.js
 # dev/cb-locale-loader.dev.js + dev/cb.dev.js → cb.js (repo root)
 # dev/languages/*.dev.js → languages/*.js
+# dev/styles/*.css → styles/*.css (design stylesheets, loaded by cb.js from cdn.intastellar.eu/styles/)
 
 name: Minify to uc.js and cb.js
 
@@ -54,6 +55,13 @@ jobs:
             npx --yes terser@5 "$f" -c -m -o "languages/${base}.js"
           done
 
+      - name: Minify design stylesheets → styles/
+        run: |
+          mkdir -p styles
+          for f in dev/styles/*.css; do
+            npx --yes clean-css-cli@5 -o "styles/$(basename "$f")" "$f"
+          done
+
       - name: Minify uc-vendors.dev.js → uc-vendors.js
         run: npx --yes terser@5 dev/uc-vendors.dev.js -c -m -o uc-vendors.js
 
@@ -64,10 +72,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add uc.js uc-core.js dev/uc-boot.dev.js dev/uc-core.dev.js cb.js languages/*.js uc-vendors.js uc-blocked-iframe.js
+          git add uc.js uc-core.js dev/uc-boot.dev.js dev/uc-core.dev.js cb.js languages/*.js uc-vendors.js uc-blocked-iframe.js styles/*.css
           if git diff --staged --quiet; then
             echo "No changes to production bundles."
           else
-            git commit -m "chore: minify production CMP bundles and locale files [skip ci]"
+            git commit -m "chore: minify production CMP bundles, locale files and stylesheets [skip ci]"
             git push
           fi
