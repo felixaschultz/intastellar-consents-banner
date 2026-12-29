@@ -37,6 +37,17 @@
         settingsLabel: "Ustawienia",
         policyLinkLabel: "Nasza polityka prywatności i plików cookie",
         bannerMessage: "Akceptując wszystkie pliki cookie, wspierasz " + document.domain + " w opracowywaniu lepszego rozwiązania dla Ciebie.</p><p>Wybierz, czy chcesz zezwolić tylko na niezbędne pliki cookie, czy zezwolić na wszystkie pliki cookie.",
+        consentModeNotice: "Korzystamy z trybu uzyskiwania zgody Google (zaawansowanego). Zanim wyrazisz zgodę, a także jeśli ją odrzucisz, tagi Google na tej stronie nadal wysyłają do Google pingi bez plików cookie (np. o wyświetleniu strony), nie zapisując ani nie odczytując plików cookie na Twoim urządzeniu.",
+        tcf: {
+            "tcfNoticeIntro": "Za Twoją zgodą {partners} przechowujemy informacje na urządzeniu i/lub uzyskujemy do nich dostęp, np. pliki cookie, oraz przetwarzamy dane osobowe, np. unikalne identyfikatory i standardowe informacje wysyłane przez urządzenie, w następujących celach:",
+            "tcfNoticePartners": "my i nasi partnerzy",
+            "tcfNoticePartnersCount": "my i nasi partnerzy ({count})",
+            "tcfNoticeChoices": "Niektórzy partnerzy opierają się na prawnie uzasadnionym interesie zamiast na zgodzie — możesz się temu sprzeciwić i dokonać wyboru dla każdego celu i każdego partnera w sekcji „{details}” › „{ads}”. Możesz w każdej chwili zmienić lub wycofać swoje wybory za pomocą ikony ustawień prywatności; dotyczą one tylko tej witryny.",
+            "tcfNoticeVendorList": "Zobacz naszych partnerów",
+            "tcfNoticeVendorListCount": "Zobacz naszych partnerów ({count})",
+            "tcfTabAds": "Ustawienia reklam",
+            "tcfTabCookies": "Pliki cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Ty decydujesz o swoich danych</h3>"
             + "<p>My i nasi partnerzy biznesowi wykorzystujemy technologie, w tym pliki cookie, do zbierania informacji o Tobie w różnych celach, w tym:</p>"
             + "<ol>"

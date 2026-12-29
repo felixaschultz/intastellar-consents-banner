@@ -37,6 +37,17 @@
         settingsLabel: "Cài đặt",
         policyLinkLabel: "Chính sách Quyền riêng tư và Cookie của chúng tôi",
         bannerMessage: "Bằng cách chấp nhận tất cả cookie, bạn hỗ trợ " + document.domain + " phát triển một giải pháp tốt hơn cho bạn.</p><p>Hãy chọn xem bạn muốn chỉ cho phép các cookie cần thiết hay cho phép tất cả cookie.",
+        consentModeNotice: "Chúng tôi sử dụng Chế độ đồng ý của Google (nâng cao). Trước khi bạn đồng ý, và ngay cả khi bạn từ chối, các thẻ Google trên trang web này vẫn gửi các ping không dùng cookie đến Google (ví dụ: một trang đã được xem), mà không đặt hoặc đọc cookie trên thiết bị của bạn.",
+        tcf: {
+            "tcfNoticeIntro": "Khi có sự đồng ý của bạn, {partners} lưu trữ và/hoặc truy cập thông tin trên thiết bị, chẳng hạn như cookie, và xử lý dữ liệu cá nhân, chẳng hạn như mã nhận dạng duy nhất và thông tin tiêu chuẩn do thiết bị gửi, cho các mục đích:",
+            "tcfNoticePartners": "chúng tôi và các đối tác của chúng tôi",
+            "tcfNoticePartnersCount": "chúng tôi và {count} đối tác của chúng tôi",
+            "tcfNoticeChoices": "Một số đối tác dựa trên lợi ích hợp pháp thay vì sự đồng ý — bạn có thể phản đối điều đó và lựa chọn theo từng mục đích, từng đối tác trong “{details}” › “{ads}”. Bạn có thể thay đổi hoặc rút lại lựa chọn bất cứ lúc nào qua biểu tượng cài đặt quyền riêng tư; lựa chọn chỉ áp dụng cho trang web này.",
+            "tcfNoticeVendorList": "Xem các đối tác của chúng tôi",
+            "tcfNoticeVendorListCount": "Xem {count} đối tác của chúng tôi",
+            "tcfTabAds": "Cài đặt quảng cáo",
+            "tcfTabCookies": "Cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Bạn có toàn quyền kiểm soát</h3>"
             + "<p>Chúng tôi và các đối tác đáng tin cậy sử dụng các công nghệ, chẳng hạn như cookie, để thu thập thông tin cho nhiều mục đích khác nhau, bao gồm:</p>"
             + "<ol>"

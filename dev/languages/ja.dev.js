@@ -37,6 +37,17 @@
         settingsLabel: "設定",
         policyLinkLabel: "私たちのプライバシーとクッキーポリシー",
         bannerMessage: "すべてのCookieを受け入れることで、" + document.domain + "がより良いソリューションを開発するのをサポートします。</p><p>必要なCookieのみを許可するか、すべてのCookieを許可するかを選択してください。",
+        consentModeNotice: "当サイトでは Google 同意モード（詳細）を使用しています。同意される前、また拒否された場合でも、当サイトの Google タグは Cookie を使用しない ping（例：ページが表示されたこと）を Google に送信しますが、お使いのデバイスで Cookie を設定または読み取ることはありません。",
+        tcf: {
+            "tcfNoticeIntro": "お客様の同意に基づき、{partners}は Cookie などの情報をデバイスに保存および/またはアクセスし、固有の識別子やデバイスから送信される標準的な情報などの個人データを次の目的で処理します：",
+            "tcfNoticePartners": "当社およびパートナー",
+            "tcfNoticePartnersCount": "当社および {count} 社のパートナー",
+            "tcfNoticeChoices": "一部のパートナーは同意ではなく正当な利益に基づいて処理を行います。これに異議を唱えたり、目的ごと・パートナーごとに選択したりするには「{details}」›「{ads}」をご利用ください。選択内容はプライバシー設定アイコンからいつでも変更または撤回でき、このウェブサイトにのみ適用されます。",
+            "tcfNoticeVendorList": "パートナーを表示",
+            "tcfNoticeVendorListCount": "{count} 社のパートナーを表示",
+            "tcfTabAds": "広告設定",
+            "tcfTabCookies": "Cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">あなたがコントロール</h3>"
             + "<p>私たちと私たちのビジネスパートナーは、クッキーなどの技術を使用して、あなたに関する情報をさまざまな目的で収集しています。これには以下が含まれます：</p>"
             + "<ol>"

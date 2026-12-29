@@ -2,6 +2,17 @@
 export const CMP_LOCALE_CATALOG = [
     {
         slug: "en",
+        consentModeNotice: "We use Google Consent Mode (advanced). Before you give consent, and even if you decline, Google tags on this website still send cookieless pings to Google (for example, that a page was viewed), without setting or reading cookies on your device.",
+        tcf: {
+            "tcfNoticeIntro": "With your consent, {partners} store and/or access information on a device, such as cookies, and process personal data, such as unique identifiers and standard information sent by a device, for:",
+            "tcfNoticePartners": "we and our partners",
+            "tcfNoticePartnersCount": "we and our {count} partners",
+            "tcfNoticeChoices": "Some partners rely on legitimate interest instead of consent — you can object to that, and choose per purpose and per partner, under “{details}” › “{ads}”. You can change or withdraw your choices at any time via the privacy settings icon; they apply to this website only.",
+            "tcfNoticeVendorList": "See our partners",
+            "tcfNoticeVendorListCount": "See our {count} partners",
+            "tcfTabAds": "Ads settings",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "english",
         cookieSettingsLabel: "Cookie Settings",
         showHideDetails: "Show details",
@@ -18,6 +29,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "da",
+        consentModeNotice: "Vi bruger Google Consent Mode (avanceret). Før du giver samtykke, og også hvis du afviser, sender Google-tags på dette website stadig cookieløse pings til Google (f.eks. at en side blev vist), uden at sætte eller læse cookies på din enhed.",
+        tcf: {
+            "tcfNoticeIntro": "Med dit samtykke gemmer og/eller tilgår {partners} oplysninger på en enhed, såsom cookies, og behandler personoplysninger, såsom unikke identifikatorer og standardoplysninger sendt af en enhed, til:",
+            "tcfNoticePartners": "vi og vores partnere",
+            "tcfNoticePartnersCount": "vi og vores {count} partnere",
+            "tcfNoticeChoices": "Nogle partnere bruger legitim interesse i stedet for samtykke — du kan gøre indsigelse mod det og vælge for hvert formål og hver partner under “{details}” › “{ads}”. Du kan til enhver tid ændre eller trække dine valg tilbage via ikonet for privatlivsindstillinger; de gælder kun for dette website.",
+            "tcfNoticeVendorList": "Se vores partnere",
+            "tcfNoticeVendorListCount": "Se vores {count} partnere",
+            "tcfTabAds": "Annonceindstillinger",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "danish",
         cookieSettingsLabel: "Cookie Indstillinger",
         showHideDetails: "Vis detaljer",
@@ -33,6 +55,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "de",
+        consentModeNotice: "Wir verwenden den Google Consent Mode (erweitert). Bevor Sie einwilligen und auch wenn Sie ablehnen, senden Google-Tags auf dieser Website weiterhin cookielose Pings an Google (z. B. dass eine Seite aufgerufen wurde), ohne Cookies auf Ihrem Gerät zu setzen oder auszulesen.",
+        tcf: {
+            "tcfNoticeIntro": "Mit Ihrer Einwilligung speichern {partners} Informationen auf einem Gerät und/oder greifen darauf zu, z. B. Cookies, und verarbeiten personenbezogene Daten, z. B. eindeutige Kennungen und standardmäßige von einem Gerät übermittelte Informationen, für:",
+            "tcfNoticePartners": "wir und unsere Partner",
+            "tcfNoticePartnersCount": "wir und unsere {count} Partner",
+            "tcfNoticeChoices": "Einige Partner stützen sich auf ein berechtigtes Interesse statt auf eine Einwilligung — Sie können dem widersprechen und unter „{details}“ › „{ads}“ je Zweck und je Partner wählen. Sie können Ihre Auswahl jederzeit über das Symbol für die Datenschutzeinstellungen ändern oder widerrufen; sie gilt nur für diese Website.",
+            "tcfNoticeVendorList": "Unsere Partner anzeigen",
+            "tcfNoticeVendorListCount": "Unsere {count} Partner anzeigen",
+            "tcfTabAds": "Werbeeinstellungen",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "german",
         cookieSettingsLabel: "Cookie Einstellungen",
         showHideDetails: "Details einblenden",
@@ -49,6 +82,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "es",
+        consentModeNotice: "Utilizamos el modo de consentimiento de Google (avanzado). Antes de que des tu consentimiento, e incluso si lo rechazas, las etiquetas de Google de este sitio web siguen enviando pings sin cookies a Google (por ejemplo, que se ha visto una página), sin instalar ni leer cookies en tu dispositivo.",
+        tcf: {
+            "tcfNoticeIntro": "Con tu consentimiento, {partners} almacenamos y/o accedemos a información en un dispositivo, como cookies, y tratamos datos personales, como identificadores únicos e información estándar enviada por un dispositivo, para:",
+            "tcfNoticePartners": "nosotros y nuestros socios",
+            "tcfNoticePartnersCount": "nosotros y nuestros {count} socios",
+            "tcfNoticeChoices": "Algunos socios se basan en el interés legítimo en lugar del consentimiento: puedes oponerte a ello y elegir por finalidad y por socio en «{details}» › «{ads}». Puedes cambiar o retirar tus opciones en cualquier momento mediante el icono de configuración de privacidad; solo se aplican a este sitio web.",
+            "tcfNoticeVendorList": "Ver nuestros socios",
+            "tcfNoticeVendorListCount": "Ver nuestros {count} socios",
+            "tcfTabAds": "Configuración de anuncios",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "spanish",
         cookieSettingsLabel: "Configuración de cookies",
         showHideDetails: "Mostrar detalles",
@@ -65,6 +109,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "fr",
+        consentModeNotice: "Nous utilisons le mode de consentement Google (avancé). Avant que vous ne donniez votre consentement, et même si vous refusez, les balises Google de ce site continuent d'envoyer à Google des pings sans cookies (par exemple, qu'une page a été consultée), sans déposer ni lire de cookies sur votre appareil.",
+        tcf: {
+            "tcfNoticeIntro": "Avec votre consentement, {partners} stockons et/ou accédons à des informations sur un appareil, telles que des cookies, et traitons des données personnelles, telles que des identifiants uniques et des informations standard envoyées par un appareil, pour :",
+            "tcfNoticePartners": "nous et nos partenaires",
+            "tcfNoticePartnersCount": "nous et nos {count} partenaires",
+            "tcfNoticeChoices": "Certains partenaires s'appuient sur l'intérêt légitime plutôt que sur le consentement — vous pouvez vous y opposer et choisir par finalité et par partenaire sous « {details} » › « {ads} ». Vous pouvez modifier ou retirer vos choix à tout moment via l'icône des paramètres de confidentialité ; ils s'appliquent uniquement à ce site.",
+            "tcfNoticeVendorList": "Voir nos partenaires",
+            "tcfNoticeVendorListCount": "Voir nos {count} partenaires",
+            "tcfTabAds": "Paramètres publicitaires",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "french",
         cookieSettingsLabel: "Paramètres des cookies",
         showHideDetails: "Afficher les détails",
@@ -81,6 +136,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "sv",
+        consentModeNotice: "Vi använder Google Consent Mode (avancerat). Innan du ger ditt samtycke, och även om du avböjer, skickar Google-taggar på denna webbplats fortfarande cookiefria pingar till Google (t.ex. att en sida visades), utan att sätta eller läsa cookies på din enhet.",
+        tcf: {
+            "tcfNoticeIntro": "Med ditt samtycke lagrar och/eller får {partners} åtkomst till information på en enhet, till exempel cookies, och behandlar personuppgifter, till exempel unika identifierare och standardinformation som skickas av en enhet, för:",
+            "tcfNoticePartners": "vi och våra partner",
+            "tcfNoticePartnersCount": "vi och våra {count} partner",
+            "tcfNoticeChoices": "Vissa partner använder berättigat intresse i stället för samtycke — du kan invända mot det och välja per ändamål och per partner under ”{details}” › ”{ads}”. Du kan när som helst ändra eller återkalla dina val via ikonen för integritetsinställningar; de gäller endast denna webbplats.",
+            "tcfNoticeVendorList": "Se våra partner",
+            "tcfNoticeVendorListCount": "Se våra {count} partner",
+            "tcfTabAds": "Annonsinställningar",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "swedish",
         cookieSettingsLabel: "Kakinställningar",
         showHideDetails: "Visa detaljer",
@@ -97,6 +163,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "no",
+        consentModeNotice: "Vi bruker Google Consent Mode (avansert). Før du gir samtykke, og også hvis du avslår, sender Google-tagger på dette nettstedet fortsatt informasjonskapselfrie pinger til Google (f.eks. at en side ble vist), uten å lagre eller lese informasjonskapsler på enheten din.",
+        tcf: {
+            "tcfNoticeIntro": "Med ditt samtykke lagrer og/eller får {partners} tilgang til informasjon på en enhet, for eksempel informasjonskapsler, og behandler personopplysninger, for eksempel unike identifikatorer og standardinformasjon sendt av en enhet, for:",
+            "tcfNoticePartners": "vi og våre partnere",
+            "tcfNoticePartnersCount": "vi og våre {count} partnere",
+            "tcfNoticeChoices": "Noen partnere bruker berettiget interesse i stedet for samtykke — du kan protestere mot det og velge per formål og per partner under «{details}» › «{ads}». Du kan når som helst endre eller trekke tilbake valgene dine via ikonet for personverninnstillinger; de gjelder bare for dette nettstedet.",
+            "tcfNoticeVendorList": "Se våre partnere",
+            "tcfNoticeVendorListCount": "Se våre {count} partnere",
+            "tcfTabAds": "Annonseinnstillinger",
+            "tcfTabCookies": "Informasjonskapsler"
+        },
         langKey: "norwegian",
         cookieSettingsLabel: "Informasjonskapselinnstillinger",
         showHideDetails: "Vis detaljer",
@@ -113,6 +190,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "fi",
+        consentModeNotice: "Käytämme Google Consent Modea (laajennettu). Ennen kuin annat suostumuksesi, ja myös jos kieltäydyt, tämän sivuston Google-tagit lähettävät edelleen evästeettömiä pingejä Googlelle (esim. että sivua katsottiin) tallentamatta tai lukematta evästeitä laitteeltasi.",
+        tcf: {
+            "tcfNoticeIntro": "Suostumuksellasi {partners} tallennamme tietoja laitteelle ja/tai käytämme niitä, kuten evästeitä, ja käsittelemme henkilötietoja, kuten yksilöllisiä tunnisteita ja laitteen lähettämiä vakiotietoja, seuraaviin tarkoituksiin:",
+            "tcfNoticePartners": "me ja kumppanimme",
+            "tcfNoticePartnersCount": "me ja {count} kumppaniamme",
+            "tcfNoticeChoices": "Jotkin kumppanit perustavat käsittelyn oikeutettuun etuun suostumuksen sijaan — voit vastustaa sitä ja valita tarkoituskohtaisesti ja kumppanikohtaisesti kohdassa ”{details}” › ”{ads}”. Voit muuttaa tai peruuttaa valintasi milloin tahansa tietosuoja-asetusten kuvakkeen kautta; ne koskevat vain tätä sivustoa.",
+            "tcfNoticeVendorList": "Katso kumppanimme",
+            "tcfNoticeVendorListCount": "Katso {count} kumppaniamme",
+            "tcfTabAds": "Mainosasetukset",
+            "tcfTabCookies": "Evästeet"
+        },
         langKey: "finnish",
         cookieSettingsLabel: "Evästeasetukset",
         showHideDetails: "Näytä tiedot",
@@ -129,6 +217,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "nl",
+        consentModeNotice: "Wij gebruiken Google Consent Mode (geavanceerd). Voordat je toestemming geeft, en ook als je weigert, sturen Google-tags op deze website nog steeds cookieloze pings naar Google (bijvoorbeeld dat een pagina is bekeken), zonder cookies op je apparaat te plaatsen of uit te lezen.",
+        tcf: {
+            "tcfNoticeIntro": "Met je toestemming slaan {partners} informatie op een apparaat op en/of openen we deze, zoals cookies, en verwerken we persoonsgegevens, zoals unieke identificatoren en standaardinformatie die door een apparaat wordt verzonden, voor:",
+            "tcfNoticePartners": "wij en onze partners",
+            "tcfNoticePartnersCount": "wij en onze {count} partners",
+            "tcfNoticeChoices": "Sommige partners baseren zich op gerechtvaardigd belang in plaats van toestemming — je kunt daartegen bezwaar maken en per doel en per partner kiezen onder ‘{details}’ › ‘{ads}’. Je kunt je keuzes op elk moment wijzigen of intrekken via het pictogram voor privacyinstellingen; ze gelden alleen voor deze website.",
+            "tcfNoticeVendorList": "Bekijk onze partners",
+            "tcfNoticeVendorListCount": "Bekijk onze {count} partners",
+            "tcfTabAds": "Advertentie-instellingen",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "dutch",
         cookieSettingsLabel: "Cookie-instellingen",
         showHideDetails: "Toon details",
@@ -145,6 +244,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "it",
+        consentModeNotice: "Utilizziamo la modalità di consenso di Google (avanzata). Prima che tu dia il consenso, e anche se lo rifiuti, i tag Google di questo sito continuano a inviare a Google ping senza cookie (ad esempio, che una pagina è stata visualizzata), senza installare o leggere cookie sul tuo dispositivo.",
+        tcf: {
+            "tcfNoticeIntro": "Con il tuo consenso, {partners} archiviamo e/o accediamo a informazioni su un dispositivo, come i cookie, e trattiamo dati personali, come identificatori univoci e informazioni standard inviate da un dispositivo, per:",
+            "tcfNoticePartners": "noi e i nostri partner",
+            "tcfNoticePartnersCount": "noi e i nostri {count} partner",
+            "tcfNoticeChoices": "Alcuni partner si basano sul legittimo interesse anziché sul consenso: puoi opporti e scegliere per finalità e per partner in «{details}» › «{ads}». Puoi modificare o revocare le tue scelte in qualsiasi momento tramite l'icona delle impostazioni sulla privacy; si applicano solo a questo sito.",
+            "tcfNoticeVendorList": "Vedi i nostri partner",
+            "tcfNoticeVendorListCount": "Vedi i nostri {count} partner",
+            "tcfTabAds": "Impostazioni pubblicitarie",
+            "tcfTabCookies": "Cookie"
+        },
         langKey: "italian",
         cookieSettingsLabel: "Impostazioni dei cookie",
         showHideDetails: "Mostra dettagli",
@@ -161,6 +271,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "pt",
+        consentModeNotice: "Utilizamos o modo de consentimento do Google (avançado). Antes de dar o seu consentimento, e mesmo que recuse, as tags do Google neste site continuam a enviar pings sem cookies para o Google (por exemplo, que uma página foi visualizada), sem definir ou ler cookies no seu dispositivo.",
+        tcf: {
+            "tcfNoticeIntro": "Com o seu consentimento, {partners} armazenamos e/ou acedemos a informações num dispositivo, como cookies, e tratamos dados pessoais, como identificadores únicos e informações padrão enviadas por um dispositivo, para:",
+            "tcfNoticePartners": "nós e os nossos parceiros",
+            "tcfNoticePartnersCount": "nós e os nossos {count} parceiros",
+            "tcfNoticeChoices": "Alguns parceiros baseiam-se no interesse legítimo em vez do consentimento — pode opor-se a isso e escolher por finalidade e por parceiro em «{details}» › «{ads}». Pode alterar ou retirar as suas escolhas a qualquer momento através do ícone das definições de privacidade; aplicam-se apenas a este website.",
+            "tcfNoticeVendorList": "Ver os nossos parceiros",
+            "tcfNoticeVendorListCount": "Ver os nossos {count} parceiros",
+            "tcfTabAds": "Definições de anúncios",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "portuguese",
         cookieSettingsLabel: "Configurações de cookies",
         showHideDetails: "Ver detalhes",
@@ -177,6 +298,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ru",
+        consentModeNotice: "Мы используем режим согласия Google (расширенный). До того как вы дадите согласие, и даже если вы откажетесь, теги Google на этом сайте продолжают отправлять в Google запросы без файлов cookie (например, о том, что страница была просмотрена), не сохраняя и не считывая файлы cookie на вашем устройстве.",
+        tcf: {
+            "tcfNoticeIntro": "С вашего согласия {partners} храним информацию на устройстве и/или получаем к ней доступ (например, файлы cookie), а также обрабатываем персональные данные, такие как уникальные идентификаторы и стандартная информация, передаваемая устройством, для следующих целей:",
+            "tcfNoticePartners": "мы и наши партнёры",
+            "tcfNoticePartnersCount": "мы и наши партнёры ({count})",
+            "tcfNoticeChoices": "Некоторые партнёры опираются на законный интерес вместо согласия — вы можете возразить против этого и сделать выбор для каждой цели и каждого партнёра в разделе «{details}» › «{ads}». Вы можете в любое время изменить или отозвать свой выбор с помощью значка настроек конфиденциальности; он действует только для этого сайта.",
+            "tcfNoticeVendorList": "Посмотреть наших партнёров",
+            "tcfNoticeVendorListCount": "Посмотреть наших партнёров ({count})",
+            "tcfTabAds": "Настройки рекламы",
+            "tcfTabCookies": "Файлы cookie"
+        },
         langKey: "russian",
         cookieSettingsLabel: "Настройки файлов cookie",
         showHideDetails: "Показать детали",
@@ -193,6 +325,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "pl",
+        consentModeNotice: "Korzystamy z trybu uzyskiwania zgody Google (zaawansowanego). Zanim wyrazisz zgodę, a także jeśli ją odrzucisz, tagi Google na tej stronie nadal wysyłają do Google pingi bez plików cookie (np. o wyświetleniu strony), nie zapisując ani nie odczytując plików cookie na Twoim urządzeniu.",
+        tcf: {
+            "tcfNoticeIntro": "Za Twoją zgodą {partners} przechowujemy informacje na urządzeniu i/lub uzyskujemy do nich dostęp, np. pliki cookie, oraz przetwarzamy dane osobowe, np. unikalne identyfikatory i standardowe informacje wysyłane przez urządzenie, w następujących celach:",
+            "tcfNoticePartners": "my i nasi partnerzy",
+            "tcfNoticePartnersCount": "my i nasi partnerzy ({count})",
+            "tcfNoticeChoices": "Niektórzy partnerzy opierają się na prawnie uzasadnionym interesie zamiast na zgodzie — możesz się temu sprzeciwić i dokonać wyboru dla każdego celu i każdego partnera w sekcji „{details}” › „{ads}”. Możesz w każdej chwili zmienić lub wycofać swoje wybory za pomocą ikony ustawień prywatności; dotyczą one tylko tej witryny.",
+            "tcfNoticeVendorList": "Zobacz naszych partnerów",
+            "tcfNoticeVendorListCount": "Zobacz naszych partnerów ({count})",
+            "tcfTabAds": "Ustawienia reklam",
+            "tcfTabCookies": "Pliki cookie"
+        },
         langKey: "polish",
         cookieSettingsLabel: "Ustawienia plików cookie",
         showHideDetails: "Pokaż szczegóły",
@@ -208,6 +351,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "zh",
+        consentModeNotice: "我们使用 Google 同意模式（高级）。在您同意之前，即使您拒绝，本网站上的 Google 代码仍会向 Google 发送无 Cookie 的 ping（例如某个页面已被浏览），但不会在您的设备上设置或读取 Cookie。",
+        tcf: {
+            "tcfNoticeIntro": "在征得您同意后，{partners}会在设备上存储和/或访问信息（例如 Cookie），并处理个人数据（例如唯一标识符和设备发送的标准信息），用于：",
+            "tcfNoticePartners": "我们和我们的合作伙伴",
+            "tcfNoticePartnersCount": "我们和我们的 {count} 个合作伙伴",
+            "tcfNoticeChoices": "部分合作伙伴依据正当利益而非同意处理数据——您可以对此提出反对，并在「{details}」›「{ads}」中按目的和按合作伙伴进行选择。您可以随时通过隐私设置图标更改或撤回您的选择；这些选择仅适用于本网站。",
+            "tcfNoticeVendorList": "查看我们的合作伙伴",
+            "tcfNoticeVendorListCount": "查看我们的 {count} 个合作伙伴",
+            "tcfTabAds": "广告设置",
+            "tcfTabCookies": "Cookie"
+        },
         langKey: "chinese",
         cookieSettingsLabel: "Cookie 设置",
         showHideDetails: "显示详情",
@@ -222,6 +376,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ja",
+        consentModeNotice: "当サイトでは Google 同意モード（詳細）を使用しています。同意される前、また拒否された場合でも、当サイトの Google タグは Cookie を使用しない ping（例：ページが表示されたこと）を Google に送信しますが、お使いのデバイスで Cookie を設定または読み取ることはありません。",
+        tcf: {
+            "tcfNoticeIntro": "お客様の同意に基づき、{partners}は Cookie などの情報をデバイスに保存および/またはアクセスし、固有の識別子やデバイスから送信される標準的な情報などの個人データを次の目的で処理します：",
+            "tcfNoticePartners": "当社およびパートナー",
+            "tcfNoticePartnersCount": "当社および {count} 社のパートナー",
+            "tcfNoticeChoices": "一部のパートナーは同意ではなく正当な利益に基づいて処理を行います。これに異議を唱えたり、目的ごと・パートナーごとに選択したりするには「{details}」›「{ads}」をご利用ください。選択内容はプライバシー設定アイコンからいつでも変更または撤回でき、このウェブサイトにのみ適用されます。",
+            "tcfNoticeVendorList": "パートナーを表示",
+            "tcfNoticeVendorListCount": "{count} 社のパートナーを表示",
+            "tcfTabAds": "広告設定",
+            "tcfTabCookies": "Cookie"
+        },
         langKey: "japanese",
         cookieSettingsLabel: "Cookie 設定",
         showHideDetails: "詳細を表示",
@@ -236,6 +401,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "th",
+        consentModeNotice: "เราใช้โหมดความยินยอมของ Google (ขั้นสูง) ก่อนที่คุณจะให้ความยินยอม และแม้คุณจะปฏิเสธ แท็กของ Google บนเว็บไซต์นี้จะยังคงส่ง ping แบบไม่ใช้คุกกี้ไปยัง Google (เช่น มีการเปิดดูหน้าเว็บ) โดยไม่ตั้งค่าหรืออ่านคุกกี้บนอุปกรณ์ของคุณ",
+        tcf: {
+            "tcfNoticeIntro": "เมื่อได้รับความยินยอมจากคุณ {partners}จะจัดเก็บและ/หรือเข้าถึงข้อมูลบนอุปกรณ์ เช่น คุกกี้ และประมวลผลข้อมูลส่วนบุคคล เช่น ตัวระบุที่ไม่ซ้ำกันและข้อมูลมาตรฐานที่อุปกรณ์ส่งมา เพื่อ:",
+            "tcfNoticePartners": "เราและพาร์ทเนอร์ของเรา",
+            "tcfNoticePartnersCount": "เราและพาร์ทเนอร์ {count} รายของเรา",
+            "tcfNoticeChoices": "พาร์ทเนอร์บางรายใช้ประโยชน์โดยชอบด้วยกฎหมายแทนความยินยอม — คุณสามารถคัดค้านและเลือกตามวัตถุประสงค์และตามพาร์ทเนอร์ได้ที่ “{details}” › “{ads}” คุณสามารถเปลี่ยนหรือถอนการเลือกได้ทุกเมื่อผ่านไอคอนการตั้งค่าความเป็นส่วนตัว โดยมีผลเฉพาะกับเว็บไซต์นี้เท่านั้น",
+            "tcfNoticeVendorList": "ดูพาร์ทเนอร์ของเรา",
+            "tcfNoticeVendorListCount": "ดูพาร์ทเนอร์ {count} รายของเรา",
+            "tcfTabAds": "การตั้งค่าโฆษณา",
+            "tcfTabCookies": "คุกกี้"
+        },
         langKey: "thai",
         cookieSettingsLabel: "การตั้งค่า Cookie",
         showHideDetails: "แสดงรายละเอียด",
@@ -252,6 +428,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "el",
+        consentModeNotice: "Χρησιμοποιούμε τη λειτουργία συναίνεσης της Google (σύνθετη). Πριν δώσετε τη συγκατάθεσή σας, ακόμη και αν την αρνηθείτε, οι ετικέτες Google σε αυτόν τον ιστότοπο εξακολουθούν να στέλνουν στη Google pings χωρίς cookies (π.χ. ότι προβλήθηκε μια σελίδα), χωρίς να αποθηκεύουν ή να διαβάζουν cookies στη συσκευή σας.",
+        tcf: {
+            "tcfNoticeIntro": "Με τη συγκατάθεσή σας, {partners} αποθηκεύουμε ή/και αποκτούμε πρόσβαση σε πληροφορίες σε μια συσκευή, όπως cookies, και επεξεργαζόμαστε προσωπικά δεδομένα, όπως μοναδικά αναγνωριστικά και τυπικές πληροφορίες που αποστέλλονται από μια συσκευή, για:",
+            "tcfNoticePartners": "εμείς και οι συνεργάτες μας",
+            "tcfNoticePartnersCount": "εμείς και οι {count} συνεργάτες μας",
+            "tcfNoticeChoices": "Ορισμένοι συνεργάτες βασίζονται στο έννομο συμφέρον αντί για τη συγκατάθεση — μπορείτε να αντιταχθείτε σε αυτό και να επιλέξετε ανά σκοπό και ανά συνεργάτη στο «{details}» › «{ads}». Μπορείτε να αλλάξετε ή να ανακαλέσετε τις επιλογές σας ανά πάσα στιγμή μέσω του εικονιδίου ρυθμίσεων απορρήτου· ισχύουν μόνο για αυτόν τον ιστότοπο.",
+            "tcfNoticeVendorList": "Δείτε τους συνεργάτες μας",
+            "tcfNoticeVendorListCount": "Δείτε τους {count} συνεργάτες μας",
+            "tcfTabAds": "Ρυθμίσεις διαφημίσεων",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "greek",
         cookieSettingsLabel: "Ρυθμίσεις Cookies",
         showHideDetails: "Εμφάνιση λεπτομερειών",
@@ -266,6 +453,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "af",
+        consentModeNotice: "Ons gebruik Google se toestemmingsmodus (gevorderd). Voordat jy toestemming gee, en selfs as jy weier, stuur Google-etikette op hierdie webwerf steeds koekievrye pings na Google (byvoorbeeld dat 'n bladsy besigtig is), sonder om koekies op jou toestel te stel of te lees.",
+        tcf: {
+            "tcfNoticeIntro": "Met jou toestemming stoor {partners} inligting op 'n toestel en/of kry toegang daartoe, soos koekies, en verwerk persoonlike data, soos unieke identifiseerders en standaardinligting wat deur 'n toestel gestuur word, vir:",
+            "tcfNoticePartners": "ons en ons vennote",
+            "tcfNoticePartnersCount": "ons en ons {count} vennote",
+            "tcfNoticeChoices": "Sommige vennote steun op regmatige belang in plaas van toestemming — jy kan daarteen beswaar maak en per doel en per vennoot kies onder “{details}” › “{ads}”. Jy kan jou keuses enige tyd verander of terugtrek via die ikoon vir privaatheidsinstellings; hulle geld slegs vir hierdie webwerf.",
+            "tcfNoticeVendorList": "Sien ons vennote",
+            "tcfNoticeVendorListCount": "Sien ons {count} vennote",
+            "tcfTabAds": "Advertensie-instellings",
+            "tcfTabCookies": "Koekies"
+        },
         langKey: "afrikaans",
         cookieSettingsLabel: "Koekie Instellings",
         showHideDetails: "Wys besonderhede",
@@ -281,6 +479,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ar",
+        consentModeNotice: "نستخدم وضع موافقة Google (المتقدم). قبل أن تمنح موافقتك، وحتى إذا رفضت، تستمر علامات Google على هذا الموقع في إرسال إشارات بدون ملفات تعريف الارتباط إلى Google (مثل أنه تم عرض صفحة)، دون تعيين ملفات تعريف الارتباط أو قراءتها على جهازك.",
+        tcf: {
+            "tcfNoticeIntro": "بموافقتك، {partners} نخزّن معلومات على جهاز و/أو نصل إليها، مثل ملفات تعريف الارتباط، ونعالج بيانات شخصية، مثل المعرّفات الفريدة والمعلومات القياسية التي يرسلها الجهاز، من أجل:",
+            "tcfNoticePartners": "نحن وشركاؤنا",
+            "tcfNoticePartnersCount": "نحن وشركاؤنا البالغ عددهم {count}",
+            "tcfNoticeChoices": "يعتمد بعض الشركاء على المصلحة المشروعة بدلاً من الموافقة — يمكنك الاعتراض على ذلك والاختيار حسب كل غرض وكل شريك ضمن «{details}» › «{ads}». يمكنك تغيير اختياراتك أو سحبها في أي وقت عبر أيقونة إعدادات الخصوصية؛ وهي تنطبق على هذا الموقع فقط.",
+            "tcfNoticeVendorList": "عرض شركائنا",
+            "tcfNoticeVendorListCount": "عرض شركائنا البالغ عددهم {count}",
+            "tcfTabAds": "إعدادات الإعلانات",
+            "tcfTabCookies": "ملفات تعريف الارتباط"
+        },
         langKey: "arabic",
         cookieSettingsLabel: "إعدادات ملفات تعريف الارتباط",
         showHideDetails: "إظهار التفاصيل",
@@ -295,6 +504,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ko",
+        consentModeNotice: "당사는 Google 동의 모드(고급)를 사용합니다. 귀하가 동의하기 전에도, 그리고 거부하더라도 이 웹사이트의 Google 태그는 쿠키 없이 Google에 핑(예: 페이지가 조회되었다는 사실)을 계속 전송하며, 귀하의 기기에 쿠키를 설정하거나 읽지 않습니다.",
+        tcf: {
+            "tcfNoticeIntro": "귀하의 동의하에 {partners}는 쿠키와 같은 정보를 기기에 저장 및/또는 액세스하고, 고유 식별자 및 기기가 전송하는 표준 정보와 같은 개인 데이터를 다음 목적으로 처리합니다:",
+            "tcfNoticePartners": "당사 및 당사 파트너",
+            "tcfNoticePartnersCount": "당사 및 {count}개 파트너",
+            "tcfNoticeChoices": "일부 파트너는 동의 대신 정당한 이익에 근거합니다. 이에 반대하고 목적별·파트너별로 선택하려면 '{details}' › '{ads}'에서 할 수 있습니다. 개인정보 설정 아이콘을 통해 언제든지 선택을 변경하거나 철회할 수 있으며, 선택은 이 웹사이트에만 적용됩니다.",
+            "tcfNoticeVendorList": "파트너 보기",
+            "tcfNoticeVendorListCount": "{count}개 파트너 보기",
+            "tcfTabAds": "광고 설정",
+            "tcfTabCookies": "쿠키"
+        },
         langKey: "korean",
         cookieSettingsLabel: "쿠키 설정",
         showHideDetails: "세부정보 보기",
@@ -309,6 +529,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "et",
+        consentModeNotice: "Kasutame Google'i nõusolekurežiimi (täiustatud). Enne nõusoleku andmist ja ka siis, kui keeldute, saadavad selle veebisaidi Google'i sildid Google'ile endiselt küpsisteta pinge (nt et lehte vaadati), ilma teie seadmesse küpsiseid salvestamata või neid lugemata.",
+        tcf: {
+            "tcfNoticeIntro": "Teie nõusolekul salvestame {partners} seadmesse teavet ja/või pääseme sellele juurde, näiteks küpsistele, ning töötleme isikuandmeid, näiteks unikaalseid identifikaatoreid ja seadme saadetud standardteavet, järgmistel eesmärkidel:",
+            "tcfNoticePartners": "meie ja meie partnerid",
+            "tcfNoticePartnersCount": "meie ja meie {count} partnerit",
+            "tcfNoticeChoices": "Mõned partnerid tuginevad nõusoleku asemel õigustatud huvile — saate sellele vastuväite esitada ning valida eesmärgi ja partneri kaupa jaotises „{details}“ › „{ads}“. Saate oma valikuid igal ajal privaatsusseadete ikooni kaudu muuta või tagasi võtta; need kehtivad ainult sellel veebisaidil.",
+            "tcfNoticeVendorList": "Vaata meie partnereid",
+            "tcfNoticeVendorListCount": "Vaata meie {count} partnerit",
+            "tcfTabAds": "Reklaamiseaded",
+            "tcfTabCookies": "Küpsised"
+        },
         langKey: "estonian",
         cookieSettingsLabel: "Küpsiste seaded",
         showHideDetails: "Näita üksikasju",
@@ -325,6 +556,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "hi",
+        consentModeNotice: "हम Google सहमति मोड (उन्नत) का उपयोग करते हैं। आपकी सहमति देने से पहले, और यदि आप अस्वीकार करते हैं तब भी, इस वेबसाइट पर Google टैग Google को बिना कुकी वाले पिंग भेजते रहते हैं (उदाहरण के लिए, कि कोई पेज देखा गया), आपके डिवाइस पर कुकी सेट किए या पढ़े बिना।",
+        tcf: {
+            "tcfNoticeIntro": "आपकी सहमति से, {partners} किसी डिवाइस पर जानकारी, जैसे कुकी, संग्रहीत और/या एक्सेस करते हैं और व्यक्तिगत डेटा, जैसे विशिष्ट पहचानकर्ता और डिवाइस द्वारा भेजी गई मानक जानकारी, को इन उद्देश्यों के लिए प्रोसेस करते हैं:",
+            "tcfNoticePartners": "हम और हमारे पार्टनर",
+            "tcfNoticePartnersCount": "हम और हमारे {count} पार्टनर",
+            "tcfNoticeChoices": "कुछ पार्टनर सहमति के बजाय वैध हित पर निर्भर करते हैं — आप इस पर आपत्ति कर सकते हैं और “{details}” › “{ads}” में प्रत्येक उद्देश्य और प्रत्येक पार्टनर के लिए चुन सकते हैं। आप गोपनीयता सेटिंग आइकन के माध्यम से कभी भी अपनी पसंद बदल या वापस ले सकते हैं; ये केवल इसी वेबसाइट पर लागू होती हैं।",
+            "tcfNoticeVendorList": "हमारे पार्टनर देखें",
+            "tcfNoticeVendorListCount": "हमारे {count} पार्टनर देखें",
+            "tcfTabAds": "विज्ञापन सेटिंग",
+            "tcfTabCookies": "कुकी"
+        },
         langKey: "hindi",
         cookieSettingsLabel: "कुकी सेटिंग्स",
         showHideDetails: "विवरण दिखाएं",
@@ -339,6 +581,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "tr",
+        consentModeNotice: "Google İzin Modu'nu (gelişmiş) kullanıyoruz. Siz izin vermeden önce ve reddetseniz bile, bu web sitesindeki Google etiketleri Google'a çerezsiz ping'ler göndermeye devam eder (örneğin bir sayfanın görüntülendiği bilgisi), ancak cihazınızda çerez ayarlamaz veya okumaz.",
+        tcf: {
+            "tcfNoticeIntro": "İzninizle {partners} bir cihazda çerezler gibi bilgileri depolar ve/veya bunlara erişir, benzersiz tanımlayıcılar ve bir cihaz tarafından gönderilen standart bilgiler gibi kişisel verileri şu amaçlarla işleriz:",
+            "tcfNoticePartners": "biz ve iş ortaklarımız",
+            "tcfNoticePartnersCount": "biz ve {count} iş ortağımız",
+            "tcfNoticeChoices": "Bazı iş ortakları izin yerine meşru menfaate dayanır — buna itiraz edebilir ve “{details}” › “{ads}” bölümünde amaç ve iş ortağı bazında seçim yapabilirsiniz. Seçimlerinizi gizlilik ayarları simgesi aracılığıyla istediğiniz zaman değiştirebilir veya geri çekebilirsiniz; seçimleriniz yalnızca bu web sitesi için geçerlidir.",
+            "tcfNoticeVendorList": "İş ortaklarımızı görün",
+            "tcfNoticeVendorListCount": "{count} iş ortağımızı görün",
+            "tcfTabAds": "Reklam ayarları",
+            "tcfTabCookies": "Çerezler"
+        },
         langKey: "turkish",
         cookieSettingsLabel: "Çerez Ayarları",
         showHideDetails: "Detayları göster",
@@ -353,6 +606,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "vi",
+        consentModeNotice: "Chúng tôi sử dụng Chế độ đồng ý của Google (nâng cao). Trước khi bạn đồng ý, và ngay cả khi bạn từ chối, các thẻ Google trên trang web này vẫn gửi các ping không dùng cookie đến Google (ví dụ: một trang đã được xem), mà không đặt hoặc đọc cookie trên thiết bị của bạn.",
+        tcf: {
+            "tcfNoticeIntro": "Khi có sự đồng ý của bạn, {partners} lưu trữ và/hoặc truy cập thông tin trên thiết bị, chẳng hạn như cookie, và xử lý dữ liệu cá nhân, chẳng hạn như mã nhận dạng duy nhất và thông tin tiêu chuẩn do thiết bị gửi, cho các mục đích:",
+            "tcfNoticePartners": "chúng tôi và các đối tác của chúng tôi",
+            "tcfNoticePartnersCount": "chúng tôi và {count} đối tác của chúng tôi",
+            "tcfNoticeChoices": "Một số đối tác dựa trên lợi ích hợp pháp thay vì sự đồng ý — bạn có thể phản đối điều đó và lựa chọn theo từng mục đích, từng đối tác trong “{details}” › “{ads}”. Bạn có thể thay đổi hoặc rút lại lựa chọn bất cứ lúc nào qua biểu tượng cài đặt quyền riêng tư; lựa chọn chỉ áp dụng cho trang web này.",
+            "tcfNoticeVendorList": "Xem các đối tác của chúng tôi",
+            "tcfNoticeVendorListCount": "Xem {count} đối tác của chúng tôi",
+            "tcfTabAds": "Cài đặt quảng cáo",
+            "tcfTabCookies": "Cookie"
+        },
         langKey: "vietnamese",
         cookieSettingsLabel: "Cài đặt Cookie",
         showHideDetails: "Hiện chi tiết",
@@ -367,6 +631,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "id",
+        consentModeNotice: "Kami menggunakan Mode Izin Google (lanjutan). Sebelum Anda memberikan persetujuan, dan bahkan jika Anda menolak, tag Google di situs web ini tetap mengirimkan ping tanpa cookie ke Google (misalnya, bahwa sebuah halaman telah dilihat), tanpa menyetel atau membaca cookie di perangkat Anda.",
+        tcf: {
+            "tcfNoticeIntro": "Dengan persetujuan Anda, {partners} menyimpan dan/atau mengakses informasi pada perangkat, seperti cookie, dan memproses data pribadi, seperti pengenal unik dan informasi standar yang dikirim oleh perangkat, untuk:",
+            "tcfNoticePartners": "kami dan mitra kami",
+            "tcfNoticePartnersCount": "kami dan {count} mitra kami",
+            "tcfNoticeChoices": "Beberapa mitra mengandalkan kepentingan sah alih-alih persetujuan — Anda dapat menolaknya dan memilih per tujuan dan per mitra di “{details}” › “{ads}”. Anda dapat mengubah atau menarik pilihan Anda kapan saja melalui ikon pengaturan privasi; pilihan tersebut hanya berlaku untuk situs web ini.",
+            "tcfNoticeVendorList": "Lihat mitra kami",
+            "tcfNoticeVendorListCount": "Lihat {count} mitra kami",
+            "tcfTabAds": "Pengaturan iklan",
+            "tcfTabCookies": "Cookie"
+        },
         langKey: "indonesian",
         cookieSettingsLabel: "Pengaturan Cookie",
         showHideDetails: "Tampilkan detail",
@@ -381,6 +656,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "tl",
+        consentModeNotice: "Gumagamit kami ng Google Consent Mode (advanced). Bago ka magbigay ng pahintulot, at kahit tumanggi ka, nagpapadala pa rin ang mga Google tag sa website na ito ng mga ping na walang cookie sa Google (halimbawa, na may pahinang tiningnan), nang hindi naglalagay o nagbabasa ng cookies sa iyong device.",
+        tcf: {
+            "tcfNoticeIntro": "Sa iyong pahintulot, {partners} ay nag-iimbak at/o nag-a-access ng impormasyon sa isang device, gaya ng cookies, at nagpoproseso ng personal na data, gaya ng mga natatanging identifier at karaniwang impormasyong ipinapadala ng isang device, para sa:",
+            "tcfNoticePartners": "kami at ang aming mga partner",
+            "tcfNoticePartnersCount": "kami at ang aming {count} partner",
+            "tcfNoticeChoices": "Ang ilang partner ay umaasa sa lehitimong interes sa halip na pahintulot — maaari kang tumutol dito at pumili ayon sa layunin at ayon sa partner sa “{details}” › “{ads}”. Maaari mong baguhin o bawiin ang iyong mga pinili anumang oras sa pamamagitan ng icon ng mga setting ng privacy; nalalapat lamang ang mga ito sa website na ito.",
+            "tcfNoticeVendorList": "Tingnan ang aming mga partner",
+            "tcfNoticeVendorListCount": "Tingnan ang aming {count} partner",
+            "tcfTabAds": "Mga setting ng ad",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "filipino",
         cookieSettingsLabel: "Mga Setting ng Cookie",
         showHideDetails: "Ipakita ang mga detalye",
@@ -395,6 +681,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ms",
+        consentModeNotice: "Kami menggunakan Mod Persetujuan Google (lanjutan). Sebelum anda memberikan persetujuan, dan walaupun anda menolak, tag Google di laman web ini masih menghantar ping tanpa kuki kepada Google (contohnya, bahawa sesuatu halaman telah dilihat), tanpa menetapkan atau membaca kuki pada peranti anda.",
+        tcf: {
+            "tcfNoticeIntro": "Dengan persetujuan anda, {partners} menyimpan dan/atau mengakses maklumat pada peranti, seperti kuki, dan memproses data peribadi, seperti pengecam unik dan maklumat standard yang dihantar oleh peranti, untuk:",
+            "tcfNoticePartners": "kami dan rakan kongsi kami",
+            "tcfNoticePartnersCount": "kami dan {count} rakan kongsi kami",
+            "tcfNoticeChoices": "Sesetengah rakan kongsi bergantung pada kepentingan sah dan bukannya persetujuan — anda boleh membantahnya dan memilih mengikut tujuan dan mengikut rakan kongsi di bawah “{details}” › “{ads}”. Anda boleh menukar atau menarik balik pilihan anda pada bila-bila masa melalui ikon tetapan privasi; pilihan itu hanya terpakai untuk laman web ini.",
+            "tcfNoticeVendorList": "Lihat rakan kongsi kami",
+            "tcfNoticeVendorListCount": "Lihat {count} rakan kongsi kami",
+            "tcfTabAds": "Tetapan iklan",
+            "tcfTabCookies": "Kuki"
+        },
         langKey: "malay",
         cookieSettingsLabel: "Tetapan Kuki",
         showHideDetails: "Tunjukkan butiran",
@@ -409,6 +706,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "uk",
+        consentModeNotice: "Ми використовуємо режим згоди Google (розширений). До того як ви надасте згоду, і навіть якщо ви відмовитеся, теги Google на цьому сайті продовжують надсилати до Google запити без файлів cookie (наприклад, про те, що сторінку було переглянуто), не зберігаючи та не зчитуючи файли cookie на вашому пристрої.",
+        tcf: {
+            "tcfNoticeIntro": "За вашою згодою {partners} зберігаємо інформацію на пристрої та/або отримуємо до неї доступ (наприклад, файли cookie), а також обробляємо персональні дані, такі як унікальні ідентифікатори та стандартна інформація, яку надсилає пристрій, для таких цілей:",
+            "tcfNoticePartners": "ми та наші партнери",
+            "tcfNoticePartnersCount": "ми та наші партнери ({count})",
+            "tcfNoticeChoices": "Деякі партнери спираються на законний інтерес замість згоди — ви можете заперечити проти цього та зробити вибір для кожної мети й кожного партнера в розділі «{details}» › «{ads}». Ви можете будь-коли змінити або відкликати свій вибір за допомогою значка налаштувань конфіденційності; він діє лише для цього сайту.",
+            "tcfNoticeVendorList": "Переглянути наших партнерів",
+            "tcfNoticeVendorListCount": "Переглянути наших партнерів ({count})",
+            "tcfTabAds": "Налаштування реклами",
+            "tcfTabCookies": "Файли cookie"
+        },
         langKey: "ukrainian",
         cookieSettingsLabel: "Налаштування файлів cookie",
         showHideDetails: "Показати деталі",
@@ -423,6 +731,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "he",
+        consentModeNotice: "אנו משתמשים במצב ההסכמה של Google (מתקדם). לפני שתיתן את הסכמתך, וגם אם תסרב, תגי Google באתר זה ממשיכים לשלוח ל-Google פינגים ללא קובצי Cookie (לדוגמה, שדף נצפה), מבלי להגדיר או לקרוא קובצי Cookie במכשיר שלך.",
+        tcf: {
+            "tcfNoticeIntro": "בהסכמתך, {partners} מאחסנים מידע במכשיר ו/או ניגשים אליו, כגון קובצי Cookie, ומעבדים נתונים אישיים, כגון מזהים ייחודיים ומידע סטנדרטי שנשלח על ידי מכשיר, לצורך:",
+            "tcfNoticePartners": "אנחנו והשותפים שלנו",
+            "tcfNoticePartnersCount": "אנחנו ו-{count} השותפים שלנו",
+            "tcfNoticeChoices": "חלק מהשותפים מסתמכים על אינטרס לגיטימי במקום על הסכמה — באפשרותך להתנגד לכך ולבחור לפי מטרה ולפי שותף תחת „{details}” › „{ads}”. באפשרותך לשנות או לבטל את הבחירות שלך בכל עת דרך סמל הגדרות הפרטיות; הן חלות על אתר זה בלבד.",
+            "tcfNoticeVendorList": "הצגת השותפים שלנו",
+            "tcfNoticeVendorListCount": "הצגת {count} השותפים שלנו",
+            "tcfTabAds": "הגדרות מודעות",
+            "tcfTabCookies": "קובצי Cookie"
+        },
         langKey: "hebrew",
         cookieSettingsLabel: "הגדרות עוגיות",
         showHideDetails: "הצג פרטים",
@@ -437,6 +756,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "cs",
+        consentModeNotice: "Používáme režim souhlasu Google (pokročilý). Než udělíte souhlas, a i když jej odmítnete, značky Google na tomto webu stále odesílají společnosti Google pingy bez souborů cookie (např. že byla zobrazena stránka), aniž by na vašem zařízení ukládaly nebo četly soubory cookie.",
+        tcf: {
+            "tcfNoticeIntro": "S vaším souhlasem {partners} ukládáme informace do zařízení a/nebo k nim přistupujeme, například soubory cookie, a zpracováváme osobní údaje, například jedinečné identifikátory a standardní informace odesílané zařízením, za těmito účely:",
+            "tcfNoticePartners": "my a naši partneři",
+            "tcfNoticePartnersCount": "my a naši partneři ({count})",
+            "tcfNoticeChoices": "Někteří partneři se místo souhlasu opírají o oprávněný zájem — můžete proti tomu vznést námitku a vybrat pro každý účel a každého partnera v části „{details}“ › „{ads}“. Své volby můžete kdykoli změnit nebo odvolat pomocí ikony nastavení soukromí; platí pouze pro tento web.",
+            "tcfNoticeVendorList": "Zobrazit naše partnery",
+            "tcfNoticeVendorListCount": "Zobrazit naše partnery ({count})",
+            "tcfTabAds": "Nastavení reklam",
+            "tcfTabCookies": "Soubory cookie"
+        },
         langKey: "czech",
         cookieSettingsLabel: "Nastavení cookies",
         showHideDetails: "Zobrazit podrobnosti",
@@ -451,6 +781,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "sk",
+        consentModeNotice: "Používame režim súhlasu Google (pokročilý). Pred udelením súhlasu, a aj keď ho odmietnete, značky Google na tejto webovej stránke naďalej odosielajú spoločnosti Google pingy bez súborov cookie (napr. že bola zobrazená stránka), bez ukladania alebo čítania súborov cookie vo vašom zariadení.",
+        tcf: {
+            "tcfNoticeIntro": "S vaším súhlasom {partners} ukladáme informácie do zariadenia a/alebo k nim pristupujeme, napríklad súbory cookie, a spracúvame osobné údaje, napríklad jedinečné identifikátory a štandardné informácie odosielané zariadením, na tieto účely:",
+            "tcfNoticePartners": "my a naši partneri",
+            "tcfNoticePartnersCount": "my a naši partneri ({count})",
+            "tcfNoticeChoices": "Niektorí partneri sa namiesto súhlasu opierajú o oprávnený záujem — môžete proti tomu namietať a vybrať pre každý účel a každého partnera v časti „{details}“ › „{ads}“. Svoje voľby môžete kedykoľvek zmeniť alebo odvolať pomocou ikony nastavení súkromia; platia len pre túto webovú stránku.",
+            "tcfNoticeVendorList": "Zobraziť našich partnerov",
+            "tcfNoticeVendorListCount": "Zobraziť našich partnerov ({count})",
+            "tcfTabAds": "Nastavenia reklám",
+            "tcfTabCookies": "Súbory cookie"
+        },
         langKey: "slovak",
         cookieSettingsLabel: "Nastavenia cookies",
         showHideDetails: "Zobraziť podrobnosti",
@@ -465,6 +806,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "hu",
+        consentModeNotice: "A Google hozzájárulási módját (speciális) használjuk. Mielőtt hozzájárulását adná, és akkor is, ha elutasítja, a webhelyen lévő Google-címkék továbbra is cookie nélküli pingeket küldenek a Google-nak (pl. hogy egy oldalt megtekintettek), anélkül, hogy cookie-kat helyeznének el vagy olvasnának ki az eszközén.",
+        tcf: {
+            "tcfNoticeIntro": "Az Ön hozzájárulásával {partners} információkat tárolunk egy eszközön és/vagy hozzáférünk azokhoz, például cookie-khoz, és személyes adatokat kezelünk, például egyedi azonosítókat és az eszköz által küldött szabványos információkat, a következő célokra:",
+            "tcfNoticePartners": "mi és partnereink",
+            "tcfNoticePartnersCount": "mi és {count} partnerünk",
+            "tcfNoticeChoices": "Egyes partnerek hozzájárulás helyett jogos érdekre támaszkodnak — ez ellen tiltakozhat, és célonként és partnerenként választhat a „{details}” › „{ads}” részben. Választásait bármikor módosíthatja vagy visszavonhatja az adatvédelmi beállítások ikonján keresztül; ezek csak erre a webhelyre vonatkoznak.",
+            "tcfNoticeVendorList": "Partnereink megtekintése",
+            "tcfNoticeVendorListCount": "{count} partnerünk megtekintése",
+            "tcfTabAds": "Hirdetési beállítások",
+            "tcfTabCookies": "Cookie-k"
+        },
         langKey: "hungarian",
         cookieSettingsLabel: "Cookie-beállítások",
         showHideDetails: "Részletek megjelenítése",
@@ -479,6 +831,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ro",
+        consentModeNotice: "Folosim modul de consimțământ Google (avansat). Înainte de a vă da consimțământul, și chiar dacă refuzați, etichetele Google de pe acest site continuă să trimită către Google ping-uri fără cookie-uri (de exemplu, că a fost vizualizată o pagină), fără a plasa sau citi cookie-uri pe dispozitivul dumneavoastră.",
+        tcf: {
+            "tcfNoticeIntro": "Cu consimțământul dumneavoastră, {partners} stocăm și/sau accesăm informații pe un dispozitiv, cum ar fi cookie-uri, și prelucrăm date cu caracter personal, cum ar fi identificatori unici și informații standard trimise de un dispozitiv, pentru:",
+            "tcfNoticePartners": "noi și partenerii noștri",
+            "tcfNoticePartnersCount": "noi și cei {count} parteneri ai noștri",
+            "tcfNoticeChoices": "Unii parteneri se bazează pe interesul legitim în locul consimțământului — vă puteți opune acestui lucru și puteți alege pentru fiecare scop și fiecare partener în „{details}” › „{ads}”. Vă puteți modifica sau retrage alegerile în orice moment prin pictograma setărilor de confidențialitate; acestea se aplică doar acestui site.",
+            "tcfNoticeVendorList": "Vedeți partenerii noștri",
+            "tcfNoticeVendorListCount": "Vedeți cei {count} parteneri ai noștri",
+            "tcfTabAds": "Setări pentru reclame",
+            "tcfTabCookies": "Cookie-uri"
+        },
         langKey: "romanian",
         cookieSettingsLabel: "Setări cookie-uri",
         showHideDetails: "Afișează detalii",
@@ -493,6 +856,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "bg",
+        consentModeNotice: "Използваме режима на съгласие на Google (разширен). Преди да дадете съгласие, и дори ако откажете, таговете на Google на този уебсайт продължават да изпращат до Google пингове без бисквитки (например, че страница е била прегледана), без да поставят или четат бисквитки на вашето устройство.",
+        tcf: {
+            "tcfNoticeIntro": "С ваше съгласие {partners} съхраняваме и/или осъществяваме достъп до информация на устройство, като например бисквитки, и обработваме лични данни, като например уникални идентификатори и стандартна информация, изпращана от устройство, за:",
+            "tcfNoticePartners": "ние и нашите партньори",
+            "tcfNoticePartnersCount": "ние и нашите {count} партньори",
+            "tcfNoticeChoices": "Някои партньори разчитат на законен интерес вместо на съгласие — можете да възразите срещу това и да изберете по цел и по партньор в „{details}“ › „{ads}“. Можете да промените или оттеглите избора си по всяко време чрез иконата за настройки за поверителност; той важи само за този уебсайт.",
+            "tcfNoticeVendorList": "Вижте нашите партньори",
+            "tcfNoticeVendorListCount": "Вижте нашите {count} партньори",
+            "tcfTabAds": "Настройки за реклами",
+            "tcfTabCookies": "Бисквитки"
+        },
         langKey: "bulgarian",
         cookieSettingsLabel: "Настройки на бисквитките",
         showHideDetails: "Покажи подробности",
@@ -507,6 +881,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "hr",
+        consentModeNotice: "Koristimo Googleov način privole (napredni). Prije nego što date privolu, pa čak i ako je odbijete, Googleove oznake na ovoj web-stranici i dalje šalju Googleu pingove bez kolačića (npr. da je stranica pregledana), bez postavljanja ili čitanja kolačića na vašem uređaju.",
+        tcf: {
+            "tcfNoticeIntro": "Uz vašu privolu {partners} pohranjujemo informacije na uređaju i/ili im pristupamo, poput kolačića, te obrađujemo osobne podatke, poput jedinstvenih identifikatora i standardnih informacija koje šalje uređaj, u sljedeće svrhe:",
+            "tcfNoticePartners": "mi i naši partneri",
+            "tcfNoticePartnersCount": "mi i naših {count} partnera",
+            "tcfNoticeChoices": "Neki se partneri umjesto na privolu oslanjaju na legitimni interes — možete se tome usprotiviti i odabrati po svrsi i po partneru pod „{details}” › „{ads}”. Svoje odabire možete u bilo kojem trenutku promijeniti ili povući putem ikone postavki privatnosti; vrijede samo za ovu web-stranicu.",
+            "tcfNoticeVendorList": "Pogledajte naše partnere",
+            "tcfNoticeVendorListCount": "Pogledajte naših {count} partnera",
+            "tcfTabAds": "Postavke oglasa",
+            "tcfTabCookies": "Kolačići"
+        },
         langKey: "croatian",
         cookieSettingsLabel: "Postavke kolačića",
         showHideDetails: "Prikaži detalje",
@@ -521,6 +906,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "sl",
+        consentModeNotice: "Uporabljamo Googlov način privolitve (napredni). Preden podate privolitev, in tudi če jo zavrnete, Googlove oznake na tem spletnem mestu še vedno pošiljajo Googlu pinge brez piškotkov (npr. da je bila stran ogledana), ne da bi v vaši napravi nastavljale ali brale piškotke.",
+        tcf: {
+            "tcfNoticeIntro": "Z vašo privolitvijo {partners} shranjujemo informacije v napravi in/ali dostopamo do njih, na primer piškotke, ter obdelujemo osebne podatke, na primer edinstvene identifikatorje in standardne informacije, ki jih pošlje naprava, za:",
+            "tcfNoticePartners": "mi in naši partnerji",
+            "tcfNoticePartnersCount": "mi in naši partnerji ({count})",
+            "tcfNoticeChoices": "Nekateri partnerji se namesto na privolitev opirajo na zakoniti interes — temu lahko ugovarjate in izbirate po namenu in po partnerju v razdelku »{details}« › »{ads}«. Svoje izbire lahko kadar koli spremenite ali prekličete prek ikone nastavitev zasebnosti; veljajo samo za to spletno mesto.",
+            "tcfNoticeVendorList": "Oglejte si naše partnerje",
+            "tcfNoticeVendorListCount": "Oglejte si naše partnerje ({count})",
+            "tcfTabAds": "Nastavitve oglasov",
+            "tcfTabCookies": "Piškotki"
+        },
         langKey: "slovenian",
         cookieSettingsLabel: "Nastavitve piškotkov",
         showHideDetails: "Prikaži podrobnosti",
@@ -535,6 +931,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "lt",
+        consentModeNotice: "Naudojame Google sutikimo režimą (išplėstinį). Prieš jums duodant sutikimą, ir net jei atsisakote, šios svetainės Google žymos vis tiek siunčia Google užklausas be slapukų (pvz., kad puslapis buvo peržiūrėtas), nenustatydamos ir neskaitydamos slapukų jūsų įrenginyje.",
+        tcf: {
+            "tcfNoticeIntro": "Jums sutikus, {partners} saugome ir (arba) pasiekiame informaciją įrenginyje, pvz., slapukus, ir tvarkome asmens duomenis, pvz., unikalius identifikatorius ir standartinę įrenginio siunčiamą informaciją, šiais tikslais:",
+            "tcfNoticePartners": "mes ir mūsų partneriai",
+            "tcfNoticePartnersCount": "mes ir mūsų partneriai ({count})",
+            "tcfNoticeChoices": "Kai kurie partneriai vietoj sutikimo remiasi teisėtu interesu — galite tam prieštarauti ir pasirinkti pagal tikslą ir pagal partnerį skiltyje „{details}“ › „{ads}“. Savo pasirinkimus bet kada galite pakeisti arba atšaukti per privatumo nustatymų piktogramą; jie taikomi tik šiai svetainei.",
+            "tcfNoticeVendorList": "Peržiūrėti mūsų partnerius",
+            "tcfNoticeVendorListCount": "Peržiūrėti mūsų partnerius ({count})",
+            "tcfTabAds": "Reklamos nustatymai",
+            "tcfTabCookies": "Slapukai"
+        },
         langKey: "lithuanian",
         cookieSettingsLabel: "Slapukų nustatymai",
         showHideDetails: "Rodyti išsamią informaciją",
@@ -549,6 +956,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "lv",
+        consentModeNotice: "Mēs izmantojam Google piekrišanas režīmu (paplašināto). Pirms jūs sniedzat piekrišanu, un arī tad, ja atsakāties, Google tagi šajā vietnē joprojām nosūta Google pingus bez sīkfailiem (piemēram, ka lapa tika skatīta), neiestatot un nenolasot sīkfailus jūsu ierīcē.",
+        tcf: {
+            "tcfNoticeIntro": "Ar jūsu piekrišanu {partners} glabājam informāciju ierīcē un/vai piekļūstam tai, piemēram, sīkfailus, un apstrādājam personas datus, piemēram, unikālus identifikatorus un ierīces nosūtītu standarta informāciju, šādiem nolūkiem:",
+            "tcfNoticePartners": "mēs un mūsu partneri",
+            "tcfNoticePartnersCount": "mēs un mūsu partneri ({count})",
+            "tcfNoticeChoices": "Daži partneri piekrišanas vietā balstās uz leģitīmām interesēm — jūs varat iebilst pret to un izvēlēties katram nolūkam un katram partnerim sadaļā “{details}” › “{ads}”. Savas izvēles varat jebkurā laikā mainīt vai atsaukt, izmantojot privātuma iestatījumu ikonu; tās attiecas tikai uz šo vietni.",
+            "tcfNoticeVendorList": "Skatīt mūsu partnerus",
+            "tcfNoticeVendorListCount": "Skatīt mūsu partnerus ({count})",
+            "tcfTabAds": "Reklāmu iestatījumi",
+            "tcfTabCookies": "Sīkfaili"
+        },
         langKey: "latvian",
         cookieSettingsLabel: "Sīkfailu iestatījumi",
         showHideDetails: "Rādīt detaļas",
@@ -563,6 +981,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ga",
+        consentModeNotice: "Úsáidimid Mód Toilithe Google (casta). Sula dtugann tú toiliú, agus fiú má dhiúltaíonn tú, seolann clibeanna Google ar an suíomh gréasáin seo pinganna gan fianáin chuig Google fós (mar shampla, gur breathnaíodh ar leathanach), gan fianáin a shocrú ná a léamh ar do ghléas.",
+        tcf: {
+            "tcfNoticeIntro": "Le do thoiliú, stórálann {partners} faisnéis ar ghléas agus/nó faigheann siad rochtain uirthi, amhail fianáin, agus próiseálann siad sonraí pearsanta, amhail aitheantóirí uathúla agus faisnéis chaighdeánach a sheolann gléas, chun na gcríoch seo:",
+            "tcfNoticePartners": "muid féin agus ár gcomhpháirtithe",
+            "tcfNoticePartnersCount": "muid féin agus ár {count} comhpháirtí",
+            "tcfNoticeChoices": "Bíonn roinnt comhpháirtithe ag brath ar leas dlisteanach in ionad toilithe — is féidir leat agóid a dhéanamh i gcoinne sin agus roghnú de réir cuspóra agus de réir comhpháirtí faoi “{details}” › “{ads}”. Is féidir leat do roghanna a athrú nó a tharraingt siar ag am ar bith tríd an deilbhín socruithe príobháideachais; ní bhaineann siad ach leis an suíomh gréasáin seo.",
+            "tcfNoticeVendorList": "Féach ar ár gcomhpháirtithe",
+            "tcfNoticeVendorListCount": "Féach ar ár {count} comhpháirtí",
+            "tcfTabAds": "Socruithe fógraí",
+            "tcfTabCookies": "Fianáin"
+        },
         langKey: "irish",
         cookieSettingsLabel: "Socruithe Fianán",
         showHideDetails: "Taispeáin sonraí",
@@ -577,6 +1006,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "mt",
+        consentModeNotice: "Nużaw il-Modalità ta' Kunsens ta' Google (avvanzata). Qabel ma tagħti l-kunsens tiegħek, u anke jekk tirrifjuta, it-tags ta' Google fuq dan is-sit web xorta jibagħtu pings mingħajr cookies lil Google (pereżempju, li paġna ġiet ikkonsultata), mingħajr ma jissettjaw jew jaqraw cookies fuq it-tagħmir tiegħek.",
+        tcf: {
+            "tcfNoticeIntro": "Bil-kunsens tiegħek, {partners} naħżnu u/jew naċċessaw informazzjoni fuq apparat, bħal cookies, u nipproċessaw data personali, bħal identifikaturi uniċi u informazzjoni standard mibgħuta minn apparat, għal:",
+            "tcfNoticePartners": "aħna u l-imsieħba tagħna",
+            "tcfNoticePartnersCount": "aħna u l-{count} imsieħeb tagħna",
+            "tcfNoticeChoices": "Xi msieħba jibbażaw ruħhom fuq interess leġittimu minflok kunsens — tista' toġġezzjona għal dan u tagħżel skont l-iskop u skont l-imsieħeb taħt “{details}” › “{ads}”. Tista' tibdel jew tirtira l-għażliet tiegħek fi kwalunkwe ħin permezz tal-ikona tas-settings tal-privatezza; japplikaw biss għal dan is-sit web.",
+            "tcfNoticeVendorList": "Ara l-imsieħba tagħna",
+            "tcfNoticeVendorListCount": "Ara l-{count} imsieħeb tagħna",
+            "tcfTabAds": "Settings tar-reklami",
+            "tcfTabCookies": "Cookies"
+        },
         langKey: "maltese",
         cookieSettingsLabel: "Settings tal-Cookies",
         showHideDetails: "Uri d-dettalji",
@@ -591,6 +1031,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "is",
+        consentModeNotice: "Við notum samþykkisham Google (ítarlegan). Áður en þú veitir samþykki, og jafnvel þótt þú hafnir, senda Google-merki á þessari vefsíðu áfram vafrakökulaus ping til Google (t.d. að síða hafi verið skoðuð), án þess að vista eða lesa vafrakökur á tækinu þínu.",
+        tcf: {
+            "tcfNoticeIntro": "Með samþykki þínu geymum {partners} og/eða fáum aðgang að upplýsingum í tæki, svo sem vafrakökum, og vinnum persónuupplýsingar, svo sem einkvæm auðkenni og staðlaðar upplýsingar sem tæki sendir, í eftirfarandi tilgangi:",
+            "tcfNoticePartners": "við og samstarfsaðilar okkar",
+            "tcfNoticePartnersCount": "við og {count} samstarfsaðilar okkar",
+            "tcfNoticeChoices": "Sumir samstarfsaðilar byggja á lögmætum hagsmunum í stað samþykkis — þú getur andmælt því og valið eftir tilgangi og samstarfsaðila undir „{details}“ › „{ads}“. Þú getur hvenær sem er breytt eða afturkallað val þitt með tákni persónuverndarstillinga; það gildir aðeins fyrir þessa vefsíðu.",
+            "tcfNoticeVendorList": "Sjá samstarfsaðila okkar",
+            "tcfNoticeVendorListCount": "Sjá {count} samstarfsaðila okkar",
+            "tcfTabAds": "Auglýsingastillingar",
+            "tcfTabCookies": "Vafrakökur"
+        },
         langKey: "icelandic",
         cookieSettingsLabel: "Vafrakökustillingar",
         showHideDetails: "Sýna nánar",
@@ -605,6 +1056,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "sr",
+        consentModeNotice: "Користимо Google режим сагласности (напредни). Пре него што дате сагласност, па чак и ако је одбијете, Google ознаке на овом сајту и даље шаљу Google-у пингове без колачића (нпр. да је страница прегледана), без постављања или читања колачића на вашем уређају.",
+        tcf: {
+            "tcfNoticeIntro": "Уз вашу сагласност, {partners} чувамо информације на уређају и/или им приступамо, као што су колачићи, и обрађујемо податке о личности, као што су јединствени идентификатори и стандардне информације које шаље уређај, у сврхе:",
+            "tcfNoticePartners": "ми и наши партнери",
+            "tcfNoticePartnersCount": "ми и наших {count} партнера",
+            "tcfNoticeChoices": "Неки партнери се уместо на сагласност ослањају на легитимни интерес — можете се томе успротивити и изабрати по сврси и по партнеру у одељку „{details}” › „{ads}”. Своје изборе можете у било ком тренутку променити или повући преко иконе подешавања приватности; важе само за овај сајт.",
+            "tcfNoticeVendorList": "Погледајте наше партнере",
+            "tcfNoticeVendorListCount": "Погледајте наших {count} партнера",
+            "tcfTabAds": "Подешавања огласа",
+            "tcfTabCookies": "Колачићи"
+        },
         langKey: "serbian",
         cookieSettingsLabel: "Подешавања колачића",
         showHideDetails: "Прикажи детаље",
@@ -619,6 +1081,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "fa",
+        consentModeNotice: "ما از حالت رضایت Google (پیشرفته) استفاده می‌کنیم. پیش از آنکه رضایت دهید، و حتی اگر آن را رد کنید، برچسب‌های Google در این وب‌سایت همچنان پینگ‌هایی بدون کوکی به Google ارسال می‌کنند (برای مثال اینکه صفحه‌ای مشاهده شده است)، بدون اینکه کوکی‌ای روی دستگاه شما تنظیم یا خوانده شود.",
+        tcf: {
+            "tcfNoticeIntro": "با رضایت شما، {partners} اطلاعاتی مانند کوکی‌ها را روی دستگاه ذخیره می‌کنیم و/یا به آن دسترسی پیدا می‌کنیم و داده‌های شخصی، مانند شناسه‌های منحصربه‌فرد و اطلاعات استانداردی که دستگاه ارسال می‌کند، را برای این اهداف پردازش می‌کنیم:",
+            "tcfNoticePartners": "ما و شرکای ما",
+            "tcfNoticePartnersCount": "ما و {count} شریک ما",
+            "tcfNoticeChoices": "برخی از شرکا به‌جای رضایت به منافع مشروع تکیه می‌کنند — می‌توانید به آن اعتراض کنید و در «{details}» › «{ads}» برای هر هدف و هر شریک انتخاب کنید. می‌توانید هر زمان از طریق نماد تنظیمات حریم خصوصی انتخاب‌های خود را تغییر دهید یا پس بگیرید؛ این انتخاب‌ها فقط برای این وب‌سایت اعمال می‌شوند.",
+            "tcfNoticeVendorList": "مشاهده شرکای ما",
+            "tcfNoticeVendorListCount": "مشاهده {count} شریک ما",
+            "tcfTabAds": "تنظیمات تبلیغات",
+            "tcfTabCookies": "کوکی‌ها"
+        },
         langKey: "persian",
         cookieSettingsLabel: "تنظیمات کوکی",
         showHideDetails: "نمایش جزئیات",
@@ -633,6 +1106,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ur",
+        consentModeNotice: "ہم Google رضامندی موڈ (ایڈوانسڈ) استعمال کرتے ہیں۔ آپ کی رضامندی سے پہلے، اور اگر آپ انکار کر دیں تب بھی، اس ویب سائٹ پر Google ٹیگز Google کو کوکی کے بغیر پنگ بھیجتے رہتے ہیں (مثلاً یہ کہ کوئی صفحہ دیکھا گیا)، آپ کے آلے پر کوکیز سیٹ کیے یا پڑھے بغیر۔",
+        tcf: {
+            "tcfNoticeIntro": "آپ کی رضامندی سے، {partners} کسی آلے پر معلومات، جیسے کوکیز، محفوظ کرتے اور/یا ان تک رسائی حاصل کرتے ہیں، اور ذاتی ڈیٹا، جیسے منفرد شناخت کنندگان اور آلے کی طرف سے بھیجی گئی معیاری معلومات، کو ان مقاصد کے لیے پروسیس کرتے ہیں:",
+            "tcfNoticePartners": "ہم اور ہمارے شراکت دار",
+            "tcfNoticePartnersCount": "ہم اور ہمارے {count} شراکت دار",
+            "tcfNoticeChoices": "کچھ شراکت دار رضامندی کے بجائے جائز مفاد پر انحصار کرتے ہیں — آپ اس پر اعتراض کر سکتے ہیں اور “{details}” › “{ads}” میں ہر مقصد اور ہر شراکت دار کے لیے انتخاب کر سکتے ہیں۔ آپ رازداری کی ترتیبات کے آئیکن کے ذریعے کسی بھی وقت اپنے انتخاب تبدیل یا واپس لے سکتے ہیں؛ یہ صرف اس ویب سائٹ پر لاگو ہوتے ہیں۔",
+            "tcfNoticeVendorList": "ہمارے شراکت دار دیکھیں",
+            "tcfNoticeVendorListCount": "ہمارے {count} شراکت دار دیکھیں",
+            "tcfTabAds": "اشتہار کی ترتیبات",
+            "tcfTabCookies": "کوکیز"
+        },
         langKey: "urdu",
         cookieSettingsLabel: "کوکی کی ترتیبات",
         showHideDetails: "تفصیلات دکھائیں",
@@ -647,6 +1131,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "bn",
+        consentModeNotice: "আমরা Google সম্মতি মোড (উন্নত) ব্যবহার করি। আপনি সম্মতি দেওয়ার আগে, এবং আপনি প্রত্যাখ্যান করলেও, এই ওয়েবসাইটের Google ট্যাগগুলি Google-এ কুকি ছাড়া পিং পাঠাতে থাকে (যেমন, একটি পৃষ্ঠা দেখা হয়েছে), আপনার ডিভাইসে কোনো কুকি সেট বা পড়া ছাড়াই।",
+        tcf: {
+            "tcfNoticeIntro": "আপনার সম্মতিতে, {partners} কোনো ডিভাইসে কুকির মতো তথ্য সংরক্ষণ করি এবং/অথবা অ্যাক্সেস করি, এবং অনন্য শনাক্তকারী ও ডিভাইস থেকে পাঠানো মানক তথ্যের মতো ব্যক্তিগত ডেটা এই উদ্দেশ্যে প্রক্রিয়া করি:",
+            "tcfNoticePartners": "আমরা এবং আমাদের অংশীদাররা",
+            "tcfNoticePartnersCount": "আমরা এবং আমাদের {count} অংশীদার",
+            "tcfNoticeChoices": "কিছু অংশীদার সম্মতির পরিবর্তে বৈধ স্বার্থের উপর নির্ভর করে — আপনি এতে আপত্তি জানাতে পারেন এবং “{details}” › “{ads}”-এ প্রতিটি উদ্দেশ্য ও প্রতিটি অংশীদারের জন্য বেছে নিতে পারেন। গোপনীয়তা সেটিংস আইকনের মাধ্যমে আপনি যেকোনো সময় আপনার পছন্দ পরিবর্তন বা প্রত্যাহার করতে পারেন; এগুলি শুধুমাত্র এই ওয়েবসাইটে প্রযোজ্য।",
+            "tcfNoticeVendorList": "আমাদের অংশীদারদের দেখুন",
+            "tcfNoticeVendorListCount": "আমাদের {count} অংশীদার দেখুন",
+            "tcfTabAds": "বিজ্ঞাপন সেটিংস",
+            "tcfTabCookies": "কুকি"
+        },
         langKey: "bengali",
         cookieSettingsLabel: "কুকি সেটিংস",
         showHideDetails: "বিস্তারিত দেখান",
@@ -661,6 +1156,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "sw",
+        consentModeNotice: "Tunatumia Hali ya Idhini ya Google (ya hali ya juu). Kabla hujatoa idhini, na hata ukikataa, lebo za Google kwenye tovuti hii bado hutuma pings zisizo na vidakuzi kwa Google (kwa mfano, kwamba ukurasa ulitazamwa), bila kuweka au kusoma vidakuzi kwenye kifaa chako.",
+        tcf: {
+            "tcfNoticeIntro": "Kwa idhini yako, {partners} huhifadhi na/au kufikia taarifa kwenye kifaa, kama vile vidakuzi, na kuchakata data binafsi, kama vile vitambulishi vya kipekee na taarifa za kawaida zinazotumwa na kifaa, kwa madhumuni ya:",
+            "tcfNoticePartners": "sisi na washirika wetu",
+            "tcfNoticePartnersCount": "sisi na washirika wetu {count}",
+            "tcfNoticeChoices": "Baadhi ya washirika hutegemea maslahi halali badala ya idhini — unaweza kupinga hilo na kuchagua kwa kila madhumuni na kwa kila mshirika chini ya “{details}” › “{ads}”. Unaweza kubadilisha au kuondoa chaguo zako wakati wowote kupitia aikoni ya mipangilio ya faragha; zinatumika kwa tovuti hii pekee.",
+            "tcfNoticeVendorList": "Tazama washirika wetu",
+            "tcfNoticeVendorListCount": "Tazama washirika wetu {count}",
+            "tcfTabAds": "Mipangilio ya matangazo",
+            "tcfTabCookies": "Vidakuzi"
+        },
         langKey: "swahili",
         cookieSettingsLabel: "Mipangilio ya Vidakuzi",
         showHideDetails: "Onyesha maelezo",
@@ -675,6 +1181,17 @@ export const CMP_LOCALE_CATALOG = [
     },
     {
         slug: "ta",
+        consentModeNotice: "நாங்கள் Google ஒப்புதல் பயன்முறையை (மேம்பட்டது) பயன்படுத்துகிறோம். நீங்கள் ஒப்புதல் அளிப்பதற்கு முன்பும், நீங்கள் மறுத்தாலும், இந்த இணையதளத்தில் உள்ள Google குறிச்சொற்கள் குக்கீ இல்லாத பிங்குகளை Google-க்கு தொடர்ந்து அனுப்பும் (எ.கா. ஒரு பக்கம் பார்க்கப்பட்டது), உங்கள் சாதனத்தில் குக்கீகளை அமைக்காமலோ படிக்காமலோ.",
+        tcf: {
+            "tcfNoticeIntro": "உங்கள் ஒப்புதலுடன், {partners} குக்கீகள் போன்ற தகவல்களை ஒரு சாதனத்தில் சேமித்து/அல்லது அணுகி, தனித்துவ அடையாளங்காட்டிகள் மற்றும் சாதனம் அனுப்பும் நிலையான தகவல்கள் போன்ற தனிப்பட்ட தரவை பின்வரும் நோக்கங்களுக்காகச் செயலாக்குகிறோம்:",
+            "tcfNoticePartners": "நாங்களும் எங்கள் கூட்டாளர்களும்",
+            "tcfNoticePartnersCount": "நாங்களும் எங்கள் {count} கூட்டாளர்களும்",
+            "tcfNoticeChoices": "சில கூட்டாளர்கள் ஒப்புதலுக்குப் பதிலாக நியாயமான நலனைச் சார்ந்துள்ளனர் — நீங்கள் அதை எதிர்க்கலாம், மேலும் “{details}” › “{ads}” என்பதில் ஒவ்வொரு நோக்கத்திற்கும் ஒவ்வொரு கூட்டாளருக்கும் தேர்வு செய்யலாம். தனியுரிமை அமைப்புகள் ஐகான் மூலம் உங்கள் தேர்வுகளை எப்போது வேண்டுமானாலும் மாற்றலாம் அல்லது திரும்பப் பெறலாம்; அவை இந்த இணையதளத்திற்கு மட்டுமே பொருந்தும்.",
+            "tcfNoticeVendorList": "எங்கள் கூட்டாளர்களைப் பார்க்கவும்",
+            "tcfNoticeVendorListCount": "எங்கள் {count} கூட்டாளர்களைப் பார்க்கவும்",
+            "tcfTabAds": "விளம்பர அமைப்புகள்",
+            "tcfTabCookies": "குக்கீகள்"
+        },
         langKey: "tamil",
         cookieSettingsLabel: "குக்கீ அமைப்புகள்",
         showHideDetails: "விவரங்களைக் காட்டு",

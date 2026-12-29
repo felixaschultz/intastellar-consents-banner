@@ -117,7 +117,7 @@ function buildSettingsSuffix(meta) {
 }
 
 function parseExistingLocaleFile(content) {
-    const bannerExpr = content.match(/bannerMessage:\s*([\s\S]*?),\s*\n\s*settingsMessage:/)?.[1]?.trim();
+    const bannerExpr = content.match(/bannerMessage:\s*([\s\S]*?),\s*\n\s*(?:consentModeNotice|tcf|settingsMessage):/)?.[1]?.trim();
     const settingsMessageExpr = content.match(/settingsMessage:\s*([\s\S]*?),\s*\n\s*settingsMessageSuffix:/)?.[1]?.trim();
     const settingsSuffixExpr = content.match(/settingsMessageSuffix:\s*([\s\S]*?),\s*\n\s*categories:/)?.[1]?.trim();
     if (!bannerExpr || !settingsMessageExpr || !settingsSuffixExpr) {
@@ -145,6 +145,8 @@ function buildLocaleFile(meta, bannerExpr, settingsMessageExpr, settingsSuffixEx
         settingsLabel: ${jsString(meta.settingsLabel)},
         policyLinkLabel: ${jsString(meta.policyLinkLabel)},
         bannerMessage: ${bannerExpr},
+        consentModeNotice: ${jsString(meta.consentModeNotice || "")},
+        tcf: ${JSON.stringify(meta.tcf || {}, null, 4).replace(/\n/g, "\n        ")},
         settingsMessage: ${settingsMessageExpr},
         settingsMessageSuffix: ${settingsSuffixExpr},
         categories: categories

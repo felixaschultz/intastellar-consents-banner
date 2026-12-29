@@ -37,6 +37,17 @@
         settingsLabel: "Setări",
         policyLinkLabel: "Politica noastră de confidențialitate și cookie-uri",
         bannerMessage: "Acceptând toate cookie-urile, susțineți " + document.domain + " în dezvoltarea unei soluții mai bune pentru dvs.</p><p>Alegeți dacă doriți să permiteți doar cookie-urile necesare sau să permiteți toate cookie-urile.",
+        consentModeNotice: "Folosim modul de consimțământ Google (avansat). Înainte de a vă da consimțământul, și chiar dacă refuzați, etichetele Google de pe acest site continuă să trimită către Google ping-uri fără cookie-uri (de exemplu, că a fost vizualizată o pagină), fără a plasa sau citi cookie-uri pe dispozitivul dumneavoastră.",
+        tcf: {
+            "tcfNoticeIntro": "Cu consimțământul dumneavoastră, {partners} stocăm și/sau accesăm informații pe un dispozitiv, cum ar fi cookie-uri, și prelucrăm date cu caracter personal, cum ar fi identificatori unici și informații standard trimise de un dispozitiv, pentru:",
+            "tcfNoticePartners": "noi și partenerii noștri",
+            "tcfNoticePartnersCount": "noi și cei {count} parteneri ai noștri",
+            "tcfNoticeChoices": "Unii parteneri se bazează pe interesul legitim în locul consimțământului — vă puteți opune acestui lucru și puteți alege pentru fiecare scop și fiecare partener în „{details}” › „{ads}”. Vă puteți modifica sau retrage alegerile în orice moment prin pictograma setărilor de confidențialitate; acestea se aplică doar acestui site.",
+            "tcfNoticeVendorList": "Vedeți partenerii noștri",
+            "tcfNoticeVendorListCount": "Vedeți cei {count} parteneri ai noștri",
+            "tcfTabAds": "Setări pentru reclame",
+            "tcfTabCookies": "Cookie-uri"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Dețineți controlul</h3>"
             + "<p>Noi și partenerii noștri de încredere folosim tehnologii, precum cookie-urile, pentru a colecta informații în diverse scopuri, printre care:</p>"
             + "<ol>"

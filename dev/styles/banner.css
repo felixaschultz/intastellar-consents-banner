@@ -554,7 +554,9 @@ inta-consents-banner button {
     scroll-snap-stop: normal;
 }
 
-.intastellarCookieConstents__content article:not(.intCookieSetting__form):not(.intReadMore):not(.intaCookieListOverview) {
+/* The banner's text | buttons wrapper (a div in the shared markup; was an article). Only the
+   direct child: a grid on every div would also split the TCF notice and details panels. */
+.intastellarCookieConstents__content > :is(article, div):not(.intCookieSetting__form):not(.intReadMore):not(.intaCookieListOverview) {
     display: grid;
     grid-template-columns: 345px 1fr;
 }
@@ -1532,7 +1534,7 @@ input:focus+.intCheckmarkSliderContainer .checkmark {
         padding: 10px;
     }
 
-    .intastellarCookieConstents__content article:not(.intCookieSetting__form):not(.intReadMore):not(.intaCookieListOverview) {
+    .intastellarCookieConstents__content > :is(article, div):not(.intCookieSetting__form):not(.intReadMore):not(.intaCookieListOverview) {
         display: block;
     }
 

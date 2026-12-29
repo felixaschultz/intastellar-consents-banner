@@ -37,6 +37,17 @@
         settingsLabel: "Beállítások",
         policyLinkLabel: "Adatvédelmi és cookie-szabályzatunk",
         bannerMessage: "Az összes cookie elfogadásával támogatja " + document.domain + " abban, hogy jobb megoldást fejlesszen az Ön számára.</p><p>Válassza ki, hogy csak a szükséges cookie-kat szeretné engedélyezni, vagy az összes cookie-t.",
+        consentModeNotice: "A Google hozzájárulási módját (speciális) használjuk. Mielőtt hozzájárulását adná, és akkor is, ha elutasítja, a webhelyen lévő Google-címkék továbbra is cookie nélküli pingeket küldenek a Google-nak (pl. hogy egy oldalt megtekintettek), anélkül, hogy cookie-kat helyeznének el vagy olvasnának ki az eszközén.",
+        tcf: {
+            "tcfNoticeIntro": "Az Ön hozzájárulásával {partners} információkat tárolunk egy eszközön és/vagy hozzáférünk azokhoz, például cookie-khoz, és személyes adatokat kezelünk, például egyedi azonosítókat és az eszköz által küldött szabványos információkat, a következő célokra:",
+            "tcfNoticePartners": "mi és partnereink",
+            "tcfNoticePartnersCount": "mi és {count} partnerünk",
+            "tcfNoticeChoices": "Egyes partnerek hozzájárulás helyett jogos érdekre támaszkodnak — ez ellen tiltakozhat, és célonként és partnerenként választhat a „{details}” › „{ads}” részben. Választásait bármikor módosíthatja vagy visszavonhatja az adatvédelmi beállítások ikonján keresztül; ezek csak erre a webhelyre vonatkoznak.",
+            "tcfNoticeVendorList": "Partnereink megtekintése",
+            "tcfNoticeVendorListCount": "{count} partnerünk megtekintése",
+            "tcfTabAds": "Hirdetési beállítások",
+            "tcfTabCookies": "Cookie-k"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Ön irányítja</h3>"
             + "<p>Mi és megbízható partnereink olyan technológiákat használunk, mint a cookie-k, hogy különböző célokra információkat gyűjtsünk, többek között:</p>"
             + "<ol>"

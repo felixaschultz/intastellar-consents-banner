@@ -37,6 +37,17 @@
         settingsLabel: "Instellings",
         policyLinkLabel: "Ons Privaatheids- en koekiebeleid",
         bannerMessage: "Deur alle koekies te aanvaar, ondersteun u " + document.domain + " in die ontwikkeling van 'n beter oplossing vir u.</p><p>Kies of u slegs die nodige koekies wil toelaat of of u alle koekies wil toelaat.",
+        consentModeNotice: "Ons gebruik Google se toestemmingsmodus (gevorderd). Voordat jy toestemming gee, en selfs as jy weier, stuur Google-etikette op hierdie webwerf steeds koekievrye pings na Google (byvoorbeeld dat 'n bladsy besigtig is), sonder om koekies op jou toestel te stel of te lees.",
+        tcf: {
+            "tcfNoticeIntro": "Met jou toestemming stoor {partners} inligting op 'n toestel en/of kry toegang daartoe, soos koekies, en verwerk persoonlike data, soos unieke identifiseerders en standaardinligting wat deur 'n toestel gestuur word, vir:",
+            "tcfNoticePartners": "ons en ons vennote",
+            "tcfNoticePartnersCount": "ons en ons {count} vennote",
+            "tcfNoticeChoices": "Sommige vennote steun op regmatige belang in plaas van toestemming — jy kan daarteen beswaar maak en per doel en per vennoot kies onder “{details}” › “{ads}”. Jy kan jou keuses enige tyd verander of terugtrek via die ikoon vir privaatheidsinstellings; hulle geld slegs vir hierdie webwerf.",
+            "tcfNoticeVendorList": "Sien ons vennote",
+            "tcfNoticeVendorListCount": "Sien ons {count} vennote",
+            "tcfTabAds": "Advertensie-instellings",
+            "tcfTabCookies": "Koekies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Jy is in beheer</h3>"
             + "<p>Ons en ons sakevennote gebruik tegnologieë, insluitend koekies, om inligting oor jou vir verskillende doeleindes in te samel, insluitend:</p>"
             + "<ol>"

@@ -37,6 +37,17 @@
         settingsLabel: "Settings",
         policyLinkLabel: "Il-Politika tagħna dwar il-Privatezza u l-Cookies",
         bannerMessage: "Billi taċċetta l-cookies kollha, qed tappoġġa lil " + document.domain + " fl-iżvilupp ta' soluzzjoni aħjar għalik.</p><p>Agħżel jekk tridx tippermetti biss il-cookies meħtieġa jew tippermetti l-cookies kollha.",
+        consentModeNotice: "Nużaw il-Modalità ta' Kunsens ta' Google (avvanzata). Qabel ma tagħti l-kunsens tiegħek, u anke jekk tirrifjuta, it-tags ta' Google fuq dan is-sit web xorta jibagħtu pings mingħajr cookies lil Google (pereżempju, li paġna ġiet ikkonsultata), mingħajr ma jissettjaw jew jaqraw cookies fuq it-tagħmir tiegħek.",
+        tcf: {
+            "tcfNoticeIntro": "Bil-kunsens tiegħek, {partners} naħżnu u/jew naċċessaw informazzjoni fuq apparat, bħal cookies, u nipproċessaw data personali, bħal identifikaturi uniċi u informazzjoni standard mibgħuta minn apparat, għal:",
+            "tcfNoticePartners": "aħna u l-imsieħba tagħna",
+            "tcfNoticePartnersCount": "aħna u l-{count} imsieħeb tagħna",
+            "tcfNoticeChoices": "Xi msieħba jibbażaw ruħhom fuq interess leġittimu minflok kunsens — tista' toġġezzjona għal dan u tagħżel skont l-iskop u skont l-imsieħeb taħt “{details}” › “{ads}”. Tista' tibdel jew tirtira l-għażliet tiegħek fi kwalunkwe ħin permezz tal-ikona tas-settings tal-privatezza; japplikaw biss għal dan is-sit web.",
+            "tcfNoticeVendorList": "Ara l-imsieħba tagħna",
+            "tcfNoticeVendorListCount": "Ara l-{count} imsieħeb tagħna",
+            "tcfTabAds": "Settings tar-reklami",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Int fil-kontroll</h3>"
             + "<p>Aħna u s-sħab affidabbli tagħna nużaw teknoloġiji, bħal cookies, biex niġbru informazzjoni għal skopijiet varji, fosthom:</p>"
             + "<ol>"

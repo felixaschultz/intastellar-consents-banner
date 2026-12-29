@@ -37,6 +37,17 @@
         settingsLabel: "Impostazioni",
         policyLinkLabel: "La nostra politica sulla privacy e sui cookie",
         bannerMessage: "Accettando tutti i cookie, supporti " + document.domain + " nello sviluppo di una soluzione migliore per te.</p><p>Scegli se vuoi consentire solo i cookie necessari o se vuoi consentire tutti i cookie.",
+        consentModeNotice: "Utilizziamo la modalità di consenso di Google (avanzata). Prima che tu dia il consenso, e anche se lo rifiuti, i tag Google di questo sito continuano a inviare a Google ping senza cookie (ad esempio, che una pagina è stata visualizzata), senza installare o leggere cookie sul tuo dispositivo.",
+        tcf: {
+            "tcfNoticeIntro": "Con il tuo consenso, {partners} archiviamo e/o accediamo a informazioni su un dispositivo, come i cookie, e trattiamo dati personali, come identificatori univoci e informazioni standard inviate da un dispositivo, per:",
+            "tcfNoticePartners": "noi e i nostri partner",
+            "tcfNoticePartnersCount": "noi e i nostri {count} partner",
+            "tcfNoticeChoices": "Alcuni partner si basano sul legittimo interesse anziché sul consenso: puoi opporti e scegliere per finalità e per partner in «{details}» › «{ads}». Puoi modificare o revocare le tue scelte in qualsiasi momento tramite l'icona delle impostazioni sulla privacy; si applicano solo a questo sito.",
+            "tcfNoticeVendorList": "Vedi i nostri partner",
+            "tcfNoticeVendorListCount": "Vedi i nostri {count} partner",
+            "tcfTabAds": "Impostazioni pubblicitarie",
+            "tcfTabCookies": "Cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Sei al comando</h3>"
             + "<p>Noi e i nostri partner commerciali utilizziamo tecnologie, tra cui i cookie, per raccogliere informazioni su di te per vari scopi, tra cui:</p>"
             + "<ol>"

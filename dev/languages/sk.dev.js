@@ -37,6 +37,17 @@
         settingsLabel: "Nastavenia",
         policyLinkLabel: "Naše zásady ochrany osobných údajov a cookies",
         bannerMessage: "Prijatím všetkých súborov cookie podporujete " + document.domain + " pri vývoji lepšieho riešenia pre vás.</p><p>Vyberte, či chcete povoliť iba nevyhnutné súbory cookie, alebo povoliť všetky súbory cookie.",
+        consentModeNotice: "Používame režim súhlasu Google (pokročilý). Pred udelením súhlasu, a aj keď ho odmietnete, značky Google na tejto webovej stránke naďalej odosielajú spoločnosti Google pingy bez súborov cookie (napr. že bola zobrazená stránka), bez ukladania alebo čítania súborov cookie vo vašom zariadení.",
+        tcf: {
+            "tcfNoticeIntro": "S vaším súhlasom {partners} ukladáme informácie do zariadenia a/alebo k nim pristupujeme, napríklad súbory cookie, a spracúvame osobné údaje, napríklad jedinečné identifikátory a štandardné informácie odosielané zariadením, na tieto účely:",
+            "tcfNoticePartners": "my a naši partneri",
+            "tcfNoticePartnersCount": "my a naši partneri ({count})",
+            "tcfNoticeChoices": "Niektorí partneri sa namiesto súhlasu opierajú o oprávnený záujem — môžete proti tomu namietať a vybrať pre každý účel a každého partnera v časti „{details}“ › „{ads}“. Svoje voľby môžete kedykoľvek zmeniť alebo odvolať pomocou ikony nastavení súkromia; platia len pre túto webovú stránku.",
+            "tcfNoticeVendorList": "Zobraziť našich partnerov",
+            "tcfNoticeVendorListCount": "Zobraziť našich partnerov ({count})",
+            "tcfTabAds": "Nastavenia reklám",
+            "tcfTabCookies": "Súbory cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Máte to pod kontrolou</h3>"
             + "<p>My aj naši dôveryhodní partneri používame technológie, ako sú súbory cookie, na zhromažďovanie informácií na rôzne účely, okrem iného:</p>"
             + "<ol>"

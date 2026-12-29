@@ -37,6 +37,17 @@
         settingsLabel: "Nustatymai",
         policyLinkLabel: "Mūsų privatumo ir slapukų politika",
         bannerMessage: "Priimdami visus slapukus, jūs padedate " + document.domain + " sukurti geresnį sprendimą jums.</p><p>Pasirinkite, ar norite leisti tik būtinus slapukus, ar leisti visus slapukus.",
+        consentModeNotice: "Naudojame Google sutikimo režimą (išplėstinį). Prieš jums duodant sutikimą, ir net jei atsisakote, šios svetainės Google žymos vis tiek siunčia Google užklausas be slapukų (pvz., kad puslapis buvo peržiūrėtas), nenustatydamos ir neskaitydamos slapukų jūsų įrenginyje.",
+        tcf: {
+            "tcfNoticeIntro": "Jums sutikus, {partners} saugome ir (arba) pasiekiame informaciją įrenginyje, pvz., slapukus, ir tvarkome asmens duomenis, pvz., unikalius identifikatorius ir standartinę įrenginio siunčiamą informaciją, šiais tikslais:",
+            "tcfNoticePartners": "mes ir mūsų partneriai",
+            "tcfNoticePartnersCount": "mes ir mūsų partneriai ({count})",
+            "tcfNoticeChoices": "Kai kurie partneriai vietoj sutikimo remiasi teisėtu interesu — galite tam prieštarauti ir pasirinkti pagal tikslą ir pagal partnerį skiltyje „{details}“ › „{ads}“. Savo pasirinkimus bet kada galite pakeisti arba atšaukti per privatumo nustatymų piktogramą; jie taikomi tik šiai svetainei.",
+            "tcfNoticeVendorList": "Peržiūrėti mūsų partnerius",
+            "tcfNoticeVendorListCount": "Peržiūrėti mūsų partnerius ({count})",
+            "tcfTabAds": "Reklamos nustatymai",
+            "tcfTabCookies": "Slapukai"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Jūs turite kontrolę</h3>"
             + "<p>Mes ir mūsų patikimi partneriai naudojame technologijas, tokias kaip slapukai, informacijai rinkti įvairiais tikslais, įskaitant:</p>"
             + "<ol>"

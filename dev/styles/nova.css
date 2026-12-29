@@ -651,6 +651,27 @@ intastellarconsents .intastellarCCPAContainer {
     margin: 4px 0 14px;
 }
 
+/* Legitimate interest — placed inside .intCookieSetting__form (under the
+   last category toggle) for nova only; see intaBuildCmpSettingsFooterHtml. */
+.intCookieSetting__form > #inta-legitimate-interest {
+    margin: 14px 0 0;
+}
+
+.intCookieSetting__form > #inta-legitimate-interest > h3 {
+    margin: 0;
+    color: var(--inta-nova-panel-fg);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+}
+
+.intCookieSetting__form > #inta-legitimate-interest > p {
+    margin: 6px 0 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--inta-nova-panel-muted);
+}
+
 /* ── Category details accordion (intReadMore) — description + per-category
    cookie list, directly below the toggle list above. ──────────────────── */
 

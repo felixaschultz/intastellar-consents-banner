@@ -37,6 +37,17 @@
         settingsLabel: "Ayarlar",
         policyLinkLabel: "Gizlilik ve Çerez Politikamız",
         bannerMessage: "Tüm çerezleri kabul ederek " + document.domain + " için daha iyi bir çözüm geliştirmesine destek olursunuz.</p><p>Yalnızca gerekli çerezlere mi yoksa tüm çerezlere mi izin vermek istediğinizi seçin.",
+        consentModeNotice: "Google İzin Modu'nu (gelişmiş) kullanıyoruz. Siz izin vermeden önce ve reddetseniz bile, bu web sitesindeki Google etiketleri Google'a çerezsiz ping'ler göndermeye devam eder (örneğin bir sayfanın görüntülendiği bilgisi), ancak cihazınızda çerez ayarlamaz veya okumaz.",
+        tcf: {
+            "tcfNoticeIntro": "İzninizle {partners} bir cihazda çerezler gibi bilgileri depolar ve/veya bunlara erişir, benzersiz tanımlayıcılar ve bir cihaz tarafından gönderilen standart bilgiler gibi kişisel verileri şu amaçlarla işleriz:",
+            "tcfNoticePartners": "biz ve iş ortaklarımız",
+            "tcfNoticePartnersCount": "biz ve {count} iş ortağımız",
+            "tcfNoticeChoices": "Bazı iş ortakları izin yerine meşru menfaate dayanır — buna itiraz edebilir ve “{details}” › “{ads}” bölümünde amaç ve iş ortağı bazında seçim yapabilirsiniz. Seçimlerinizi gizlilik ayarları simgesi aracılığıyla istediğiniz zaman değiştirebilir veya geri çekebilirsiniz; seçimleriniz yalnızca bu web sitesi için geçerlidir.",
+            "tcfNoticeVendorList": "İş ortaklarımızı görün",
+            "tcfNoticeVendorListCount": "{count} iş ortağımızı görün",
+            "tcfTabAds": "Reklam ayarları",
+            "tcfTabCookies": "Çerezler"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Kontrol sizde</h3>"
             + "<p>Biz ve güvenilir ortaklarımız, çeşitli amaçlarla bilgi toplamak için çerezler gibi teknolojiler kullanıyoruz, bunlar arasında:</p>"
             + "<ol>"

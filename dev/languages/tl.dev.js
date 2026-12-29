@@ -37,6 +37,17 @@
         settingsLabel: "Mga Setting",
         policyLinkLabel: "Aming Patakaran sa Privacy at Cookie",
         bannerMessage: "Sa pagtanggap ng lahat ng cookies, sinusuportahan mo ang " + document.domain + " sa pagbuo ng mas mahusay na solusyon para sa iyo.</p><p>Piliin kung nais mo lang payagan ang mga kinakailangang cookies o payagan ang lahat ng cookies.",
+        consentModeNotice: "Gumagamit kami ng Google Consent Mode (advanced). Bago ka magbigay ng pahintulot, at kahit tumanggi ka, nagpapadala pa rin ang mga Google tag sa website na ito ng mga ping na walang cookie sa Google (halimbawa, na may pahinang tiningnan), nang hindi naglalagay o nagbabasa ng cookies sa iyong device.",
+        tcf: {
+            "tcfNoticeIntro": "Sa iyong pahintulot, {partners} ay nag-iimbak at/o nag-a-access ng impormasyon sa isang device, gaya ng cookies, at nagpoproseso ng personal na data, gaya ng mga natatanging identifier at karaniwang impormasyong ipinapadala ng isang device, para sa:",
+            "tcfNoticePartners": "kami at ang aming mga partner",
+            "tcfNoticePartnersCount": "kami at ang aming {count} partner",
+            "tcfNoticeChoices": "Ang ilang partner ay umaasa sa lehitimong interes sa halip na pahintulot — maaari kang tumutol dito at pumili ayon sa layunin at ayon sa partner sa “{details}” › “{ads}”. Maaari mong baguhin o bawiin ang iyong mga pinili anumang oras sa pamamagitan ng icon ng mga setting ng privacy; nalalapat lamang ang mga ito sa website na ito.",
+            "tcfNoticeVendorList": "Tingnan ang aming mga partner",
+            "tcfNoticeVendorListCount": "Tingnan ang aming {count} partner",
+            "tcfTabAds": "Mga setting ng ad",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Ikaw ang may kontrol</h3>"
             + "<p>Kami at ang aming mga pinagkakatiwalaang kasosyo ay gumagamit ng mga teknolohiya, tulad ng cookies, upang mangalap ng impormasyon para sa iba't ibang layunin, kabilang ang:</p>"
             + "<ol>"

@@ -37,6 +37,17 @@
         settingsLabel: "Pengaturan",
         policyLinkLabel: "Kebijakan Privasi dan Cookie Kami",
         bannerMessage: "Dengan menerima semua cookie, Anda mendukung " + document.domain + " dalam mengembangkan solusi yang lebih baik untuk Anda.</p><p>Pilih apakah Anda hanya ingin mengizinkan cookie yang penting atau mengizinkan semua cookie.",
+        consentModeNotice: "Kami menggunakan Mode Izin Google (lanjutan). Sebelum Anda memberikan persetujuan, dan bahkan jika Anda menolak, tag Google di situs web ini tetap mengirimkan ping tanpa cookie ke Google (misalnya, bahwa sebuah halaman telah dilihat), tanpa menyetel atau membaca cookie di perangkat Anda.",
+        tcf: {
+            "tcfNoticeIntro": "Dengan persetujuan Anda, {partners} menyimpan dan/atau mengakses informasi pada perangkat, seperti cookie, dan memproses data pribadi, seperti pengenal unik dan informasi standar yang dikirim oleh perangkat, untuk:",
+            "tcfNoticePartners": "kami dan mitra kami",
+            "tcfNoticePartnersCount": "kami dan {count} mitra kami",
+            "tcfNoticeChoices": "Beberapa mitra mengandalkan kepentingan sah alih-alih persetujuan — Anda dapat menolaknya dan memilih per tujuan dan per mitra di “{details}” › “{ads}”. Anda dapat mengubah atau menarik pilihan Anda kapan saja melalui ikon pengaturan privasi; pilihan tersebut hanya berlaku untuk situs web ini.",
+            "tcfNoticeVendorList": "Lihat mitra kami",
+            "tcfNoticeVendorListCount": "Lihat {count} mitra kami",
+            "tcfTabAds": "Pengaturan iklan",
+            "tcfTabCookies": "Cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Anda memegang kendali</h3>"
             + "<p>Kami dan mitra tepercaya kami menggunakan teknologi, seperti cookie, untuk mengumpulkan informasi untuk berbagai tujuan, termasuk:</p>"
             + "<ol>"

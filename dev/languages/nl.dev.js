@@ -37,6 +37,17 @@
         settingsLabel: "Instellingen",
         policyLinkLabel: "Ons privacy- en cookiebeleid",
         bannerMessage: "Door alle cookies te accepteren, ondersteunt u " + document.domain + " bij het ontwikkelen van een betere oplossing voor u.</p><p>Kies of u alleen de noodzakelijke cookies wilt toestaan of dat u alle cookies wilt toestaan.",
+        consentModeNotice: "Wij gebruiken Google Consent Mode (geavanceerd). Voordat je toestemming geeft, en ook als je weigert, sturen Google-tags op deze website nog steeds cookieloze pings naar Google (bijvoorbeeld dat een pagina is bekeken), zonder cookies op je apparaat te plaatsen of uit te lezen.",
+        tcf: {
+            "tcfNoticeIntro": "Met je toestemming slaan {partners} informatie op een apparaat op en/of openen we deze, zoals cookies, en verwerken we persoonsgegevens, zoals unieke identificatoren en standaardinformatie die door een apparaat wordt verzonden, voor:",
+            "tcfNoticePartners": "wij en onze partners",
+            "tcfNoticePartnersCount": "wij en onze {count} partners",
+            "tcfNoticeChoices": "Sommige partners baseren zich op gerechtvaardigd belang in plaats van toestemming — je kunt daartegen bezwaar maken en per doel en per partner kiezen onder ‘{details}’ › ‘{ads}’. Je kunt je keuzes op elk moment wijzigen of intrekken via het pictogram voor privacyinstellingen; ze gelden alleen voor deze website.",
+            "tcfNoticeVendorList": "Bekijk onze partners",
+            "tcfNoticeVendorListCount": "Bekijk onze {count} partners",
+            "tcfTabAds": "Advertentie-instellingen",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">U bent in controle</h3>"
             + "<p>Wij en onze zakenpartners gebruiken technologieën, waaronder cookies, om informatie over u te verzamelen voor verschillende doeleinden, waaronder:</p>"
             + "<ol>"

@@ -37,6 +37,17 @@
         settingsLabel: "Paramètres",
         policyLinkLabel: "Notre politique de confidentialité et de cookies",
         bannerMessage: "En acceptant tous les cookies, vous soutenez " + document.domain + " dans le développement d'une meilleure solution pour vous.</p><p>Sélectionnez si vous souhaitez autoriser uniquement les cookies nécessaires ou si vous souhaitez autoriser tous les cookies.",
+        consentModeNotice: "Nous utilisons le mode de consentement Google (avancé). Avant que vous ne donniez votre consentement, et même si vous refusez, les balises Google de ce site continuent d'envoyer à Google des pings sans cookies (par exemple, qu'une page a été consultée), sans déposer ni lire de cookies sur votre appareil.",
+        tcf: {
+            "tcfNoticeIntro": "Avec votre consentement, {partners} stockons et/ou accédons à des informations sur un appareil, telles que des cookies, et traitons des données personnelles, telles que des identifiants uniques et des informations standard envoyées par un appareil, pour :",
+            "tcfNoticePartners": "nous et nos partenaires",
+            "tcfNoticePartnersCount": "nous et nos {count} partenaires",
+            "tcfNoticeChoices": "Certains partenaires s'appuient sur l'intérêt légitime plutôt que sur le consentement — vous pouvez vous y opposer et choisir par finalité et par partenaire sous « {details} » › « {ads} ». Vous pouvez modifier ou retirer vos choix à tout moment via l'icône des paramètres de confidentialité ; ils s'appliquent uniquement à ce site.",
+            "tcfNoticeVendorList": "Voir nos partenaires",
+            "tcfNoticeVendorListCount": "Voir nos {count} partenaires",
+            "tcfTabAds": "Paramètres publicitaires",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Vous êtes aux commandes</h3>"
             + "<p>Nous et nos partenaires commerciaux utilisons des technologies, y compris des cookies, pour collecter des informations vous concernant à diverses fins, notamment:</p>"
             + "<ol>"

@@ -37,6 +37,17 @@
         settingsLabel: "Socruithe",
         policyLinkLabel: "Ár mBeartas Príobháideachais agus Fianán",
         bannerMessage: "Trí gach fianán a ghlacadh, tacaíonn tú le " + document.domain + " i bhforbairt réiteach níos fearr duitse.</p><p>Roghnaigh ar mhaith leat na fianáin riachtanacha amháin a cheadú nó gach fianán a cheadú.",
+        consentModeNotice: "Úsáidimid Mód Toilithe Google (casta). Sula dtugann tú toiliú, agus fiú má dhiúltaíonn tú, seolann clibeanna Google ar an suíomh gréasáin seo pinganna gan fianáin chuig Google fós (mar shampla, gur breathnaíodh ar leathanach), gan fianáin a shocrú ná a léamh ar do ghléas.",
+        tcf: {
+            "tcfNoticeIntro": "Le do thoiliú, stórálann {partners} faisnéis ar ghléas agus/nó faigheann siad rochtain uirthi, amhail fianáin, agus próiseálann siad sonraí pearsanta, amhail aitheantóirí uathúla agus faisnéis chaighdeánach a sheolann gléas, chun na gcríoch seo:",
+            "tcfNoticePartners": "muid féin agus ár gcomhpháirtithe",
+            "tcfNoticePartnersCount": "muid féin agus ár {count} comhpháirtí",
+            "tcfNoticeChoices": "Bíonn roinnt comhpháirtithe ag brath ar leas dlisteanach in ionad toilithe — is féidir leat agóid a dhéanamh i gcoinne sin agus roghnú de réir cuspóra agus de réir comhpháirtí faoi “{details}” › “{ads}”. Is féidir leat do roghanna a athrú nó a tharraingt siar ag am ar bith tríd an deilbhín socruithe príobháideachais; ní bhaineann siad ach leis an suíomh gréasáin seo.",
+            "tcfNoticeVendorList": "Féach ar ár gcomhpháirtithe",
+            "tcfNoticeVendorListCount": "Féach ar ár {count} comhpháirtí",
+            "tcfTabAds": "Socruithe fógraí",
+            "tcfTabCookies": "Fianáin"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Tá an smacht agatsa</h3>"
             + "<p>Úsáidimid féin agus ár gcomhpháirtithe iontaofa teicneolaíochtaí, mar fhianáin, chun faisnéis a bhailiú chun críocha éagsúla, ina measc:</p>"
             + "<ol>"

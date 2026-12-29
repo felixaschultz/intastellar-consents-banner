@@ -37,6 +37,17 @@
         settingsLabel: "设置",
         policyLinkLabel: "我们的隐私和 Cookie 政策",
         bannerMessage: "通过接受所有cookie，您支持" + document.domain + "为您开发更好的解决方案。</p><p>选择是否只允许必要的cookie或允许所有cookie。",
+        consentModeNotice: "我们使用 Google 同意模式（高级）。在您同意之前，即使您拒绝，本网站上的 Google 代码仍会向 Google 发送无 Cookie 的 ping（例如某个页面已被浏览），但不会在您的设备上设置或读取 Cookie。",
+        tcf: {
+            "tcfNoticeIntro": "在征得您同意后，{partners}会在设备上存储和/或访问信息（例如 Cookie），并处理个人数据（例如唯一标识符和设备发送的标准信息），用于：",
+            "tcfNoticePartners": "我们和我们的合作伙伴",
+            "tcfNoticePartnersCount": "我们和我们的 {count} 个合作伙伴",
+            "tcfNoticeChoices": "部分合作伙伴依据正当利益而非同意处理数据——您可以对此提出反对，并在「{details}」›「{ads}」中按目的和按合作伙伴进行选择。您可以随时通过隐私设置图标更改或撤回您的选择；这些选择仅适用于本网站。",
+            "tcfNoticeVendorList": "查看我们的合作伙伴",
+            "tcfNoticeVendorListCount": "查看我们的 {count} 个合作伙伴",
+            "tcfTabAds": "广告设置",
+            "tcfTabCookies": "Cookie"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">你掌控一切</h3>"
             + "<p>我们和我们的商业伙伴使用技术，包括 cookies，收集关于您的信息用于各种目的，包括：</p>"
             + "<ol>"

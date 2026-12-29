@@ -37,6 +37,17 @@
         settingsLabel: "Configurações",
         policyLinkLabel: "Nossa política de privacidade e cookies",
         bannerMessage: "Ao aceitar todos os cookies, você apoia " + document.domain + " no desenvolvimento de uma solução melhor para você.</p><p>Escolha se deseja permitir apenas os cookies necessários ou se deseja permitir todos os cookies.",
+        consentModeNotice: "Utilizamos o modo de consentimento do Google (avançado). Antes de dar o seu consentimento, e mesmo que recuse, as tags do Google neste site continuam a enviar pings sem cookies para o Google (por exemplo, que uma página foi visualizada), sem definir ou ler cookies no seu dispositivo.",
+        tcf: {
+            "tcfNoticeIntro": "Com o seu consentimento, {partners} armazenamos e/ou acedemos a informações num dispositivo, como cookies, e tratamos dados pessoais, como identificadores únicos e informações padrão enviadas por um dispositivo, para:",
+            "tcfNoticePartners": "nós e os nossos parceiros",
+            "tcfNoticePartnersCount": "nós e os nossos {count} parceiros",
+            "tcfNoticeChoices": "Alguns parceiros baseiam-se no interesse legítimo em vez do consentimento — pode opor-se a isso e escolher por finalidade e por parceiro em «{details}» › «{ads}». Pode alterar ou retirar as suas escolhas a qualquer momento através do ícone das definições de privacidade; aplicam-se apenas a este website.",
+            "tcfNoticeVendorList": "Ver os nossos parceiros",
+            "tcfNoticeVendorListCount": "Ver os nossos {count} parceiros",
+            "tcfTabAds": "Definições de anúncios",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Você está no controle</h3>"
             + "<p>Nós e nossos parceiros comerciais usamos tecnologias, incluindo cookies, para coletar informações sobre você para diversos fins, incluindo:</p>"
             + "<ol>"

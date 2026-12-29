@@ -37,6 +37,17 @@
         settingsLabel: "Inställningar",
         policyLinkLabel: "Vår integritets- och cookiepolicy",
         bannerMessage: "Genom att acceptera alla cookies stöder du " + document.domain + " i att utveckla en bättre lösning för dig.</p><p>Välj om du vill tillåta endast nödvändiga cookies eller om du vill tillåta alla cookies.",
+        consentModeNotice: "Vi använder Google Consent Mode (avancerat). Innan du ger ditt samtycke, och även om du avböjer, skickar Google-taggar på denna webbplats fortfarande cookiefria pingar till Google (t.ex. att en sida visades), utan att sätta eller läsa cookies på din enhet.",
+        tcf: {
+            "tcfNoticeIntro": "Med ditt samtycke lagrar och/eller får {partners} åtkomst till information på en enhet, till exempel cookies, och behandlar personuppgifter, till exempel unika identifierare och standardinformation som skickas av en enhet, för:",
+            "tcfNoticePartners": "vi och våra partner",
+            "tcfNoticePartnersCount": "vi och våra {count} partner",
+            "tcfNoticeChoices": "Vissa partner använder berättigat intresse i stället för samtycke — du kan invända mot det och välja per ändamål och per partner under ”{details}” › ”{ads}”. Du kan när som helst ändra eller återkalla dina val via ikonen för integritetsinställningar; de gäller endast denna webbplats.",
+            "tcfNoticeVendorList": "Se våra partner",
+            "tcfNoticeVendorListCount": "Se våra {count} partner",
+            "tcfTabAds": "Annonsinställningar",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Du har kontrollen</h3>"
             + "<p>Vi och våra affärspartners använder teknik, inklusive cookies, för att samla in information om dig för olika ändamål, inklusive:</p>"
             + "<ol>"

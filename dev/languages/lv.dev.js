@@ -37,6 +37,17 @@
         settingsLabel: "Iestatījumi",
         policyLinkLabel: "Mūsu privātuma un sīkfailu politika",
         bannerMessage: "Pieņemot visus sīkfailus, jūs atbalstāt " + document.domain + " labāka risinājuma izstrādē jums.</p><p>Izvēlieties, vai vēlaties atļaut tikai nepieciešamos sīkfailus, vai atļaut visus sīkfailus.",
+        consentModeNotice: "Mēs izmantojam Google piekrišanas režīmu (paplašināto). Pirms jūs sniedzat piekrišanu, un arī tad, ja atsakāties, Google tagi šajā vietnē joprojām nosūta Google pingus bez sīkfailiem (piemēram, ka lapa tika skatīta), neiestatot un nenolasot sīkfailus jūsu ierīcē.",
+        tcf: {
+            "tcfNoticeIntro": "Ar jūsu piekrišanu {partners} glabājam informāciju ierīcē un/vai piekļūstam tai, piemēram, sīkfailus, un apstrādājam personas datus, piemēram, unikālus identifikatorus un ierīces nosūtītu standarta informāciju, šādiem nolūkiem:",
+            "tcfNoticePartners": "mēs un mūsu partneri",
+            "tcfNoticePartnersCount": "mēs un mūsu partneri ({count})",
+            "tcfNoticeChoices": "Daži partneri piekrišanas vietā balstās uz leģitīmām interesēm — jūs varat iebilst pret to un izvēlēties katram nolūkam un katram partnerim sadaļā “{details}” › “{ads}”. Savas izvēles varat jebkurā laikā mainīt vai atsaukt, izmantojot privātuma iestatījumu ikonu; tās attiecas tikai uz šo vietni.",
+            "tcfNoticeVendorList": "Skatīt mūsu partnerus",
+            "tcfNoticeVendorListCount": "Skatīt mūsu partnerus ({count})",
+            "tcfTabAds": "Reklāmu iestatījumi",
+            "tcfTabCookies": "Sīkfaili"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Jums ir kontrole</h3>"
             + "<p>Mēs un mūsu uzticamie partneri izmantojam tehnoloģijas, piemēram, sīkfailus, lai vāktu informāciju dažādiem nolūkiem, tostarp:</p>"
             + "<ol>"

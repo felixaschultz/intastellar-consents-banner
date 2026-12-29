@@ -37,6 +37,17 @@
         settingsLabel: "Innstillinger",
         policyLinkLabel: "Vår personvern- og informasjonskapsler",
         bannerMessage: "Ved å akseptere alle informasjonskapsler støtter du " + document.domain + " i å utvikle en bedre løsning for deg.</p><p>Velg om du vil tillate bare nødvendige informasjonskapsler eller om du vil tillate alle informasjonskapsler.",
+        consentModeNotice: "Vi bruker Google Consent Mode (avansert). Før du gir samtykke, og også hvis du avslår, sender Google-tagger på dette nettstedet fortsatt informasjonskapselfrie pinger til Google (f.eks. at en side ble vist), uten å lagre eller lese informasjonskapsler på enheten din.",
+        tcf: {
+            "tcfNoticeIntro": "Med ditt samtykke lagrer og/eller får {partners} tilgang til informasjon på en enhet, for eksempel informasjonskapsler, og behandler personopplysninger, for eksempel unike identifikatorer og standardinformasjon sendt av en enhet, for:",
+            "tcfNoticePartners": "vi og våre partnere",
+            "tcfNoticePartnersCount": "vi og våre {count} partnere",
+            "tcfNoticeChoices": "Noen partnere bruker berettiget interesse i stedet for samtykke — du kan protestere mot det og velge per formål og per partner under «{details}» › «{ads}». Du kan når som helst endre eller trekke tilbake valgene dine via ikonet for personverninnstillinger; de gjelder bare for dette nettstedet.",
+            "tcfNoticeVendorList": "Se våre partnere",
+            "tcfNoticeVendorListCount": "Se våre {count} partnere",
+            "tcfTabAds": "Annonseinnstillinger",
+            "tcfTabCookies": "Informasjonskapsler"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Du har kontrollen</h3>"
             + "<p>Vi og våre forretningspartnere bruker teknologi, inkludert informasjonskapsler, for å samle inn informasjon om deg for ulike formål, inkludert:</p>"
             + "<ol>"

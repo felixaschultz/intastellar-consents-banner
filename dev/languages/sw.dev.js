@@ -37,6 +37,17 @@
         settingsLabel: "Mipangilio",
         policyLinkLabel: "Sera yetu ya Faragha na Vidakuzi",
         bannerMessage: "Kwa kukubali vidakuzi vyote, unamuunga mkono " + document.domain + " katika kutengeneza suluhisho bora zaidi kwa ajili yako.</p><p>Chagua kama unataka kuruhusu vidakuzi muhimu pekee au kuruhusu vidakuzi vyote.",
+        consentModeNotice: "Tunatumia Hali ya Idhini ya Google (ya hali ya juu). Kabla hujatoa idhini, na hata ukikataa, lebo za Google kwenye tovuti hii bado hutuma pings zisizo na vidakuzi kwa Google (kwa mfano, kwamba ukurasa ulitazamwa), bila kuweka au kusoma vidakuzi kwenye kifaa chako.",
+        tcf: {
+            "tcfNoticeIntro": "Kwa idhini yako, {partners} huhifadhi na/au kufikia taarifa kwenye kifaa, kama vile vidakuzi, na kuchakata data binafsi, kama vile vitambulishi vya kipekee na taarifa za kawaida zinazotumwa na kifaa, kwa madhumuni ya:",
+            "tcfNoticePartners": "sisi na washirika wetu",
+            "tcfNoticePartnersCount": "sisi na washirika wetu {count}",
+            "tcfNoticeChoices": "Baadhi ya washirika hutegemea maslahi halali badala ya idhini — unaweza kupinga hilo na kuchagua kwa kila madhumuni na kwa kila mshirika chini ya “{details}” › “{ads}”. Unaweza kubadilisha au kuondoa chaguo zako wakati wowote kupitia aikoni ya mipangilio ya faragha; zinatumika kwa tovuti hii pekee.",
+            "tcfNoticeVendorList": "Tazama washirika wetu",
+            "tcfNoticeVendorListCount": "Tazama washirika wetu {count}",
+            "tcfTabAds": "Mipangilio ya matangazo",
+            "tcfTabCookies": "Vidakuzi"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Uko na udhibiti</h3>"
             + "<p>Sisi na washirika wetu wanaoaminika tunatumia teknolojia, kama vidakuzi, kukusanya taarifa kwa madhumuni mbalimbali, ikiwa ni pamoja na:</p>"
             + "<ol>"

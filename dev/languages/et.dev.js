@@ -37,6 +37,17 @@
         settingsLabel: "Seaded",
         policyLinkLabel: "Meie privaatsus- ja küpsiste poliitika",
         bannerMessage: "Kõigi küpsiste aktsepteerimisega toetate " + document.domain + " parema lahenduse arendamist teile.</p><p>Valige, kas lubada ainult vajalikke küpsiseid või kõiki küpsiseid.",
+        consentModeNotice: "Kasutame Google'i nõusolekurežiimi (täiustatud). Enne nõusoleku andmist ja ka siis, kui keeldute, saadavad selle veebisaidi Google'i sildid Google'ile endiselt küpsisteta pinge (nt et lehte vaadati), ilma teie seadmesse küpsiseid salvestamata või neid lugemata.",
+        tcf: {
+            "tcfNoticeIntro": "Teie nõusolekul salvestame {partners} seadmesse teavet ja/või pääseme sellele juurde, näiteks küpsistele, ning töötleme isikuandmeid, näiteks unikaalseid identifikaatoreid ja seadme saadetud standardteavet, järgmistel eesmärkidel:",
+            "tcfNoticePartners": "meie ja meie partnerid",
+            "tcfNoticePartnersCount": "meie ja meie {count} partnerit",
+            "tcfNoticeChoices": "Mõned partnerid tuginevad nõusoleku asemel õigustatud huvile — saate sellele vastuväite esitada ning valida eesmärgi ja partneri kaupa jaotises „{details}“ › „{ads}“. Saate oma valikuid igal ajal privaatsusseadete ikooni kaudu muuta või tagasi võtta; need kehtivad ainult sellel veebisaidil.",
+            "tcfNoticeVendorList": "Vaata meie partnereid",
+            "tcfNoticeVendorListCount": "Vaata meie {count} partnerit",
+            "tcfTabAds": "Reklaamiseaded",
+            "tcfTabCookies": "Küpsised"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Sa oled kontrolli all</h3>"
             + "<p>Meie ja meie äripartnerid kasutame tehnoloogiaid, sealhulgas küpsiseid, et koguda teavet teie kohta erinevatel eesmärkidel, sealhulgas:</p>"
             + "<ol>"

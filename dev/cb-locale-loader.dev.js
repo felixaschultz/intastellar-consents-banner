@@ -235,17 +235,24 @@
         }
         try {
         var C = P.categories;
+        intaInjectFinePrintStyles();
         var policyLabel = P.policyLinkLabel || "Privacy and cookie policy";
         var acceptShort = P.acceptShortLabel || P.acceptLabel || "Accept";
         var wrapStart = "<div class='intastellarCookie-settings__contentConatiner'><p>";
         var wrapEnd = "</p></div>";
+        // overlay, banner, bannerV2 and premium show this longer text as their first layer
+        // (nova shows builtMessage), so the Consent Mode notice goes in both.
         var builtSettingsMessage = (P.settingsMessage || "")
+            + (P.consentModeNotice ? "<p class='intastellarCookie-consentModeNotice'>" + P.consentModeNotice + "</p>" : "")
             + generatePolicyUrl(policyLabel)
             + (P.settingsMessageSuffix || "")
             + (window.INTA.settings.design == "banner" && window.innerWidth > 768 ? generatePoweredBy() : "");
         var builtMessage =
             wrapStart
             + (P.bannerMessage || "")
+            // Google Consent Mode runs in advanced mode: Google tags load before consent and send
+            // cookieless pings even when the visitor declines, so the first layer must say so.
+            + (P.consentModeNotice ? "</p><p class='intastellarCookie-consentModeNotice'>" + P.consentModeNotice : "")
             + wrapEnd
             + generatePolicyUrl(policyLabel)
             + (window.INTA.settings.design == "banner" && window.innerWidth > 768 ? generatePoweredBy() : "");
@@ -302,10 +309,34 @@
         }
     };
 
+    /*
+     * Legal fine print on the first layer (Google Consent Mode notice, TCF notice): it must stay
+     * visible, but at body size it buries the banner's own message. Smaller, muted and set apart
+     * by a hairline, so the message and the buttons stay what the visitor reads first. !important
+     * because each design sizes `.intastellarCookieConstents__content-main p` itself.
+     */
+    function intaInjectFinePrintStyles() {
+        if (document.getElementById("inta-fineprint-styles")) return;
+        var style = document.createElement("style");
+        style.id = "inta-fineprint-styles";
+        style.textContent = [
+            ".intastellarCookie-consentModeNotice,.inta-tcf-notice p{font-size:12.5px!important;line-height:1.5!important;opacity:.78;}",
+            ".intastellarCookie-consentModeNotice{margin-top:12px!important;padding-top:10px!important;border-top:1px solid rgba(128,128,128,.3);}",
+            ".inta-tcf-notice{margin-top:6px!important;}",
+            ".inta-tcf-notice p{margin:0 0 6px!important;}",
+            ".inta-tcf-notice .inta-tcf-notice-item{margin:0 0 1px!important;}"
+        ].join("");
+        (document.head || document.documentElement).appendChild(style);
+    }
+
     window.intaBuildCmpSettingsFooterHtml = function intaBuildCmpSettingsFooterHtml(C) {
         var uidHtml = "<p>ID: " + ((getCookie(int_hideCookieBannerName))
             ? JSON.parse(decodeIntaConsentsObject(getCookie(int_hideCookieBannerName).split(".")[2])).uid
             : intaConsentsObjectVariable.uid) + "</p>";
+        // "nova" lists the legitimate-interest services right under the last category toggle, so
+        // every switch sits together; the other designs keep it at the end of the details list.
+        var liHtml = intaLegitimateInterestSectionHtml(C);
+        var liInForm = window.INTA && window.INTA.settings && window.INTA.settings.design === "nova";
         return '<article class="intCookieSetting__form">'
             + '<section class="intastellarSettings__control"><label class="intSettingDisabled checkMarkContainer">'
             + '<span class="intSettingsTitle">' + C.necessary.title + '</span>'
@@ -322,6 +353,7 @@
             + '<span class="intSettingsTitle">' + C.marketing.title + '</span>'
             + '<span class="intCheckmarkSliderContainer"><input onchange="updateSaveButtonText()" class="intCookieSetting__checkbox" id="marketing" type="checkbox" '
             + intaConsentCheckboxAttr("advertisementCookies") + '><span class="checkmark round"></span></span></label></section>'
+            + (liInForm ? liHtml : "")
             + "</article>"
             + '<section class="intastellar_privacyPolicy"></section>'
             + '<article class="intReadMore">'
@@ -341,7 +373,7 @@
             + '<article class="intaCookieListOverview" id="inta-cookie-list-security"></article></section>'
             + '<section id="inta-cookie-section-unclassified" style="display:none;"><h3 class="intaExpandCookieList">' + (C.unclassified ? C.unclassified.title : 'Unclassified') + ' <span class="intaCookieCount" id="inta-cookie-count-unclassified"></span> <i class="intastellar__arrow"></i></h3><p>' + (C.unclassified ? C.unclassified.description : 'Cookies that have not yet been classified into a category are listed here. We are working with the providers of these individual cookies to classify them.') + '</p>'
             + '<article class="intaCookieListOverview" id="inta-cookie-list-unclassified"></article></section>'
-            + intaLegitimateInterestSectionHtml(C)
+            + (liInForm ? "" : liHtml)
             + "</article>";
     };
 
@@ -368,6 +400,7 @@
             settingsLabel: "Settings",
             policyLinkLabel: "Our Privacy and cookie Policy",
             bannerMessage: "By accepting all cookies, you support " + document.domain + " in developing a better solution for you. </p><p> Select whether you want to allow only the necessary cookies or whether you want to allow all cookies.",
+            consentModeNotice: "We use Google Consent Mode (advanced). Before you give consent, and even if you decline, Google tags on this website still send cookieless pings to Google (for example, that a page was viewed), without setting or reading cookies on your device.",
             settingsMessage: "<h3 style=\"    font-size: 25px;\">You're in control</h3>"
                 + "<p>We and our trusted partners use technologies, such as cookies, to collect information for various purposes, including:</p>"
                 + "<ol><li>Functionality</li><li>Analytics</li><li>Advertising</li></ol>"

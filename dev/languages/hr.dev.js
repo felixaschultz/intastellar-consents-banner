@@ -37,6 +37,17 @@
         settingsLabel: "Postavke",
         policyLinkLabel: "Naša politika privatnosti i kolačića",
         bannerMessage: "Prihvaćanjem svih kolačića podržavate " + document.domain + " u razvoju boljeg rješenja za vas.</p><p>Odaberite želite li dopustiti samo nužne kolačiće ili dopustiti sve kolačiće.",
+        consentModeNotice: "Koristimo Googleov način privole (napredni). Prije nego što date privolu, pa čak i ako je odbijete, Googleove oznake na ovoj web-stranici i dalje šalju Googleu pingove bez kolačića (npr. da je stranica pregledana), bez postavljanja ili čitanja kolačića na vašem uređaju.",
+        tcf: {
+            "tcfNoticeIntro": "Uz vašu privolu {partners} pohranjujemo informacije na uređaju i/ili im pristupamo, poput kolačića, te obrađujemo osobne podatke, poput jedinstvenih identifikatora i standardnih informacija koje šalje uređaj, u sljedeće svrhe:",
+            "tcfNoticePartners": "mi i naši partneri",
+            "tcfNoticePartnersCount": "mi i naših {count} partnera",
+            "tcfNoticeChoices": "Neki se partneri umjesto na privolu oslanjaju na legitimni interes — možete se tome usprotiviti i odabrati po svrsi i po partneru pod „{details}” › „{ads}”. Svoje odabire možete u bilo kojem trenutku promijeniti ili povući putem ikone postavki privatnosti; vrijede samo za ovu web-stranicu.",
+            "tcfNoticeVendorList": "Pogledajte naše partnere",
+            "tcfNoticeVendorListCount": "Pogledajte naših {count} partnera",
+            "tcfTabAds": "Postavke oglasa",
+            "tcfTabCookies": "Kolačići"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Vi imate kontrolu</h3>"
             + "<p>Mi i naši pouzdani partneri koristimo tehnologije, poput kolačića, za prikupljanje informacija u razne svrhe, uključujući:</p>"
             + "<ol>"

@@ -37,6 +37,17 @@
         settingsLabel: "Stillingar",
         policyLinkLabel: "Persónuverndar- og vafrakökustefna okkar",
         bannerMessage: "Með því að samþykkja allar vafrakökur styður þú " + document.domain + " við að þróa betri lausn fyrir þig.</p><p>Veldu hvort þú vilt aðeins leyfa nauðsynlegar vafrakökur eða leyfa allar vafrakökur.",
+        consentModeNotice: "Við notum samþykkisham Google (ítarlegan). Áður en þú veitir samþykki, og jafnvel þótt þú hafnir, senda Google-merki á þessari vefsíðu áfram vafrakökulaus ping til Google (t.d. að síða hafi verið skoðuð), án þess að vista eða lesa vafrakökur á tækinu þínu.",
+        tcf: {
+            "tcfNoticeIntro": "Með samþykki þínu geymum {partners} og/eða fáum aðgang að upplýsingum í tæki, svo sem vafrakökum, og vinnum persónuupplýsingar, svo sem einkvæm auðkenni og staðlaðar upplýsingar sem tæki sendir, í eftirfarandi tilgangi:",
+            "tcfNoticePartners": "við og samstarfsaðilar okkar",
+            "tcfNoticePartnersCount": "við og {count} samstarfsaðilar okkar",
+            "tcfNoticeChoices": "Sumir samstarfsaðilar byggja á lögmætum hagsmunum í stað samþykkis — þú getur andmælt því og valið eftir tilgangi og samstarfsaðila undir „{details}“ › „{ads}“. Þú getur hvenær sem er breytt eða afturkallað val þitt með tákni persónuverndarstillinga; það gildir aðeins fyrir þessa vefsíðu.",
+            "tcfNoticeVendorList": "Sjá samstarfsaðila okkar",
+            "tcfNoticeVendorListCount": "Sjá {count} samstarfsaðila okkar",
+            "tcfTabAds": "Auglýsingastillingar",
+            "tcfTabCookies": "Vafrakökur"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Þú hefur stjórnina</h3>"
             + "<p>Við og traustir samstarfsaðilar okkar notum tækni, svo sem vafrakökur, til að safna upplýsingum í ýmsum tilgangi, þar á meðal:</p>"
             + "<ol>"

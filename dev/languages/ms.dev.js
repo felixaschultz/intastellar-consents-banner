@@ -37,6 +37,17 @@
         settingsLabel: "Tetapan",
         policyLinkLabel: "Dasar Privasi dan Kuki Kami",
         bannerMessage: "Dengan menerima semua kuki, anda menyokong " + document.domain + " dalam membangunkan penyelesaian yang lebih baik untuk anda.</p><p>Pilih sama ada anda hanya mahu membenarkan kuki yang perlu atau membenarkan semua kuki.",
+        consentModeNotice: "Kami menggunakan Mod Persetujuan Google (lanjutan). Sebelum anda memberikan persetujuan, dan walaupun anda menolak, tag Google di laman web ini masih menghantar ping tanpa kuki kepada Google (contohnya, bahawa sesuatu halaman telah dilihat), tanpa menetapkan atau membaca kuki pada peranti anda.",
+        tcf: {
+            "tcfNoticeIntro": "Dengan persetujuan anda, {partners} menyimpan dan/atau mengakses maklumat pada peranti, seperti kuki, dan memproses data peribadi, seperti pengecam unik dan maklumat standard yang dihantar oleh peranti, untuk:",
+            "tcfNoticePartners": "kami dan rakan kongsi kami",
+            "tcfNoticePartnersCount": "kami dan {count} rakan kongsi kami",
+            "tcfNoticeChoices": "Sesetengah rakan kongsi bergantung pada kepentingan sah dan bukannya persetujuan — anda boleh membantahnya dan memilih mengikut tujuan dan mengikut rakan kongsi di bawah “{details}” › “{ads}”. Anda boleh menukar atau menarik balik pilihan anda pada bila-bila masa melalui ikon tetapan privasi; pilihan itu hanya terpakai untuk laman web ini.",
+            "tcfNoticeVendorList": "Lihat rakan kongsi kami",
+            "tcfNoticeVendorListCount": "Lihat {count} rakan kongsi kami",
+            "tcfTabAds": "Tetapan iklan",
+            "tcfTabCookies": "Kuki"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Anda mempunyai kawalan</h3>"
             + "<p>Kami dan rakan kongsi kami yang dipercayai menggunakan teknologi, seperti kuki, untuk mengumpul maklumat bagi pelbagai tujuan, termasuk:</p>"
             + "<ol>"

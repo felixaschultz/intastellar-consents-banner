@@ -37,6 +37,17 @@
         settingsLabel: "Asetukset",
         policyLinkLabel: "Tietosuojakäytäntömme ja evästekäytäntömme",
         bannerMessage: "Hyväksymällä kaikki evästeet tuet " + document.domain + " paremman ratkaisun kehittämisessä sinulle.</p><p>Valitse, haluatko sallia vain välttämättömät evästeet vai haluatko sallia kaikki evästeet.",
+        consentModeNotice: "Käytämme Google Consent Modea (laajennettu). Ennen kuin annat suostumuksesi, ja myös jos kieltäydyt, tämän sivuston Google-tagit lähettävät edelleen evästeettömiä pingejä Googlelle (esim. että sivua katsottiin) tallentamatta tai lukematta evästeitä laitteeltasi.",
+        tcf: {
+            "tcfNoticeIntro": "Suostumuksellasi {partners} tallennamme tietoja laitteelle ja/tai käytämme niitä, kuten evästeitä, ja käsittelemme henkilötietoja, kuten yksilöllisiä tunnisteita ja laitteen lähettämiä vakiotietoja, seuraaviin tarkoituksiin:",
+            "tcfNoticePartners": "me ja kumppanimme",
+            "tcfNoticePartnersCount": "me ja {count} kumppaniamme",
+            "tcfNoticeChoices": "Jotkin kumppanit perustavat käsittelyn oikeutettuun etuun suostumuksen sijaan — voit vastustaa sitä ja valita tarkoituskohtaisesti ja kumppanikohtaisesti kohdassa ”{details}” › ”{ads}”. Voit muuttaa tai peruuttaa valintasi milloin tahansa tietosuoja-asetusten kuvakkeen kautta; ne koskevat vain tätä sivustoa.",
+            "tcfNoticeVendorList": "Katso kumppanimme",
+            "tcfNoticeVendorListCount": "Katso {count} kumppaniamme",
+            "tcfTabAds": "Mainosasetukset",
+            "tcfTabCookies": "Evästeet"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Olet ohjaimissa</h3>"
             + "<p>Me ja liikekumppanimme käytämme teknologioita, mukaan lukien evästeet, kerätäksemme tietoja sinusta eri tarkoituksiin, mukaan lukien:</p>"
             + "<ol>"

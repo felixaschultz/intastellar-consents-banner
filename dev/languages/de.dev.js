@@ -42,6 +42,17 @@
         settingsLabel: "Einstellungen",
         policyLinkLabel: "Unsere Datenschutz Erklährung und Cookie politik",
         bannerMessage: "Wenn Sie auf akzeptieren klicken, unterstützen Sie " + document.domain + " bei der Weiterentwicklung von unserer Webseite.</p><p>Wählen Sie zwischen alle Cookies akzeptieren oder Ablehnen.",
+        consentModeNotice: "Wir verwenden den Google Consent Mode (erweitert). Bevor Sie einwilligen und auch wenn Sie ablehnen, senden Google-Tags auf dieser Website weiterhin cookielose Pings an Google (z. B. dass eine Seite aufgerufen wurde), ohne Cookies auf Ihrem Gerät zu setzen oder auszulesen.",
+        tcf: {
+            "tcfNoticeIntro": "Mit Ihrer Einwilligung speichern {partners} Informationen auf einem Gerät und/oder greifen darauf zu, z. B. Cookies, und verarbeiten personenbezogene Daten, z. B. eindeutige Kennungen und standardmäßige von einem Gerät übermittelte Informationen, für:",
+            "tcfNoticePartners": "wir und unsere Partner",
+            "tcfNoticePartnersCount": "wir und unsere {count} Partner",
+            "tcfNoticeChoices": "Einige Partner stützen sich auf ein berechtigtes Interesse statt auf eine Einwilligung — Sie können dem widersprechen und unter „{details}“ › „{ads}“ je Zweck und je Partner wählen. Sie können Ihre Auswahl jederzeit über das Symbol für die Datenschutzeinstellungen ändern oder widerrufen; sie gilt nur für diese Website.",
+            "tcfNoticeVendorList": "Unsere Partner anzeigen",
+            "tcfNoticeVendorListCount": "Unsere {count} Partner anzeigen",
+            "tcfTabAds": "Werbeeinstellungen",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Sie haben die Kontrolle über Ihre Daten</h3>"
             + "<p>Wir und unsere Geschäftspartner nutzen Technologien wie Cookies dazu, personenbezogene Informationen für verschiedene Zwecke zu sammeln, darunter:</p>"
             + "<ol>"

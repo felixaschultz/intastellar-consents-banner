@@ -37,6 +37,17 @@
         settingsLabel: "Nastavitve",
         policyLinkLabel: "Naša politika zasebnosti in piškotkov",
         bannerMessage: "S sprejetjem vseh piškotkov podpirate " + document.domain + " pri razvoju boljše rešitve za vas.</p><p>Izberite, ali želite dovoliti samo nujne piškotke ali dovoliti vse piškotke.",
+        consentModeNotice: "Uporabljamo Googlov način privolitve (napredni). Preden podate privolitev, in tudi če jo zavrnete, Googlove oznake na tem spletnem mestu še vedno pošiljajo Googlu pinge brez piškotkov (npr. da je bila stran ogledana), ne da bi v vaši napravi nastavljale ali brale piškotke.",
+        tcf: {
+            "tcfNoticeIntro": "Z vašo privolitvijo {partners} shranjujemo informacije v napravi in/ali dostopamo do njih, na primer piškotke, ter obdelujemo osebne podatke, na primer edinstvene identifikatorje in standardne informacije, ki jih pošlje naprava, za:",
+            "tcfNoticePartners": "mi in naši partnerji",
+            "tcfNoticePartnersCount": "mi in naši partnerji ({count})",
+            "tcfNoticeChoices": "Nekateri partnerji se namesto na privolitev opirajo na zakoniti interes — temu lahko ugovarjate in izbirate po namenu in po partnerju v razdelku »{details}« › »{ads}«. Svoje izbire lahko kadar koli spremenite ali prekličete prek ikone nastavitev zasebnosti; veljajo samo za to spletno mesto.",
+            "tcfNoticeVendorList": "Oglejte si naše partnerje",
+            "tcfNoticeVendorListCount": "Oglejte si naše partnerje ({count})",
+            "tcfTabAds": "Nastavitve oglasov",
+            "tcfTabCookies": "Piškotki"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Nadzor imate v svojih rokah</h3>"
             + "<p>Mi in naši zaupanja vredni partnerji uporabljamo tehnologije, kot so piškotki, za zbiranje informacij za različne namene, med drugim:</p>"
             + "<ol>"

@@ -42,6 +42,17 @@
         settingsLabel: "Settings",
         policyLinkLabel: "Our Privacy and cookie Policy",
         bannerMessage: "By accepting all cookies, you support " + document.domain + " in developing a better solution for you. </p><p> Select whether you want to allow only the necessary cookies or whether you want to allow all cookies.",
+        consentModeNotice: "We use Google Consent Mode (advanced). Before you give consent, and even if you decline, Google tags on this website still send cookieless pings to Google (for example, that a page was viewed), without setting or reading cookies on your device.",
+        tcf: {
+            "tcfNoticeIntro": "With your consent, {partners} store and/or access information on a device, such as cookies, and process personal data, such as unique identifiers and standard information sent by a device, for:",
+            "tcfNoticePartners": "we and our partners",
+            "tcfNoticePartnersCount": "we and our {count} partners",
+            "tcfNoticeChoices": "Some partners rely on legitimate interest instead of consent — you can object to that, and choose per purpose and per partner, under “{details}” › “{ads}”. You can change or withdraw your choices at any time via the privacy settings icon; they apply to this website only.",
+            "tcfNoticeVendorList": "See our partners",
+            "tcfNoticeVendorListCount": "See our {count} partners",
+            "tcfTabAds": "Ads settings",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">You're in control</h3>"
             + "<p>We and our trusted partners use technologies, such as cookies, to collect information for various purposes, including:</p>"
             + "<ol>"

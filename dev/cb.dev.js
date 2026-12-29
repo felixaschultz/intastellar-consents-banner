@@ -2441,7 +2441,10 @@ intaStyleLink.rel = 'stylesheet';
 intaStyleLink.type = 'text/css';
 intaStyleLink.href = (typeof intastellarDevMode !== 'undefined' && intastellarDevMode)
     ? '../../dev/styles/' + cookieBannerStyles[window.INTA.settings.design || "overlay"] + '?v=' + new Date().getTime()
-    : 'https://downloads.intastellarsolutions.com/css/gdpr/' + cookieBannerStyles[window.INTA.settings.design || "overlay"] + '?v=' + new Date().getTime();
+    // Built from dev/styles/ by the minify workflow and deployed with this repo, so a design
+    // change ships with the push. No per-load cache-buster: the CDN's Cache-Control (vercel.json)
+    // keeps browsers at most 10 minutes behind a deploy.
+    : 'https://cdn.intastellar.eu/styles/' + cookieBannerStyles[window.INTA.settings.design || "overlay"];
 intaStyleLink.media = 'all';
 intaInsertStylesheetLinkInHead(intaStyleLink);
 
@@ -2531,7 +2534,8 @@ if (intastellarCookieLanguage == "de" || intastellarCookieLanguage == "de-DE" ||
 // (the same "Cookie Settings"/"Cookie Einstellungen"/… computed for every
 // supported language right above this) avoids needing a second translation
 // table just for this heading.
-if (window.INTA.settings.design === "nova") {
+if (window.INTA.settings.design === "nova" || window.INTA.settings.design === "premium") {
+    // premium's details panel (premium.css) uses the same heading.
     document.documentElement.style.setProperty("--inta-nova-panel-heading", JSON.stringify(intastellarCookieLanguageSettings));
 }
 
@@ -3015,7 +3019,7 @@ function intaInjectVendorListStyles() {
         '.inta-tcf-tabs .inta-tcf-tab[aria-selected="true"]{background:var(--inta-vendor-tab-active,rgba(128,128,128,.18));opacity:1;}',
         '.inta-tcf-tabs .inta-tcf-tab:focus-visible{outline:2px solid currentColor;outline-offset:1px;}',
         // First-layer TCF notice (inside each design's first-layer text)
-        '.inta-tcf-notice{margin-top:8px;font-size:.92em;}',
+        '.inta-tcf-notice{margin-top:8px;}',
         '.inta-tcf-notice p{margin:0 0 8px!important;}',
         '.inta-tcf-notice .inta-tcf-notice-list{text-align:left!important;}',
         '.inta-tcf-notice .inta-tcf-notice-item{display:block;position:relative;padding-left:16px;margin:0 0 3px;}',
@@ -3159,8 +3163,17 @@ function intaPurposeLinkCategories(ev) {
 }
 document.addEventListener("change", intaPurposeLinkCategories);
 
+/** TCF UI string: the site's textOverrides, then the banner locale's `tcf` strings, then English. */
+function intaTcfString(key, fallback) {
+    let override = intaGetRawTextOverride(key);
+    if (override !== null) return override;
+    let P = window.__intaCmpLocalePayload;
+    let localized = P && P.tcf && P.tcf[key];
+    return (typeof localized === "string" && localized) ? localized : fallback;
+}
+
 function intaTcfText(key, fallback) {
-    return intaEscapeHtmlAttr(intaGetTextOverride(key, fallback));
+    return intaEscapeHtmlAttr(intaTcfString(key, fallback));
 }
 
 /** IDs present in the loaded GVL section, or the standard ones when it isn't loaded. */
@@ -3239,9 +3252,9 @@ function intaTcfFirstLayerItems() {
 function intaTcfFirstLayerNoticeHtml() {
     let vendorCount = gvlCache ? intaGvlActiveVendors(Object.values(intaGvlVendorsMap())).length : 0;
     let partners = vendorCount
-        ? intaGetTextOverride("tcfNoticePartnersCount", "we and our {count} partners").replace("{count}", vendorCount)
-        : intaGetTextOverride("tcfNoticePartners", "we and our partners");
-    let intro = intaGetTextOverride("tcfNoticeIntro", "With your consent, {partners} store and/or access information on a device, such as cookies, and process personal data, such as unique identifiers and standard information sent by a device, for:")
+        ? intaTcfString("tcfNoticePartnersCount", "we and our {count} partners").replace("{count}", vendorCount)
+        : intaTcfString("tcfNoticePartners", "we and our partners");
+    let intro = intaTcfString("tcfNoticeIntro", "With your consent, {partners} store and/or access information on a device, such as cookies, and process personal data, such as unique identifiers and standard information sent by a device, for:")
         .replace("{partners}", partners);
     intro = intro.charAt(0).toUpperCase() + intro.slice(1);
     // Items sit in a <p> (ARIA list roles keep the list semantics) so they pick up each
@@ -3250,11 +3263,14 @@ function intaTcfFirstLayerNoticeHtml() {
         return '<span class="inta-tcf-notice-item" role="listitem">' + intaEscapeHtmlAttr(intaTcfName(item.kind, item.id)) + '</span>';
     }).join("");
     let vendorsLabel = vendorCount
-        ? intaGetTextOverride("tcfNoticeVendorListCount", "See our {count} partners").replace("{count}", vendorCount)
-        : intaGetTextOverride("tcfNoticeVendorList", "See our partners");
+        ? intaTcfString("tcfNoticeVendorListCount", "See our {count} partners").replace("{count}", vendorCount)
+        : intaTcfString("tcfNoticeVendorList", "See our partners");
     return '<p>' + intaEscapeHtmlAttr(intro) + '</p>'
         + '<p class="inta-tcf-notice-list" role="list">' + items + '</p>'
-        + '<p>' + intaTcfText("tcfNoticeChoices", "Some partners rely on legitimate interest instead of consent — you can object to that, and choose per purpose and per partner, under “Show details” › “Ads settings”. You can change or withdraw your choices at any time via the privacy settings icon; they apply to this website only.")
+        // {details}/{ads} take the real button and tab labels, so the sentence names what the visitor sees.
+        + '<p>' + intaEscapeHtmlAttr(intaTcfString("tcfNoticeChoices", "Some partners rely on legitimate interest instead of consent — you can object to that, and choose per purpose and per partner, under “{details}” › “{ads}”. You can change or withdraw your choices at any time via the privacy settings icon; they apply to this website only.")
+            .replace("{details}", (typeof intastellarShowHideDetailsText === "string" && intastellarShowHideDetailsText) || "Show details")
+            .replace("{ads}", intaTcfString("tcfTabAds", "Ads settings")))
         + ' <button type="button" class="inta-tcf-notice-vendors">' + intaEscapeHtmlAttr(vendorsLabel) + '</button></p>';
 }
 
@@ -3272,7 +3288,14 @@ function intaTcfRenderFirstLayerNotice() {
                 intaTcfShowVendorList();
             }
         });
-        moreContentText.appendChild(notice);
+        // Part of the banner text, so it goes before the privacy-policy link (and the "powered by"
+        // badge after it) rather than below them; appended at the end when there is no policy link.
+        let after = null;
+        for (let i = 0; i < moreContentText.children.length && !after; i++) {
+            let child = moreContentText.children[i];
+            if (child.matches("a.intastellarCookie-settings__privacyLink")) after = child;
+        }
+        moreContentText.insertBefore(notice, after);
     }
     notice.innerHTML = intaTcfFirstLayerNoticeHtml();
     // The vendor count, and translated names, need the GVL.
@@ -3760,6 +3783,9 @@ let cookieColor = window?.INTA?.settings === undefined || window?.INTA?.settings
 // can be a radial-gradient(...) string, a valid background-image value).
 if (window.INTA.settings.design === "nova") {
     document.documentElement.style.setProperty("--inta-nova-brand-color", cookieColor);
+} else if (window.INTA.settings.design === "premium") {
+    // Save bar of premium's details panel (premium.css).
+    document.documentElement.style.setProperty("--inta-premium-brand-color", cookieColor);
 }
 let cookieLogo = window?.INTA?.settings === undefined || window?.INTA?.settings.logo === undefined || window?.INTA?.settings.logo === "" || window?.INTA?.settings.logo.indexOf("[") > -1 ? null : window?.INTA?.settings.logo;
 let backgroundColor = window?.INTA?.settings === undefined || window?.INTA?.settings.background_color === undefined ? "#fff" : window?.INTA?.settings.background_color;
@@ -4029,16 +4055,23 @@ function intaCbApplyMainBannerDomAndInitialize() {
     let intCookieIconSmallClass = cookieLogo == intCookieIcon ? " intastellarIcon" : "";
     let CompanyLogoName = cookieLogo == intCookieIcon ? "Cookie Icon" : `${document.domain} logo`;
 
-    // nova and premium always render the badge in the button row (cb-locale-loader.dev.js),
-    // so a second one up here on narrow screens would duplicate it.
+    // One "Powered by" badge per banner. nova and premium render it in the button row, and
+    // banner/bannerV2 do so above 768px (cb-locale-loader.dev.js: in the text for banner, in
+    // the button row for bannerV2) — so the header gets it only at or below that same 768px.
+    // This used to say < 900, which showed two badges between 769px and 899px.
+    let intaBadgeInHeader = window.INTA.settings.design == "overlay" || window.INTA.settings.design == undefined
+        || ((window.INTA.settings.design == "banner" || window.INTA.settings.design == "bannerV2") && window.innerWidth <= 768);
     moreintHeader.innerHTML = `
     ${(window.INTA.settings.design != "premium" && typeof window?.INTA?.settings.logo != "undefined") ? '<img onerror="this.onerror=null; this.style.display:none;" class="intSettingsCompanyLogo" src="' + window?.INTA?.settings.logo + '" alt="' + CompanyLogoName + '" title="' + CompanyLogoName + '">' : ``}
-    ${(window.INTA.settings.design != "nova" && window.INTA.settings.design != "premium" && (window.INTA.settings.design == "overlay" || window.INTA.settings.design == undefined || window.innerWidth < 900)) ? `<section class="intSettingsPoweredBy">${poweredBy}</section>` : ""}
+    ${intaBadgeInHeader ? `<section class="intSettingsPoweredBy">${poweredBy}</section>` : ""}
     `;
 
     cookieSettingsContent.innerHTML = '<intHeader class="intastellarCookie-settings__intHeader"><img onerror="this.onerror=null; this.style.display:none;" src="' + window?.INTA?.settings.logo + '" alt="' + CompanyLogoName + '" title="' + CompanyLogoName + '" style="width: 100%;float: left; max-width: 50px;max-height: 50px;object-fit:contain;"><h2>Cookie</h2><button class="intastellarCookie-settings__close" style="background: ' + cookieColor + ';" aria-label="Close cookie banner"></button></intHeader>'
         + message + cookieBtn
-        + ((window.INTA.settings.design !== "overlay" || window.INTA.settings.design != undefined) ? poweredBy : (window.innerWidth < 768) ? null : poweredBy);
+        // Once: `message` already carries the badge for banner on desktop (locale loader).
+        // (Was `design !== "overlay" || design != undefined` — always true — with a `null`
+        // fallback that would have printed the word "null".)
+        + (message.indexOf("intastellarCookie-settings__poweredBy") === -1 ? poweredBy : "");
 
     intaCbSyncTextOverrideLabelsInScope(cookieSettingsContent);
     intaCbSyncTextOverrideLabelsInScope(moreSettingsContent);
@@ -6297,14 +6330,20 @@ function learnMore(e) {
             e.innerHTML = "Skjul detaljer";
         }
 
-        // "nova" shows a short toggle list + heading above .intReadMore inside
-        // the same scrollable panel — jumping .intReadMore to the top on open
-        // would hide that heading/toggles immediately, so skip it there.
-        if (window.INTA.settings.design !== "nova") {
-            document.querySelector(".intReadMore").scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-            });
+        // "nova" and "premium" show the category toggles above .intReadMore in their own
+        // panel — jumping .intReadMore to the top would scroll the toggles out of view, and
+        // with them the visitor's choice. Open those panels at the top instead.
+        let design = window.INTA.settings.design;
+        if (design === "nova" || design === "premium") {
+            let panel = document.querySelector(".intastellarCookieConstents__content-footer");
+            if (panel) panel.scrollTop = 0;
+        } else {
+            // Start at the category toggles (the choice), with the Cookies | Ads settings tabs
+            // right below them on TCF sites; intaScrollIntoViewSettled also clears bars pinned
+            // over them (the buttons on mobile).
+            intaScrollIntoViewSettled(document.querySelector(".intCookieSetting__form")
+                || document.querySelector(".inta-tcf-tabs:not([hidden])")
+                || document.querySelector(".intReadMore"));
         }
     } else {
         if (intastellarCookieLanguage == "da-DK" || intastellarCookieLanguage == "da" || intastellarCookieLanguage == "dk") {

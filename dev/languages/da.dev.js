@@ -42,6 +42,17 @@
         settingsLabel: "Indstillinger",
         policyLinkLabel: "Vores privat og cookie politik",
         bannerMessage: "Ved at acceptere alle cookies understøtter du " + document.domain + " med at udvikle en bedre løsning til dig.</p><p>Vælg om du vil tillade kun de nødvendige cookies eller om du vil tillade alle cookies.",
+        consentModeNotice: "Vi bruger Google Consent Mode (avanceret). Før du giver samtykke, og også hvis du afviser, sender Google-tags på dette website stadig cookieløse pings til Google (f.eks. at en side blev vist), uden at sætte eller læse cookies på din enhed.",
+        tcf: {
+            "tcfNoticeIntro": "Med dit samtykke gemmer og/eller tilgår {partners} oplysninger på en enhed, såsom cookies, og behandler personoplysninger, såsom unikke identifikatorer og standardoplysninger sendt af en enhed, til:",
+            "tcfNoticePartners": "vi og vores partnere",
+            "tcfNoticePartnersCount": "vi og vores {count} partnere",
+            "tcfNoticeChoices": "Nogle partnere bruger legitim interesse i stedet for samtykke — du kan gøre indsigelse mod det og vælge for hvert formål og hver partner under “{details}” › “{ads}”. Du kan til enhver tid ændre eller trække dine valg tilbage via ikonet for privatlivsindstillinger; de gælder kun for dette website.",
+            "tcfNoticeVendorList": "Se vores partnere",
+            "tcfNoticeVendorListCount": "Se vores {count} partnere",
+            "tcfTabAds": "Annonceindstillinger",
+            "tcfTabCookies": "Cookies"
+        },
         settingsMessage: "<h3 style=\"    font-size: 25px;\">Du bestemmer selv over dine data!</h3>"
             + "<p>Vi og vores samarbejdspartnere bruger teknologier, herunder cookies, til at indsamle oplysninger om dig til forskellige formål, herunder:</p>"
             + "<ol>"

@@ -23,6 +23,11 @@
     --inta-premium-radius: 18px;
     --inta-premium-gap: 24px;
     --inta-premium-width: 360px;
+    /* Details panel: a centred modal like nova's, sized up front because the close and
+       Save buttons are positioned from the same numbers (see the panel section). */
+    --inta-premium-panel-width: 440px;
+    --inta-premium-panel-height: min(85vh, 640px);
+    --inta-premium-panel-footer-height: 64px;
     --inta-premium-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -47,7 +52,11 @@
     width: calc(100% - (var(--inta-premium-gap) * 2));
     max-width: var(--inta-premium-width);
     max-height: calc(100vh - (var(--inta-premium-gap) * 2));
-    overflow: hidden auto;
+    /* Not a scroll container: the details panel, its close button and Save bar are fixed
+       descendants of this card, and some browsers (Safari) clip fixed descendants of a
+       scrolling ancestor — the panel was cut off at the card's edge or hidden entirely.
+       Only the text block scrolls (see .intastellarCookieConstents__contentC below). */
+    overflow: visible;
     background: var(--inta-premium-bg);
     color: var(--inta-premium-fg);
     border-radius: var(--inta-premium-radius);
@@ -67,9 +76,30 @@
 }
 
 .intastellarCookieConstents__content {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    /* The card itself is display: grid (forced by cb.dev.js), so the height limit is set
+       here: the card's own max-height minus its 1px borders. */
+    max-height: calc(100vh - (var(--inta-premium-gap) * 2) - 2px);
+    min-height: 0;
     padding: 22px 20px;
     box-sizing: border-box;
+}
+
+/* text | buttons wrapper: passes the height limit down so the text block can shrink. */
+.intastellarCookieConstents__content > div {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* The only scrolling part of the card: the banner text. The buttons below it always
+   stay visible. */
+.intastellarCookieConstents__contentC {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .intastellarCookieConstents__content-main {
@@ -125,108 +155,132 @@ button.intastellarCookie-settings__privacyLink {
     cursor: pointer;
 }
 
-/* Category detail panel (checkboxes + cookie category list) — a separate popout card,
-   not an inline expansion of the compact consent card. Hidden by default; revealed by
-   learnMore() adding "view" (the "Show details" button). Anchored to the top of the
-   viewport on the same side as the main card, so the two never overlap regardless of
-   either one's content height, and the compact card never balloons to fill the screen. */
+/* Category detail panel (toggles, Cookies | Ads settings tabs, category lists) — opened
+   the way nova opens it: a centred modal over a dimmed page, revealed by :has() watching
+   .intReadMore.view (the state learnMore() flips). It used to be a second corner card
+   beside or over the compact one, which on smaller screens was clipped or covered the
+   card's own buttons, leaving the visitor no way to make a choice.
+
+   The panel, the close button and the Save bar are all position: fixed with sizes known
+   up front (--inta-premium-panel-*), because the close and Save buttons live in the
+   compact card's button row, not in the panel, and can only be placed at computed
+   viewport coordinates. */
 .intastellarCookieConstents__content-footer {
     display: none;
 }
 
-.intastellarCookieConstents__content-footer.view {
+/* As in nova: any transform/filter on the card (an animation, a host page's CSS) makes it
+   the containing block of its fixed descendants, so the panel would be placed relative to
+   the small corner card instead of centred on the screen. The card is behind the dim
+   while the panel is open, so dropping these changes nothing visible. */
+.intastellarCookieConstents:has(.intReadMore.view) {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+.intastellarCookieConstents:has(.intReadMore.view) .intastellarCookieConstents__content-footer {
     display: block;
     position: fixed;
     z-index: 2147483001;
-    top: var(--inta-premium-gap);
+    top: calc(50% - (var(--inta-premium-panel-height) / 2));
+    left: 50%;
+    right: auto;
     bottom: auto;
-    right: var(--inta-premium-gap);
-    left: auto;
-    width: calc(100% - (var(--inta-premium-gap) * 2));
-    max-width: var(--inta-premium-width);
-    max-height: calc(100vh - (var(--inta-premium-gap) * 2));
+    transform: translateX(-50%);
+    width: min(92vw, var(--inta-premium-panel-width));
+    height: var(--inta-premium-panel-height);
     overflow-y: auto;
     box-sizing: border-box;
-    padding: 44px 20px 20px;
+    /* Bottom padding keeps the last item clear of the Save bar laid over the panel. */
+    padding: 22px 22px calc(var(--inta-premium-panel-footer-height) + 18px);
     background: var(--inta-premium-bg);
     color: var(--inta-premium-fg);
     border-radius: var(--inta-premium-radius);
-    box-shadow: var(--inta-premium-shadow);
     border: 1px solid var(--inta-premium-border);
-    border-top: 3px solid var(--inta-premium-border);
+    /* The oversized shadow doubles as the page dim (visual only, no extra markup). */
+    box-shadow: 0 0 0 9999px rgba(12, 12, 20, 0.55), 0 24px 60px rgba(0, 0, 0, 0.35);
     font-family: var(--inta-premium-font);
     text-align: left;
 }
 
-.intastellarCookieConstents--otherSide .intastellarCookieConstents__content-footer.view {
+/* Heading: the localized "Cookie Settings" string, set on :root by cb.dev.js. */
+.intastellarCookieConstents__content-footer::before {
+    content: var(--inta-nova-panel-heading, "Cookie Settings");
+    display: block;
+    padding-right: 40px;
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--inta-premium-fg);
+}
+
+/* Close: the card's own "Show/Hide details" button (the only open/close control in the
+   shared markup), lifted to the panel's top-right corner as an ✕. */
+.intastellarCookieConstents:has(.intReadMore.view) .intLearnMoreBtn {
+    position: fixed;
+    z-index: 2147483002;
+    top: calc(50% - (var(--inta-premium-panel-height) / 2) + 14px);
+    left: calc(50% + (min(92vw, var(--inta-premium-panel-width)) / 2) - 14px - 32px);
     right: auto;
-    left: var(--inta-premium-gap);
+    bottom: auto;
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--inta-premium-border);
+    color: var(--inta-premium-fg);
+    font-size: 0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Both cards are anchored to the same side, and the compact card is usually taller than
-   the space left above it, so a top-anchored popout covers its buttons. Wide viewports:
-   sit beside the card instead (bottom-aligned with it). 800px = two cards + three gaps. */
-@media (min-width: 800px) {
-    .intastellarCookieConstents__content-footer.view {
-        top: auto;
-        bottom: var(--inta-premium-gap);
-        right: calc(var(--inta-premium-gap) * 2 + var(--inta-premium-width));
-    }
-
-    .intastellarCookieConstents--otherSide .intastellarCookieConstents__content-footer.view {
-        right: auto;
-        left: calc(var(--inta-premium-gap) * 2 + var(--inta-premium-width));
-    }
+.intastellarCookieConstents:has(.intReadMore.view) .intLearnMoreBtn::before {
+    content: "\2715";
+    font-size: 15px;
+    line-height: 1;
 }
 
-/* Narrow viewports: no room beside the card, so the popout takes the full height over it
-   and the card's own "Hide details" button (learnMore(), the only open/close control in
-   the shared markup) is lifted to the popout's top-right corner as its close button —
-   the 44px top padding above leaves room for it. */
-@media (max-width: 799px) {
-    .intastellarCookieConstents__content-footer.view {
-        bottom: var(--inta-premium-gap);
-    }
-
-    .intastellarCookieConstents:has(.intReadMore.view) .intLearnMoreBtn {
-        position: fixed;
-        z-index: 2147483002;
-        top: calc(var(--inta-premium-gap) + 8px);
-        right: calc(var(--inta-premium-gap) + 8px);
-        left: auto;
-        width: 32px;
-        height: 32px;
-        margin: 0;
-        padding: 0;
-        border-radius: 50%;
-        background: var(--inta-premium-border);
-        color: var(--inta-premium-fg);
-        font-size: 0;
-        text-decoration: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    /* The popout is at most --inta-premium-width wide on this side of the screen. */
-    .intastellarCookieConstents--otherSide:has(.intReadMore.view) .intLearnMoreBtn {
-        right: auto;
-        left: calc(var(--inta-premium-gap) + min(100vw - var(--inta-premium-gap) * 2, 360px) - 40px);
-    }
-
-    .intastellarCookieConstents:has(.intReadMore.view) .intLearnMoreBtn::before {
-        content: "\2715";
-        font-size: 14px;
-        line-height: 1;
-    }
+/* Save Settings: the card's --save button (it saves the current toggle states; labelled
+   "Decline All" until something is switched on), moved to a bar along the panel's
+   bottom edge in the site's brand color, so the choice made in the panel can be saved
+   from the panel. */
+.intastellarCookieConstents:has(.intReadMore.view) .intSettingsButton .intastellarCookie-settings__btn.--save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 2147483002;
+    top: calc(50% + (var(--inta-premium-panel-height) / 2) - var(--inta-premium-panel-footer-height));
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    width: min(92vw, var(--inta-premium-panel-width));
+    height: var(--inta-premium-panel-footer-height);
+    min-height: 0;
+    margin: 0;
+    padding: 0 22px;
+    box-sizing: border-box;
+    border: none;
+    border-top: 1px solid var(--inta-premium-border);
+    border-radius: 0 0 var(--inta-premium-radius) var(--inta-premium-radius);
+    background: var(--inta-premium-brand-color, var(--inta-premium-fg)) !important;
+    color: #fff !important;
+    font-size: 13.5px;
+    font-weight: 700;
 }
 
-/* ≤480px the popout spans the full width (--inta-premium-width: none below). */
-@media (max-width: 480px) {
-    .intastellarCookieConstents--otherSide:has(.intReadMore.view) .intLearnMoreBtn {
-        left: auto;
-        right: calc(var(--inta-premium-gap) + 8px);
-    }
+/* Brighten rather than fade: on touch screens :hover sticks after a tap, and a faded bar
+   lets the panel's text show through it. */
+.intastellarCookieConstents:has(.intReadMore.view) .intSettingsButton .intastellarCookie-settings__btn.--save:hover {
+    filter: brightness(1.08);
 }
 
 /* Each category (Necessary/Functional/Analytics/Marketing) is its own accordion row:
@@ -401,7 +455,11 @@ button.intastellarCookie-settings__privacyLink {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 16px;
+    flex: none;
+    margin-top: 0;
+    /* Below the scrolling text block; the hairline marks where the text scrolls under. */
+    padding-top: 14px;
+    border-top: 1px solid var(--inta-premium-border);
 }
 
 /* Same general shape as the other designs' buttons (overlay.css) — full-width,
